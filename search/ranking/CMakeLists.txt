@@ -1,0 +1,5 @@
+add_library(search_ranking STATIC src/ranked_search.cpp)
+target_include_directories(search_ranking PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
+target_link_libraries(search_ranking PUBLIC boolean_search_core search_common)
+target_compile_features(search_ranking PUBLIC cxx_std_20)
+target_compile_options(search_ranking PRIVATE -Wall -Wextra -Wpedantic)

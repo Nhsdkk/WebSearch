@@ -185,7 +185,7 @@ std::string SearchHandler::HandleRequest(HttpRequest& request, userver::server::
         return BadRequest(request, "Query exceeds 65536 bytes");
     }
     std::uint64_t page = 0;
-    indexing::DocList matches;
+    ranking::SearchResult ranked;
     double elapsed = 0;
     auto mode = boolsearch::MatchMode::kStem;
     try {
@@ -194,7 +194,7 @@ std::string SearchHandler::HandleRequest(HttpRequest& request, userver::server::
             mode = boolsearch::MatchModes::Parse(request.GetArg("mode"));
         }
         const auto start = Clock::now();
-        matches = snapshot->Search(query, mode);
+        ranked = snapshot->Rank(query, mode);
         elapsed = ElapsedMs(start);
     } catch (const std::invalid_argument& error) {
         return BadRequest(request, error.what());
@@ -202,17 +202,20 @@ std::string SearchHandler::HandleRequest(HttpRequest& request, userver::server::
         return BadRequest(request, error.what());
     }
 
+    const auto& matches = ranked.hits;
     const auto total_pages = matches.size() / kPageSize + (matches.size() % kPageSize != 0);
     const auto begin = page <= total_pages ? static_cast<std::size_t>(page - 1) * kPageSize : matches.size();
     const auto count = std::min(kPageSize, matches.size() - begin);
     ValueBuilder results(Type::kArray);
     for (std::size_t i = 0; i < count; ++i) {
-        const auto id = matches[begin + i];
+        const auto& hit = matches[begin + i];
+        const auto id = hit.document;
         const auto& document = snapshot->index().documents()[id];
         ValueBuilder row(Type::kObject);
         row["id"] = id;
         row["title"] = document.title;
         row["url"] = document.url;
+        row["score"] = ranked.ranked ? ValueBuilder(hit.score) : ValueBuilder(nullptr);
         results.PushBack(std::move(row));
     }
 
@@ -220,6 +223,11 @@ std::string SearchHandler::HandleRequest(HttpRequest& request, userver::server::
     body["query"] = query;
     body["index_name"] = snapshot->name();
     body["mode"] = boolsearch::MatchModes::Name(mode);
+    body["ranking"] = ranked.ranked ? "tf-idf" : "unavailable";
+    body["query_type"] = ranked.strict ? "boolean" : "fuzzy";
+    if (!ranked.ranked) {
+        body["notice"] = "Rebuild as BIDX 2.0 to enable TF-IDF and partial matching";
+    }
     body["page"] = page;
     body["page_size"] = kPageSize;
     body["total"] = matches.size();
@@ -240,6 +248,9 @@ ValueBuilder IndexHandler::Statistics(const IndexSnapshot& snapshot) {
     body["index_sha256"] = snapshot.sha256();
     body["stem_terms"] = snapshot.engine().stem_count();
     body["has_frequencies"] = snapshot.index().frequencies().has_value();
+    body["has_coordinates"] = index.has_coordinates();
+    body["ranking"] = index.has_coordinates() ? "tf-idf" : "unavailable";
+    body["compression"] = index.has_coordinates() ? compression::PostingCodec::Name(index.encoding()) : "legacy";
     body["documents"] = index.documents().size();
     body["terms"] = index.terms().size();
     body["index_bytes"] = snapshot.bytes();

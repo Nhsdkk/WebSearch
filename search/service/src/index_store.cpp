@@ -26,12 +26,21 @@ IndexSnapshot::IndexSnapshot(indexing::Index index, std::string name, std::size_
     : index_(std::move(index)), name_(std::move(name)), bytes_(bytes), load_ms_(load_ms), sha256_(std::move(sha256)) {
     const auto start = std::chrono::steady_clock::now();
     engine_ = std::make_unique<boolsearch::BooleanSearch>(index_);
+    ranker_ = std::make_unique<ranking::RankedSearch>(index_, *engine_);
     zipf_ = analysis::ZipfAnalysis{}.Run(index_);
     load_ms_ += std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count();
 }
 
 indexing::DocList IndexSnapshot::Search(const std::string& query, boolsearch::MatchMode mode) const {
-    return engine_->Search(query, mode);
+    indexing::DocList documents;
+    for (const auto& hit : Rank(query, mode).hits) {
+        documents.push_back(hit.document);
+    }
+    return documents;
+}
+
+ranking::SearchResult IndexSnapshot::Rank(const std::string& query, boolsearch::MatchMode mode) const {
+    return ranker_->Search(query, mode);
 }
 
 IndexStore::IndexStore(const std::string& path)

@@ -30,6 +30,7 @@ struct IndexLoader::Directory {
     IndexFormat::Section statistics;
     std::optional<IndexFormat::Section> indexing;
     std::optional<IndexFormat::Section> frequencies;
+    bool coordinates = false;
 
     void Validate(const Header& header) const {
         const bool valid_documents = documents.count == header.document_count &&
@@ -37,7 +38,11 @@ struct IndexLoader::Directory {
         const bool valid_terms =
             terms.count == header.term_count && terms.count <= terms.size / IndexFormat::TermRecord::kPrefixSize;
         const auto posting_size = IndexFormat::PostingRecord::kSize;
-        const bool valid_postings = postings.size % posting_size == 0 && postings.count == postings.size / posting_size;
+        const bool valid_postings =
+            coordinates ? header.term_count <= postings.size / IndexFormat::CoordinateRecord::kPrefixSize &&
+                              postings.count <=
+                                  (postings.size - header.term_count * IndexFormat::CoordinateRecord::kPrefixSize) / 3
+                        : postings.size % posting_size == 0 && postings.count == postings.size / posting_size;
         const bool valid_statistics = statistics.size == IndexFormat::StatisticsRecord::kSize && statistics.count == 1;
         if (!valid_documents || !valid_terms || !valid_postings || !valid_statistics) {
             throw std::runtime_error("Inconsistent index section counts");
@@ -45,9 +50,13 @@ struct IndexLoader::Directory {
         if (indexing && (indexing->size != IndexFormat::IndexingRecord::kSize || indexing->count != 1)) {
             throw std::runtime_error("Invalid indexing statistics section");
         }
-        if (frequencies && (header.minor_version < 2 || frequencies->count != header.term_count ||
-                            frequencies->size % IndexFormat::FrequencyRecord::kSize != 0 ||
-                            frequencies->count != frequencies->size / IndexFormat::FrequencyRecord::kSize)) {
+        if (coordinates && !frequencies) {
+            throw std::runtime_error("Positional index has no collection frequencies");
+        }
+        if (frequencies &&
+            ((header.major_version == 1 && header.minor_version < 2) || frequencies->count != header.term_count ||
+             frequencies->size % IndexFormat::FrequencyRecord::kSize != 0 ||
+             frequencies->count != frequencies->size / IndexFormat::FrequencyRecord::kSize)) {
             throw std::runtime_error("Invalid collection frequency section");
         }
     }
@@ -77,7 +86,10 @@ Index IndexLoader::Load(const std::string& path) const {
     const auto statistics = ReadStatistics(input, directory, term_characters);
 
     auto frequencies = ReadFrequencies(input, directory, terms, statistics.token_count);
-    return Index(std::move(documents), std::move(terms), statistics, std::move(frequencies));
+    Index index(std::move(documents), std::move(terms), statistics, std::move(frequencies), directory.coordinates,
+                static_cast<compression::Encoding>(directory.postings.flags));
+    index.ValidateCoordinates();
+    return index;
 }
 
 IndexLoader::Directory IndexLoader::ReadDirectory(std::istream& input, const Header& header) {
@@ -100,7 +112,8 @@ IndexLoader::Directory IndexLoader::ReadDirectory(std::istream& input, const Hea
                         IndexFormat::FindSection(sections, 3),
                         IndexFormat::FindSection(sections, 4),
                         std::nullopt,
-                        std::nullopt};
+                        std::nullopt,
+                        header.major_version == 2};
     for (const auto& section : sections) {
         if (section.type == 5) {
             directory.indexing = section;
@@ -140,6 +153,9 @@ std::vector<Document> IndexLoader::ReadDocuments(std::istream& input, const Sect
 
 std::vector<Term> IndexLoader::ReadTerms(std::istream& input, const Directory& directory,
                                          std::uint64_t& term_characters) const {
+    if (directory.coordinates) {
+        return ReadCoordinateTerms(input, directory, term_characters);
+    }
     const auto& section = directory.terms;
     auto records = ReadSection(input, section);
     input.seekg(static_cast<std::streamoff>(directory.postings.offset));
@@ -158,13 +174,45 @@ std::vector<Term> IndexLoader::ReadTerms(std::istream& input, const Directory& d
         term_characters = CheckedArithmetic::Add(term_characters, tokenizer_.Utf8Length(record.text));
         expected_first += record.posting_count;
         auto postings = ReadPostings(input, directory.documents.count, record.posting_count);
-        terms.push_back({std::move(record.text), std::move(postings)});
+        terms.push_back({std::move(record.text), std::move(postings), {}});
     }
     if (records.peek() != std::char_traits<char>::eof()) {
         throw std::runtime_error("Unexpected bytes in index section");
     }
     if (expected_first != directory.postings.count) {
         throw std::runtime_error("Unreferenced postings in index");
+    }
+    return terms;
+}
+
+std::vector<Term> IndexLoader::ReadCoordinateTerms(std::istream& input, const Directory& directory,
+                                                   std::uint64_t& term_characters) const {
+    auto records = ReadSection(input, directory.terms);
+    auto blocks = ReadSection(input, directory.postings);
+    const auto encoding = static_cast<compression::Encoding>(directory.postings.flags);
+
+    std::vector<Term> terms;
+    std::uint64_t expected_first = 0;
+    std::uint64_t posting_count = 0;
+    term_characters = 0;
+    for (std::uint64_t i = 0; i < directory.terms.count; ++i) {
+        IndexFormat::TermRecord record;
+        records >> record;
+        const auto previous = terms.empty() ? std::string_view{} : std::string_view(terms.back().text);
+        record.Validate(tokenizer_, previous, expected_first, directory.postings.size, directory.documents.count, true);
+
+        IndexFormat::CoordinateRecord block;
+        blocks >> block;
+        auto decoded =
+            compression::PostingCodec{}.Decode(block.bytes, encoding, directory.documents.count, record.posting_count);
+        expected_first = CheckedArithmetic::Add(expected_first, block.kPrefixSize + block.bytes.size());
+        posting_count = CheckedArithmetic::Add(posting_count, record.posting_count);
+        term_characters = CheckedArithmetic::Add(term_characters, tokenizer_.Utf8Length(record.text));
+        terms.push_back({std::move(record.text), std::move(decoded.documents), std::move(decoded.coordinates)});
+    }
+    if (records.peek() != std::char_traits<char>::eof() || blocks.peek() != std::char_traits<char>::eof() ||
+        expected_first != directory.postings.size || posting_count != directory.postings.count) {
+        throw std::runtime_error("Unreferenced coordinates or dictionary bytes");
     }
     return terms;
 }

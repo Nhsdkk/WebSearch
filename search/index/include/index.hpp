@@ -6,6 +6,8 @@
 #include <string>
 #include <vector>
 
+#include "posting_codec.hpp"
+
 namespace indexing {
 // In-memory document metadata, sorted terms and posting lists. Tokenization,
 // index construction and binary storage are provided by separate classes.
@@ -20,6 +22,7 @@ struct Document {
 struct Term {
     std::string text;
     DocList postings;
+    compression::Coordinates coordinates;
 };
 
 struct IndexingTimings {
@@ -47,7 +50,8 @@ class Index {
    public:
     Index() = default;
     Index(std::vector<Document> documents, std::vector<Term> terms, const Statistics& statistics,
-          std::optional<std::vector<std::uint64_t>> frequencies = std::nullopt);
+          std::optional<std::vector<std::uint64_t>> frequencies = std::nullopt, bool has_coordinates = false,
+          compression::Encoding encoding = compression::Encoding::kVariableByte);
 
     Index(const Index&) = default;
     Index& operator=(const Index&) = default;
@@ -58,6 +62,10 @@ class Index {
     const std::vector<Term>& terms() const { return terms_; }
     const Statistics& statistics() const { return statistics_; }
     const std::optional<std::vector<std::uint64_t>>& frequencies() const { return frequencies_; }
+    bool has_coordinates() const { return has_coordinates_; }
+    compression::Encoding encoding() const { return encoding_; }
+    void ValidateCoordinates() const;
+    const Term* Find(const std::string& term) const;
 
     // Returns postings for a normalized term, or an empty list if it is absent.
     // The reference remains valid until the index is replaced or destroyed.
@@ -68,6 +76,8 @@ class Index {
     std::vector<Term> terms_;
     Statistics statistics_;
     std::optional<std::vector<std::uint64_t>> frequencies_;
+    bool has_coordinates_ = false;
+    compression::Encoding encoding_ = compression::Encoding::kVariableByte;
     DocList empty_postings_;
 };
 }  // namespace indexing

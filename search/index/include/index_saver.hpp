@@ -22,16 +22,17 @@ class IndexSaver {
     // Providing the build duration also records the duration of writing and
     // flushing the file, before updating the timing record.
     std::optional<IndexingTimings> Save(const Index& index, const std::string& path,
-                                        std::optional<std::uint64_t> build_nanoseconds = std::nullopt) const;
+                                        std::optional<std::uint64_t> build_nanoseconds = std::nullopt,
+                                        compression::Encoding encoding = compression::Encoding::kVariableByte) const;
 
    private:
     struct Layout;
 
-    static Layout CalculateLayout(const Index& index, bool include_indexing);
+    static Layout CalculateLayout(const Index& index, bool include_indexing, compression::Encoding encoding);
     static void WriteDirectory(std::ostream& out, const Layout& layout);
     static void WriteDocuments(std::ostream& out, const std::vector<Document>& documents);
-    static void WriteTerms(std::ostream& out, const std::vector<Term>& terms);
-    static void WritePostings(std::ostream& out, const std::vector<Term>& terms);
+    static void WriteTerms(std::ostream& out, const std::vector<Term>& terms, const Layout& layout);
+    static void WritePostings(std::ostream& out, const std::vector<Term>& terms, const Layout& layout);
     static void WriteStatistics(std::ostream& out, const Statistics& statistics);
     static void WriteFrequencies(std::ostream& out, const Index& index);
 };

@@ -167,7 +167,9 @@ TEST_F(SearchTest, PreservesIndexingMetricsWhenReloadingAndSaving) {
 class IndexFileTest : public SearchTest {
    protected:
     void SetUp() override {
-        IndexSaver{}.Save(BuildIndex(), files_.Path("index.bin").string());
+        const auto source = BuildIndex();
+        const Index legacy(source.documents(), source.terms(), source.statistics());
+        IndexSaver{}.Save(legacy, files_.Path("index.bin").string());
         bytes_ = files_.Read("index.bin");
     }
 
@@ -209,7 +211,7 @@ TEST_F(IndexFileTest, RejectsInvalidSectionsAndRecords) {
     };
     const Corruption cases[] = {
         {"incorrect magic", 0, 0, 1},
-        {"unsupported major version", 8, 2, 2},
+        {"unsupported major version", 8, 3, 2},
         {"excessive section count", 16, UINT32_MAX, 4},
         {"unsupported section flags", 64 + 4, 1, 4},
         {"section offset overflow", 64 + 8, UINT64_MAX, 8},

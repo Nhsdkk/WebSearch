@@ -8,6 +8,8 @@
 #include <string_view>
 #include <vector>
 
+#include "posting_codec.hpp"
+
 namespace indexing {
 class Tokenizer;
 }
@@ -79,7 +81,7 @@ class IndexFormat {
 
         // Pass an empty previous term for the first dictionary entry.
         void Validate(const Tokenizer& tokenizer, std::string_view previous_term, std::uint64_t expected_first,
-                      std::uint64_t total_postings, std::uint64_t document_count) const;
+                      std::uint64_t total_postings, std::uint64_t document_count, bool byte_offsets = false) const;
         static std::uint64_t SizeOf(const std::string& text);
 
         friend std::istream& operator>>(std::istream& input, TermRecord& record);
@@ -109,6 +111,14 @@ class IndexFormat {
 
         friend std::istream& operator>>(std::istream& input, StatisticsRecord& record);
         friend std::ostream& operator<<(std::ostream& output, const StatisticsRecord& record);
+    };
+
+    struct CoordinateRecord {
+        static constexpr std::uint64_t kPrefixSize = 8;
+        std::vector<std::uint8_t> bytes;
+
+        friend std::istream& operator>>(std::istream& input, CoordinateRecord& record);
+        friend std::ostream& operator<<(std::ostream& output, const CoordinateRecord& record);
     };
 
     struct IndexingRecord {

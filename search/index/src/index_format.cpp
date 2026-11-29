@@ -65,7 +65,7 @@ void ReadText(std::istream& input, std::uint32_t length, std::string& value) {
 }  // namespace
 
 void IndexFormat::Header::Validate(std::uint64_t actual_file_size) const {
-    if (major_version != 1) {
+    if (major_version != 1 && major_version != 2) {
         throw std::runtime_error("Unsupported index major version");
     }
     if (flags != 0) {
@@ -124,7 +124,8 @@ std::ostream& operator<<(std::ostream& output, const IndexFormat::Header& header
 void IndexFormat::Section::Validate(const Header& header) const {
     const auto directory_end = header.directory_offset + header.section_count * kSize;
     const bool in_file = offset >= header.size && offset <= header.file_size && size <= header.file_size - offset;
-    if (flags != 0 || !in_file || (size != 0 && offset < directory_end && offset + size > header.directory_offset)) {
+    const bool valid_flags = flags == 0 || (header.major_version == 2 && type == 3 && flags == 1);
+    if (!valid_flags || !in_file || (size != 0 && offset < directory_end && offset + size > header.directory_offset)) {
         throw std::runtime_error("Invalid index section bounds or flags");
     }
 }
@@ -193,14 +194,15 @@ std::ostream& operator<<(std::ostream& output, const IndexFormat::DocumentRecord
 
 void IndexFormat::TermRecord::Validate(const Tokenizer& tokenizer, std::string_view previous_term,
                                        std::uint64_t expected_first, std::uint64_t total_postings,
-                                       std::uint64_t document_count) const {
+                                       std::uint64_t document_count, bool byte_offsets) const {
     if (flags != 0) {
         throw std::runtime_error("Unsupported term flags");
     }
 
     const auto normalized = tokenizer.Tokenize(text);
     const bool valid_range = first_posting == expected_first && first_posting <= total_postings && posting_count != 0 &&
-                             posting_count <= total_postings - first_posting && posting_count <= document_count;
+                             (byte_offsets || posting_count <= total_postings - first_posting) &&
+                             posting_count <= document_count;
     if (normalized.size() != 1 || normalized[0] != text || previous_term >= text || !valid_range) {
         throw std::runtime_error("Invalid dictionary or posting range");
     }
@@ -227,6 +229,24 @@ std::ostream& operator<<(std::ostream& output, const IndexFormat::TermRecord& te
     WriteUint(output, term.first_posting);
     WriteUint(output, term.posting_count);
     output.write(term.text.data(), length);
+    return output;
+}
+
+std::istream& operator>>(std::istream& input, IndexFormat::CoordinateRecord& record) {
+    std::uint64_t size = 0;
+    ReadUint(input, size);
+    CheckTextSize(input, size);
+    if (size > static_cast<std::uint64_t>(std::numeric_limits<std::streamsize>::max())) {
+        throw std::runtime_error("Coordinate block exceeds stream limit");
+    }
+    record.bytes.resize(static_cast<std::size_t>(size));
+    ReadBytes(input, reinterpret_cast<char*>(record.bytes.data()), static_cast<std::streamsize>(size));
+    return input;
+}
+
+std::ostream& operator<<(std::ostream& output, const IndexFormat::CoordinateRecord& record) {
+    WriteUint(output, static_cast<std::uint64_t>(record.bytes.size()));
+    output.write(reinterpret_cast<const char*>(record.bytes.data()), static_cast<std::streamsize>(record.bytes.size()));
     return output;
 }
 

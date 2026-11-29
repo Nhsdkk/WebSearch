@@ -24,6 +24,10 @@ target_link_libraries(test_analysis PRIVATE search_analysis GTest::gtest_main)
 target_compile_definitions(test_analysis PRIVATE SEARCH_RUSSIAN_REFERENCE="${CMAKE_CURRENT_SOURCE_DIR}/data/russian-reference.tsv")
 gtest_discover_tests(test_analysis)
 
+add_executable(test_compression_ranking test_compression_ranking.cpp)
+target_link_libraries(test_compression_ranking PRIVATE search_analysis search_ranking GTest::gtest_main)
+gtest_discover_tests(test_compression_ranking)
+
 find_program(SEARCH_TEST_NODE node)
 if(SEARCH_TEST_NODE)
   add_executable(test_frontend test_frontend.cpp)
@@ -53,7 +57,7 @@ if(TARGET search_service)
     find_package(CURL REQUIRED)
   endif()
   add_executable(test_web_api test_web_api.cpp)
-  target_link_libraries(test_web_api PRIVATE userver::universal CURL::libcurl GTest::gtest_main)
+  target_link_libraries(test_web_api PRIVATE search_index userver::universal CURL::libcurl GTest::gtest_main)
   target_compile_definitions(test_web_api PRIVATE
     SEARCH_INDEXER_EXECUTABLE="$<TARGET_FILE:boolean_index>"
     SEARCH_SERVICE_EXECUTABLE="$<TARGET_FILE:search_service>"

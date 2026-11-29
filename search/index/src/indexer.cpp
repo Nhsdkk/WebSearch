@@ -22,7 +22,7 @@ Index Indexer::Build(const std::string& corpus_path) const {
     MergeSort(corpus.occurrences);
     auto terms = BuildTerms(corpus);
 
-    return Index(std::move(corpus.documents), std::move(terms), corpus.statistics, std::move(corpus.frequencies));
+    return Index(std::move(corpus.documents), std::move(terms), corpus.statistics, std::move(corpus.frequencies), true);
 }
 
 Indexer::Corpus Indexer::ReadCorpus(const std::string& path) const {
@@ -48,14 +48,22 @@ void Indexer::AddDocument(SourceDocument document, Corpus& corpus) const {
     auto terms = CollectTerms(document, id, corpus.statistics);
     MergeSort(terms);
 
-    // Keep one occurrence per document; statistics count all original tokens.
-    for (auto& term : terms) {
-        if (corpus.occurrences.empty() || corpus.occurrences.back().doc != id ||
-            corpus.occurrences.back().term != term.term) {
-            corpus.occurrences.push_back(std::move(term));
-        } else {
-            corpus.occurrences.back().count = CheckedArithmetic::Add(corpus.occurrences.back().count, term.count);
+    // Keep one global record per (term, document), with its positions in a flat arena.
+    for (std::size_t begin = 0; begin < terms.size();) {
+        auto end = begin + 1;
+        while (end < terms.size() && terms[end].term == terms[begin].term) {
+            ++end;
         }
+        const auto position_begin = corpus.positions.size();
+        for (auto i = begin; i < end; ++i) {
+            corpus.positions.push_back(static_cast<std::uint32_t>(terms[i].position_begin));
+        }
+
+        auto occurrence = std::move(terms[begin]);
+        occurrence.count = static_cast<std::uint32_t>(end - begin);
+        occurrence.position_begin = position_begin;
+        corpus.occurrences.push_back(std::move(occurrence));
+        begin = end;
     }
     corpus.documents.push_back({std::move(document.title), std::move(document.url)});
 }
@@ -66,14 +74,18 @@ std::vector<Indexer::Occurrence> Indexer::CollectTerms(const SourceDocument& doc
     statistics.text_bytes = CheckedArithmetic::Add(statistics.text_bytes, text_bytes);
 
     std::vector<Occurrence> terms;
+    std::uint64_t position = 0;
     for (const auto* field : {&document.title, &document.text}) {
         auto tokens = tokenizer_.Tokenize(*field);
         statistics.token_count = CheckedArithmetic::Add(statistics.token_count, tokens.size());
 
         for (auto& token : tokens) {
+            if (position >= CheckedArithmetic::kMaxUint32) {
+                throw std::runtime_error("Document exceeds 32-bit position limit");
+            }
             statistics.token_characters =
                 CheckedArithmetic::Add(statistics.token_characters, tokenizer_.Utf8Length(token));
-            terms.push_back({std::move(token), id});
+            terms.push_back({std::move(token), id, 1, position++});
         }
     }
     return terms;
@@ -85,20 +97,23 @@ std::vector<Term> Indexer::BuildTerms(Corpus& corpus) const {
         if (terms.empty() || terms.back().text != occurrence.term) {
             corpus.statistics.term_characters =
                 CheckedArithmetic::Add(corpus.statistics.term_characters, tokenizer_.Utf8Length(occurrence.term));
-            terms.push_back({std::move(occurrence.term), {occurrence.doc}});
-            corpus.frequencies.push_back(occurrence.count);
-        } else {
-            if (terms.back().postings.back() != occurrence.doc) {
-                terms.back().postings.push_back(occurrence.doc);
-            }
-            corpus.frequencies.back() = CheckedArithmetic::Add(corpus.frequencies.back(), occurrence.count);
+            terms.push_back({std::move(occurrence.term), {}, {}});
+            corpus.frequencies.push_back(0);
         }
+
+        auto& term = terms.back();
+        term.postings.push_back(occurrence.doc);
+        term.coordinates.frequencies.push_back(occurrence.count);
+        const auto first = corpus.positions.begin() + occurrence.position_begin;
+        term.coordinates.positions.insert(term.coordinates.positions.end(), first, first + occurrence.count);
+        corpus.frequencies.back() = CheckedArithmetic::Add(corpus.frequencies.back(), occurrence.count);
     }
     return terms;
 }
 
 bool Indexer::Before(const Occurrence& a, const Occurrence& b) {
-    return a.term < b.term || (a.term == b.term && a.doc < b.doc);
+    return a.term < b.term ||
+           (a.term == b.term && (a.doc < b.doc || (a.doc == b.doc && a.position_begin < b.position_begin)));
 }
 
 // Bottom-up stable merge sort; strings are moved between two flat arrays.

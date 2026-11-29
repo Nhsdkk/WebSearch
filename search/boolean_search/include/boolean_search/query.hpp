@@ -3,6 +3,7 @@
 
 #include <cstddef>
 #include <string>
+#include <vector>
 
 #include "boolean_search/match_mode.hpp"
 #include "boolean_search/stem_index.hpp"
@@ -13,6 +14,12 @@ namespace boolsearch {
 // Concurrent calls use separate parsers and result lists.
 class BooleanSearch {
    public:
+    struct Evaluation {
+        indexing::DocList documents;
+        std::vector<std::string> positive_terms;
+        bool explicit_boolean = false;
+    };
+
     explicit BooleanSearch(const indexing::Index& index);
     BooleanSearch(indexing::Index&&) = delete;
     BooleanSearch(const indexing::Index&&) = delete;
@@ -26,6 +33,8 @@ class BooleanSearch {
     // Returns matching IDs in ascending order. An empty query has no matches.
     // Throws std::runtime_error for invalid syntax, UTF-8, or query limits.
     indexing::DocList Search(const std::string& query, MatchMode mode = MatchMode::kStem) const;
+    Evaluation Evaluate(const std::string& query, MatchMode mode, bool allow_partial) const;
+    const StemIndex& stems() const { return stems_; }
     std::size_t stem_count() const { return stems_.size(); }
 
    private:

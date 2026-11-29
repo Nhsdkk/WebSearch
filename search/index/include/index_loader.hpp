@@ -33,6 +33,8 @@ class IndexLoader {
 
     std::vector<Document> ReadDocuments(std::istream& input, const Section& section) const;
     std::vector<Term> ReadTerms(std::istream& input, const Directory& directory, std::uint64_t& term_characters) const;
+    std::vector<Term> ReadCoordinateTerms(std::istream& input, const Directory& directory,
+                                          std::uint64_t& term_characters) const;
     static DocList ReadPostings(std::istream& input, std::uint64_t document_count, std::uint64_t count);
     static Statistics ReadStatistics(std::istream& input, const Directory& directory, std::uint64_t term_characters);
     static std::optional<std::vector<std::uint64_t>> ReadFrequencies(std::istream& input, const Directory& directory,

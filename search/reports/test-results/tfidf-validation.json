@@ -1,0 +1,9 @@
+{
+  "queries": 8,
+  "matching_documents_across_queries": 19909,
+  "all_ids_unique_per_query": true,
+  "all_scores_and_orders_identical_raw_vbyte": true,
+  "all_api_top50_match_cli_exactly": true,
+  "ordered_by_score_descending_then_docid": true,
+  "index_sha256": "b377fec1f600ee8757ba7b6a7bd58657d31cf8664303a0254130433b8f3bb3e8"
+}

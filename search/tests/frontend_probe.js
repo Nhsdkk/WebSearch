@@ -4,6 +4,7 @@ const vm = require('node:vm');
 const html = fs.readFileSync(process.argv[2], 'utf8');
 const script = html.split('<script>')[1].split('</script>')[0];
 assert.match(html.split('id="search-form"')[1].split('</form>')[0], /id="word-forms"/);
+assert.doesNotMatch(html, /Пробел или <kbd>&amp;&amp;/);
 
 class Element {
   constructor() {
@@ -60,6 +61,9 @@ function harness(search, fetcher) {
       if (path === '/api/benchmark/quality' && options.method !== 'POST') {
         return reply({available:true,index_name:'new.bin',query_count:16,repetitions:3,max_repetitions:100});
       }
+      if (path === '/api/benchmark/compression' && options.method !== 'POST') {
+        return reply({available:true,index_name:'new.bin',repetitions:3,max_repetitions:20});
+      }
       if (path === '/api/analysis/zipf') return reply(distribution);
       throw Error(path);
     }});
@@ -71,10 +75,13 @@ function harness(search, fetcher) {
   const search = harness('?q=машина&page=1&mode=exact',(path)=>{
     if (!path.startsWith('/api/search?')) return;
     const params = new URL('http://localhost'+path).searchParams;
-    return reply({query:params.get('q'),mode:params.get('mode'),page:1,total_pages:2,total:55,elapsed_ms:1,results:[]});
+    return reply({query:params.get('q'),mode:params.get('mode'),page:1,total_pages:2,total:55,elapsed_ms:1,
+      ranking:'tf-idf',query_type:'fuzzy',results:[{title:'Ranked',url:'https://example.test',score:0.75}]});
   });
   await tick();
   assert.equal(search.el('word-forms').checked,false);
+  assert.equal(search.el('results').children[0].children[2].textContent,'TF-IDF: 0.7500');
+  assert.match(search.el('search-status').textContent,/частичное совпадение/);
   assert.equal(new URL(search.el('next').href,'http://localhost').searchParams.get('mode'),'exact');
   let prevented = false;
   search.el('next').onclick({button:0,ctrlKey:true,preventDefault(){prevented=true;}});
@@ -84,7 +91,7 @@ function harness(search, fetcher) {
   await tick();
   assert.equal(new URLSearchParams(search.location.search).get('mode'),'stem');
   assert.equal(new URLSearchParams(search.location.search).get('page'),'1');
-  console.log('PASS modes persist in search, history and real pagination links');
+  console.log('PASS ranked scores and modes persist in search, history and real pagination links');
 
   const benchmark = harness('?view=benchmark',(path,options)=>{
     if (options.method !== 'POST') return;
@@ -98,6 +105,14 @@ function harness(search, fetcher) {
       const result={total:3,p_at20:0.1,pool_recall_at20:1,mean_ms:1};
       return reply({index_name:'new.bin',queries:[{query:'машина',intent:'Vehicles',exact:result,stem:result}],
         macro:{exact_p_at20:0.1,stem_p_at20:0.1}});
+    }
+    if (path === '/api/benchmark/compression') {
+      assert.deepEqual(JSON.parse(options.body),{repetitions:3});
+      const group={name:'all',terms:4,postings:7,positions:9,raw_bytes:120,compressed_bytes:50,
+        raw_scan_ms:1,compressed_scan_ms:2};
+      return reply({index_name:'new.bin',rare_max_df:10,medium_max_df:10,repetitions:3,
+        raw_index_bytes:500,compressed_index_bytes:430,raw_encode_ms:1,compressed_encode_ms:2,
+        groups:[group,{...group,name:'rare'},{...group,name:'medium'},{...group,name:'frequent'}]});
     }
   });
   await tick();
@@ -113,7 +128,15 @@ function harness(search, fetcher) {
   await benchmark.el('benchmark-form').listeners.submit(event);
   assert.equal(benchmark.el('measurements').children.length,1);
   assert.match(benchmark.el('benchmark-status').textContent,/размеченному пулу/);
-  console.log('PASS tokenizer and quality controls load settings and render distinct result tables');
+  benchmark.el('benchmark-kind').value='compression';
+  await benchmark.el('benchmark-kind').listeners.change();
+  assert.equal(benchmark.el('benchmark-queries').required,false);
+  assert.match(benchmark.el('benchmark-source').textContent,/Variable Byte/);
+  await benchmark.el('benchmark-form').listeners.submit(event);
+  assert.equal(benchmark.el('measurements').children.length,4);
+  assert.equal(benchmark.el('measurement-columns').children[0].children.length,9);
+  assert.match(benchmark.el('benchmark-status').textContent,/контрольные суммы/);
+  console.log('PASS tokenizer, quality and compression controls load settings and render distinct result tables');
 
   const oldStats=deferred(), oldSearch=deferred(), oldBenchmark=deferred();
   let fail=false;

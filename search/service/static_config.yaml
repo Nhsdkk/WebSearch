@@ -75,3 +75,9 @@ components_manager:
       task_processor: benchmark-task-processor
       max_requests_in_flight: 1
       max_request_size: 1024
+    handler-compression:
+      path: /api/benchmark/compression
+      method: GET,POST
+      task_processor: benchmark-task-processor
+      max_requests_in_flight: 1
+      max_request_size: 1024

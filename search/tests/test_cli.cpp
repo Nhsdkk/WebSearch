@@ -27,7 +27,12 @@ class SearchCliTest : public ::testing::Test {
     }
 
     std::string Results() const {
-        return std::regex_replace(output_.str(), std::regex(R"(,"elapsed_ms":[0-9]+\.[0-9]+)"), ",\"elapsed_ms\":0");
+        auto result =
+            std::regex_replace(output_.str(), std::regex(R"(,"elapsed_ms":[0-9]+\.[0-9]+)"), ",\"elapsed_ms\":0");
+        // Stream/escaping assertions keep the original fields; ranking is checked separately.
+        result = std::regex_replace(result, std::regex(R"(,"score":(null|[0-9]+(\.[0-9]+)?(e[+-]?[0-9]+)?))"), "");
+        result = std::regex_replace(result, std::regex(R"x(,"ranking":"[^"]*")x"), "");
+        return std::regex_replace(result, std::regex(R"x(,"query_type":"[^"]*")x"), "");
     }
 
     search_test::TestFiles files_;
@@ -99,6 +104,16 @@ TEST_F(SearchCliTest, DefaultsToStemmingAndCanSelectExactForm) {
     ASSERT_EQ(Run("коты\n", boolsearch::MatchMode::kExact), 0);
     EXPECT_NE(output_.str().find("\"total\":0"), std::string::npos);
     EXPECT_NE(output_.str().find("\"mode\":\"exact\""), std::string::npos);
+}
+
+TEST_F(SearchCliTest, ExportsTfIdfScoresAndDistinguishesPartialAndStrictQueries) {
+    ASSERT_EQ(Run("cat dog\ncat && dog\n"), 0);
+    EXPECT_NE(output_.str().find("\"query\":\"cat dog\",\"total\":2"), std::string::npos);
+    EXPECT_NE(output_.str().find("\"query\":\"cat && dog\",\"total\":0"), std::string::npos);
+    EXPECT_NE(output_.str().find("\"ranking\":\"tf-idf\""), std::string::npos);
+    EXPECT_NE(output_.str().find("\"query_type\":\"fuzzy\""), std::string::npos);
+    EXPECT_NE(output_.str().find("\"query_type\":\"boolean\""), std::string::npos);
+    EXPECT_NE(output_.str().find("\"score\":"), std::string::npos);
 }
 
 }  // namespace

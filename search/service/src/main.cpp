@@ -15,6 +15,7 @@ int main(int argc, char* argv[]) {
                                 .Append<search_web::TokenizationBenchmarkHandler>()
                                 .Append<search_web::ZipfHandler>()
                                 .Append<search_web::QualityHandler>()
+                                .Append<search_web::CompressionHandler>()
                                 .Append<search_web::FrontendHandler>();
     return userver::utils::DaemonMain(argc, argv, components);
 }

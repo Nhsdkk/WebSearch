@@ -13,15 +13,15 @@
 namespace boolsearch {
 using indexing::DocList;
 
-DocList BooleanSearch::Parser::Run() {
+BooleanSearch::Evaluation BooleanSearch::Parser::Run() {
     if (current() == Kind::kEnd) {
         return {};
     }
-    auto result = ParseExpression(0);
+    auto result = ParseExpression(0, false);
     if (current() != Kind::kEnd) {
         Fail("Unexpected token (unmatched closing parenthesis?)");
     }
-    return result;
+    return {std::move(result), std::move(positive_terms_), explicit_boolean_};
 }
 
 std::vector<BooleanSearch::Parser::Token> BooleanSearch::Parser::Lex(const std::string& query) const {
@@ -57,29 +57,30 @@ std::vector<BooleanSearch::Parser::Token> BooleanSearch::Parser::Lex(const std::
     return tokens;
 }
 
-DocList BooleanSearch::Parser::ParseExpression(unsigned depth) {
-    auto result = ParseConjunction(depth);
+DocList BooleanSearch::Parser::ParseExpression(unsigned depth, bool negated) {
+    auto result = ParseConjunction(depth, negated);
     while (current() == Kind::kOr) {
         ++cursor_;
-        result = Unite(result, ParseConjunction(depth));
+        result = Unite(result, ParseConjunction(depth, negated));
     }
 
     return result;
 }
 
-DocList BooleanSearch::Parser::ParseConjunction(unsigned depth) {
-    auto result = ParseUnary(depth);
+DocList BooleanSearch::Parser::ParseConjunction(unsigned depth, bool negated) {
+    auto result = ParseUnary(depth, negated);
     while (current() == Kind::kAnd || StartsOperand(current())) {
         if (current() == Kind::kAnd) {
             ++cursor_;
         }
-        result = Intersect(result, ParseUnary(depth));
+        auto right = ParseUnary(depth, negated);
+        result = partial_ ? Unite(result, right) : Intersect(result, right);
     }
 
     return result;
 }
 
-DocList BooleanSearch::Parser::ParseUnary(unsigned depth) {
+DocList BooleanSearch::Parser::ParseUnary(unsigned depth, bool negated) {
     bool negative = false;
     while (current() == Kind::kNot) {
         negative = !negative;
@@ -90,12 +91,15 @@ DocList BooleanSearch::Parser::ParseUnary(unsigned depth) {
     if (current() == Kind::kWord) {
         const auto& word = tokens_[cursor_++].word;
         result = mode_ == MatchMode::kStem ? stems_.Lookup(word) : index_.Lookup(word);
+        if (negated == negative) {
+            positive_terms_.push_back(word);
+        }
     } else if (current() == Kind::kOpen) {
         if (depth >= 128) {
             Fail("Parentheses nesting exceeds 128 levels");
         }
         ++cursor_;
-        result = ParseExpression(depth + 1);
+        result = ParseExpression(depth + 1, negated != negative);
         if (current() != Kind::kClose) {
             Fail("Expected closing parenthesis");
         }

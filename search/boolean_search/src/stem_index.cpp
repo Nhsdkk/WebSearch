@@ -1,6 +1,8 @@
 #include "boolean_search/stem_index.hpp"
 
 #include <cstddef>
+#include <limits>
+#include <stdexcept>
 #include <string>
 #include <utility>
 #include <vector>
@@ -24,15 +26,20 @@ StemIndex::StemIndex(const indexing::Index& index) {
             ++end;
         }
 
-        auto postings = Merge(index, sources, begin, end);
-        entries_.push_back({std::move(sources[begin].stem), std::move(postings)});
+        auto entry = Merge(index, sources, begin, end);
+        entry.stem = std::move(sources[begin].stem);
+        entries_.push_back(std::move(entry));
         begin = end;
     }
 }
 
 const indexing::DocList& StemIndex::Lookup(const std::string& normalized_token) const {
     const auto stem = stemmer_.Stem(normalized_token);
+    const auto* found = FindStem(stem);
+    return found ? found->postings : empty_;
+}
 
+const StemIndex::Entry* StemIndex::FindStem(const std::string& stem) const {
     std::size_t left = 0;
     auto right = entries_.size();
     while (left < right) {
@@ -44,30 +51,47 @@ const indexing::DocList& StemIndex::Lookup(const std::string& normalized_token) 
         }
     }
 
-    return left < entries_.size() && entries_[left].stem == stem ? entries_[left].postings : empty_;
+    return left < entries_.size() && entries_[left].stem == stem ? &entries_[left] : nullptr;
 }
 
-indexing::DocList StemIndex::Merge(const indexing::Index& index, const std::vector<Source>& sources, std::size_t begin,
-                                   std::size_t end) {
+StemIndex::Entry StemIndex::Merge(const indexing::Index& index, const std::vector<Source>& sources, std::size_t begin,
+                                  std::size_t end) {
     if (end - begin == 1) {
-        return index.terms()[sources[begin].term].postings;
+        const auto& term = index.terms()[sources[begin].term];
+        return {{}, term.postings, term.coordinates.frequencies};
     }
 
     const auto middle = begin + (end - begin) / 2;
     auto left = Merge(index, sources, begin, middle);
     auto right = Merge(index, sources, middle, end);
 
-    indexing::DocList result;
-    result.reserve(left.size() + right.size());
+    Entry result;
+    result.postings.reserve(left.postings.size() + right.postings.size());
     std::size_t i = 0;
     std::size_t j = 0;
-    while (i < left.size() || j < right.size()) {
-        if (j == right.size() || (i < left.size() && left[i] < right[j])) {
-            result.push_back(left[i++]);
-        } else if (i == left.size() || right[j] < left[i]) {
-            result.push_back(right[j++]);
+    while (i < left.postings.size() || j < right.postings.size()) {
+        if (j == right.postings.size() || (i < left.postings.size() && left.postings[i] < right.postings[j])) {
+            result.postings.push_back(left.postings[i]);
+            if (index.has_coordinates()) {
+                result.frequencies.push_back(left.frequencies[i]);
+            }
+            ++i;
+        } else if (i == left.postings.size() || right.postings[j] < left.postings[i]) {
+            result.postings.push_back(right.postings[j]);
+            if (index.has_coordinates()) {
+                result.frequencies.push_back(right.frequencies[j]);
+            }
+            ++j;
         } else {
-            result.push_back(left[i++]);
+            result.postings.push_back(left.postings[i]);
+            if (index.has_coordinates()) {
+                const auto frequency = static_cast<std::uint64_t>(left.frequencies[i]) + right.frequencies[j];
+                if (frequency > std::numeric_limits<std::uint32_t>::max()) {
+                    throw std::runtime_error("Stem term frequency overflow");
+                }
+                result.frequencies.push_back(static_cast<std::uint32_t>(frequency));
+            }
+            ++i;
             ++j;
         }
     }

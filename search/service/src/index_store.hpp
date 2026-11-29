@@ -9,6 +9,7 @@
 
 #include "boolean_search/query.hpp"
 #include "index.hpp"
+#include "ranked_search.hpp"
 #include "zipf_analysis.hpp"
 
 namespace search_web {
@@ -22,6 +23,8 @@ class IndexSnapshot {
     IndexSnapshot& operator=(IndexSnapshot&&) = delete;
 
     indexing::DocList Search(const std::string& query, boolsearch::MatchMode mode = boolsearch::MatchMode::kStem) const;
+    ranking::SearchResult Rank(const std::string& query,
+                               boolsearch::MatchMode mode = boolsearch::MatchMode::kStem) const;
     const indexing::Index& index() const { return index_; }
     const std::string& name() const { return name_; }
     std::size_t bytes() const { return bytes_; }
@@ -37,6 +40,7 @@ class IndexSnapshot {
     double load_ms_;
     std::string sha256_;
     std::unique_ptr<boolsearch::BooleanSearch> engine_;
+    std::unique_ptr<ranking::RankedSearch> ranker_;
     analysis::ZipfAnalysis::Report zipf_;
 };
 

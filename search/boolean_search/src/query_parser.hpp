@@ -15,13 +15,21 @@ namespace boolsearch {
 // index.
 class BooleanSearch::Parser {
    public:
-    Parser(const indexing::Index& index, const StemIndex& stems, const std::string& query, MatchMode mode)
-        : index_(index), stems_(stems), mode_(mode), tokens_(Lex(query)) {}
+    Parser(const indexing::Index& index, const StemIndex& stems, const std::string& query, MatchMode mode,
+           bool allow_partial)
+        : index_(index), stems_(stems), mode_(mode), tokens_(Lex(query)) {
+        for (const auto& token : tokens_) {
+            if (token.kind != Kind::kWord && token.kind != Kind::kEnd) {
+                explicit_boolean_ = true;
+            }
+        }
+        partial_ = allow_partial && !explicit_boolean_;
+    }
 
     Parser(const Parser&) = delete;
     Parser& operator=(const Parser&) = delete;
 
-    indexing::DocList Run();
+    Evaluation Run();
 
    private:
     enum class Kind { kWord, kAnd, kOr, kNot, kOpen, kClose, kEnd };
@@ -44,9 +52,9 @@ class BooleanSearch::Parser {
 
     static bool StartsOperand(Kind kind) { return kind == Kind::kWord || kind == Kind::kOpen || kind == Kind::kNot; }
 
-    indexing::DocList ParseExpression(unsigned depth);
-    indexing::DocList ParseConjunction(unsigned depth);
-    indexing::DocList ParseUnary(unsigned depth);
+    indexing::DocList ParseExpression(unsigned depth, bool negated);
+    indexing::DocList ParseConjunction(unsigned depth, bool negated);
+    indexing::DocList ParseUnary(unsigned depth, bool negated);
 
     const indexing::Index& index_;
     const StemIndex& stems_;
@@ -54,6 +62,9 @@ class BooleanSearch::Parser {
     indexing::Tokenizer tokenizer_;
     std::vector<Token> tokens_;
     std::size_t cursor_ = 0;
+    bool explicit_boolean_ = false;
+    bool partial_ = false;
+    std::vector<std::string> positive_terms_;
 };
 }  // namespace boolsearch
 

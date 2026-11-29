@@ -22,16 +22,18 @@ using detail::IndexFormat;
 struct IndexSaver::Layout {
     IndexFormat::Header header;
     std::vector<IndexFormat::Section> sections;
+    std::vector<IndexFormat::CoordinateRecord> blocks;
 };
 
 std::optional<IndexingTimings> IndexSaver::Save(const Index& index, const std::string& path,
-                                                std::optional<std::uint64_t> build_nanoseconds) const {
+                                                std::optional<std::uint64_t> build_nanoseconds,
+                                                compression::Encoding encoding) const {
     const auto start = std::chrono::steady_clock::now();
     auto timings = index.statistics().indexing;
     if (build_nanoseconds) {
         timings = IndexingTimings{*build_nanoseconds, 0};
     }
-    const auto layout = CalculateLayout(index, timings.has_value());
+    const auto layout = CalculateLayout(index, timings.has_value(), encoding);
     std::ofstream output(path, std::ios::binary);
     if (!output) {
         throw std::runtime_error("Cannot open index for writing: " + path);
@@ -41,8 +43,8 @@ std::optional<IndexingTimings> IndexSaver::Save(const Index& index, const std::s
     WriteDirectory(output, layout);
 
     WriteDocuments(output, index.documents());
-    WriteTerms(output, index.terms());
-    WritePostings(output, index.terms());
+    WriteTerms(output, index.terms(), layout);
+    WritePostings(output, index.terms(), layout);
     WriteStatistics(output, index.statistics());
 
     if (timings) {
@@ -72,7 +74,9 @@ std::optional<IndexingTimings> IndexSaver::Save(const Index& index, const std::s
     return timings;
 }
 
-IndexSaver::Layout IndexSaver::CalculateLayout(const Index& index, bool include_indexing) {
+IndexSaver::Layout IndexSaver::CalculateLayout(const Index& index, bool include_indexing,
+                                               compression::Encoding encoding) {
+    index.ValidateCoordinates();
     if (index.documents().size() > CheckedArithmetic::kMaxUint32) {
         throw std::runtime_error("Too many documents for 32-bit IDs");
     }
@@ -107,18 +111,33 @@ IndexSaver::Layout IndexSaver::CalculateLayout(const Index& index, bool include_
         ++header.section_count;
     }
 
+    std::vector<IndexFormat::CoordinateRecord> blocks;
+    std::uint64_t postings_size = posting_count * IndexFormat::PostingRecord::kSize;
+    if (index.has_coordinates()) {
+        header.major_version = 2;
+        header.minor_version = 0;
+        postings_size = 0;
+        for (const auto& term : index.terms()) {
+            IndexFormat::CoordinateRecord block{
+                compression::PostingCodec{}.Encode(term.postings, term.coordinates, encoding)};
+            postings_size = CheckedArithmetic::Add(postings_size, block.kPrefixSize + block.bytes.size());
+            blocks.push_back(std::move(block));
+        }
+    }
+
     const auto docs_offset = header.directory_offset + header.section_count * IndexFormat::Section::kSize;
     const auto terms_offset = CheckedArithmetic::Add(docs_offset, docs_size);
     const auto postings_offset = CheckedArithmetic::Add(terms_offset, terms_size);
-    const auto postings_size = posting_count * IndexFormat::PostingRecord::kSize;
     const auto stats_offset = CheckedArithmetic::Add(postings_offset, postings_size);
     header.file_size = CheckedArithmetic::Add(stats_offset, IndexFormat::StatisticsRecord::kSize);
 
     Layout layout{header,
                   {{1, 0, docs_offset, docs_size, header.document_count},
                    {2, 0, terms_offset, terms_size, header.term_count},
-                   {3, 0, postings_offset, postings_size, posting_count},
-                   {4, 0, stats_offset, IndexFormat::StatisticsRecord::kSize, 1}}};
+                   {3, index.has_coordinates() ? static_cast<std::uint32_t>(encoding) : 0, postings_offset,
+                    postings_size, posting_count},
+                   {4, 0, stats_offset, IndexFormat::StatisticsRecord::kSize, 1}},
+                  std::move(blocks)};
     if (include_indexing) {
         layout.sections.push_back({5, 0, header.file_size, IndexFormat::IndexingRecord::kSize, 1});
         layout.header.file_size = CheckedArithmetic::Add(header.file_size, IndexFormat::IndexingRecord::kSize);
@@ -148,16 +167,25 @@ void IndexSaver::WriteDocuments(std::ostream& out, const std::vector<Document>& 
     }
 }
 
-void IndexSaver::WriteTerms(std::ostream& out, const std::vector<Term>& terms) {
+void IndexSaver::WriteTerms(std::ostream& out, const std::vector<Term>& terms, const Layout& layout) {
     std::uint64_t first_posting = 0;
-    for (const auto& term : terms) {
+    for (std::size_t i = 0; i < terms.size(); ++i) {
+        const auto& term = terms[i];
         const IndexFormat::TermRecord record{term.text, 0, first_posting, term.postings.size()};
         out << record;
-        first_posting += term.postings.size();
+        first_posting += layout.header.major_version == 2
+                             ? IndexFormat::CoordinateRecord::kPrefixSize + layout.blocks[i].bytes.size()
+                             : term.postings.size();
     }
 }
 
-void IndexSaver::WritePostings(std::ostream& out, const std::vector<Term>& terms) {
+void IndexSaver::WritePostings(std::ostream& out, const std::vector<Term>& terms, const Layout& layout) {
+    if (layout.header.major_version == 2) {
+        for (const auto& block : layout.blocks) {
+            out << block;
+        }
+        return;
+    }
     for (const auto& term : terms) {
         for (DocId doc : term.postings) {
             const IndexFormat::PostingRecord record{doc};

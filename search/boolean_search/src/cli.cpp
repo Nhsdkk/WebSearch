@@ -5,6 +5,7 @@
 #include <exception>
 #include <iomanip>
 #include <istream>
+#include <limits>
 #include <locale>
 #include <ostream>
 #include <ratio>
@@ -16,6 +17,7 @@
 #include "boolean_search/query.hpp"
 #include "index.hpp"
 #include "index_loader.hpp"
+#include "ranked_search.hpp"
 #include "tokenizer.hpp"
 
 namespace boolsearch {
@@ -40,8 +42,9 @@ class JsonWriter {
         output_ << '"';
     }
 
-    void Result(const indexing::Index& index, const std::string& query, const indexing::DocList& matches,
+    void Result(const indexing::Index& index, const std::string& query, const ranking::SearchResult& ranked,
                 double elapsed_ms, MatchMode mode) {
+        const auto& matches = ranked.hits;
         output_ << "{\"query\":";
         String(query);
         output_ << ",\"total\":" << matches.size() << ",\"elapsed_ms\":" << std::fixed << std::setprecision(6)
@@ -50,15 +53,24 @@ class JsonWriter {
             if (i != 0) {
                 output_ << ',';
             }
-            const auto id = matches[i];
+            const auto id = matches[i].document;
             const auto& document = index.documents()[id];
             output_ << "{\"id\":" << id << ",\"title\":";
             String(document.title);
             output_ << ",\"url\":";
             String(document.url);
+            output_ << ",\"score\":";
+            if (ranked.ranked) {
+                output_ << std::defaultfloat << std::setprecision(std::numeric_limits<double>::max_digits10)
+                        << matches[i].score;
+            } else {
+                output_ << "null";
+            }
             output_ << '}';
         }
-        output_ << "],\"mode\":\"" << MatchModes::Name(mode) << "\"}\n";
+        output_ << "],\"mode\":\"" << MatchModes::Name(mode) << "\",\"ranking\":\""
+                << (ranked.ranked ? "tf-idf" : "unavailable") << "\",\"query_type\":\""
+                << (ranked.strict ? "boolean" : "fuzzy") << "\"}\n";
     }
 
     void Error(const std::string& query, const std::string& message, MatchMode mode) {
@@ -85,6 +97,7 @@ int SearchCli::Run(const std::string& index_path, std::istream& input, std::ostr
     try {
         const auto index = indexing::IndexLoader{}.Load(index_path);
         const BooleanSearch search(index);
+        const ranking::RankedSearch ranker(index, search);
         bool query_errors = false;
         std::string query;
         while (std::getline(input, query)) {
@@ -96,7 +109,7 @@ int SearchCli::Run(const std::string& index_path, std::istream& input, std::ostr
             JsonWriter writer(record);
             try {
                 const auto start = std::chrono::steady_clock::now();
-                const auto matches = search.Search(query, mode);
+                const auto matches = ranker.Search(query, mode);
                 const auto elapsed =
                     std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count();
                 writer.Result(index, query, matches, elapsed, mode);

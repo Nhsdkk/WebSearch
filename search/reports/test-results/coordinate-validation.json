@@ -1,0 +1,14 @@
+{
+  "documents": 82889,
+  "terms": 512740,
+  "postings": 16298607,
+  "positions": 23755935,
+  "all_legacy_document_metadata_identical": true,
+  "all_legacy_postings_identical": true,
+  "all_legacy_collection_frequencies_identical": true,
+  "independent_position_documents": 52,
+  "independent_position_tokens": 9530,
+  "position_arrays_match_independent_tokenization": true,
+  "raw_sha256": "23cde747a825249e1d1084a7f124444724a857c6d46b46dc619a33f079e730fd",
+  "legacy_sha256": "cbd151d60081b2185cd9c70aac5ddbf5d004d57391862c6dd3efffbd124f733b"
+}

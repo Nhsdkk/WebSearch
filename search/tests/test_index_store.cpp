@@ -100,11 +100,15 @@ TEST_F(IndexStoreTest, RetainsStemLookupAndAnalysisWithItsOriginalSnapshot) {
     EXPECT_EQ(previous->Search("машина"), (indexing::DocList{0}));
     EXPECT_TRUE(previous->Search("машина", boolsearch::MatchMode::kExact).empty());
     EXPECT_TRUE(previous->zipf().available);
+    const auto ranked = previous->Rank("машина");
+    ASSERT_TRUE(ranked.ranked);
+    ASSERT_EQ(ranked.hits.size(), 1);
     const auto sha256 = previous->sha256();
     store.LoadUpload(files_.Read("second.bin"), "other.bin");
     EXPECT_EQ(previous->sha256(), sha256);
     EXPECT_NE(store.Snapshot()->sha256(), sha256);
     EXPECT_EQ(previous->Search("машина"), (indexing::DocList{0}));
+    EXPECT_DOUBLE_EQ(previous->Rank("машина").hits[0].score, ranked.hits[0].score);
     EXPECT_TRUE(store.Snapshot()->Search("машина").empty());
 }
 

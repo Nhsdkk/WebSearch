@@ -1,0 +1,151 @@
+Test project /Users/avnikittsev/PycharmProjects/WebSearch/search/build-gtest-core
+      Start  1: TokenizerTest.NormalizesLatinAndCyrillic
+ 1/73 Test  #1: TokenizerTest.NormalizesLatinAndCyrillic ...............................................   Passed    0.01 sec
+      Start  2: TokenizerTest.RejectsMalformedUtf8
+ 2/73 Test  #2: TokenizerTest.RejectsMalformedUtf8 .....................................................   Passed    0.01 sec
+      Start  3: TokenizerTest.PreservesCurrentAccentHyphenAndTechnicalNameRules
+ 3/73 Test  #3: TokenizerTest.PreservesCurrentAccentHyphenAndTechnicalNameRules ........................   Passed    0.01 sec
+      Start  4: SearchTest.IndexesTitlesAndDeduplicatesPostings
+ 4/73 Test  #4: SearchTest.IndexesTitlesAndDeduplicatesPostings ........................................   Passed    0.01 sec
+      Start  5: SearchTest.EvaluatesBooleanOperatorsAndPrecedence
+ 5/73 Test  #5: SearchTest.EvaluatesBooleanOperatorsAndPrecedence ......................................   Passed    0.01 sec
+      Start  6: SearchTest.RejectsMalformedQueries
+ 6/73 Test  #6: SearchTest.RejectsMalformedQueries .....................................................   Passed    0.01 sec
+      Start  7: SearchTest.RoundTripsIndexDeterministically
+ 7/73 Test  #7: SearchTest.RoundTripsIndexDeterministically ............................................   Passed    0.01 sec
+      Start  8: SearchTest.PreservesIndexingMetricsWhenReloadingAndSaving
+ 8/73 Test  #8: SearchTest.PreservesIndexingMetricsWhenReloadingAndSaving ..............................   Passed    0.01 sec
+      Start  9: SearchTest.DecodesAndPreservesTsvEscapes
+ 9/73 Test  #9: SearchTest.DecodesAndPreservesTsvEscapes ...............................................   Passed    0.01 sec
+      Start 10: SearchTest.RejectsInvalidTsv
+10/73 Test #10: SearchTest.RejectsInvalidTsv ...........................................................   Passed    0.01 sec
+      Start 11: SearchTest.HandlesEmptyCorpus
+11/73 Test #11: SearchTest.HandlesEmptyCorpus ..........................................................   Passed    0.00 sec
+      Start 12: SearchTest.MatchesDocumentByDocumentOracle
+12/73 Test #12: SearchTest.MatchesDocumentByDocumentOracle .............................................   Passed    0.02 sec
+      Start 13: IndexFileTest.RejectsEveryTruncation
+13/73 Test #13: IndexFileTest.RejectsEveryTruncation ...................................................   Passed    0.07 sec
+      Start 14: IndexFileTest.RejectsInvalidSectionsAndRecords
+14/73 Test #14: IndexFileTest.RejectsInvalidSectionsAndRecords .........................................   Passed    0.01 sec
+      Start 15: IndexFileTest.SkipsUnknownSectionInNewMinorVersion
+15/73 Test #15: IndexFileTest.SkipsUnknownSectionInNewMinorVersion .....................................   Passed    0.00 sec
+      Start 16: SearchCliTest.ProcessesCrLfBlankLinesAndFinalLineWithoutNewline
+16/73 Test #16: SearchCliTest.ProcessesCrLfBlankLinesAndFinalLineWithoutNewline ........................   Passed    0.01 sec
+      Start 17: SearchCliTest.ContinuesAfterQueryErrors
+17/73 Test #17: SearchCliTest.ContinuesAfterQueryErrors ................................................   Passed    0.01 sec
+      Start 18: SearchCliTest.ReportsInvalidUtf8AsValidJson
+18/73 Test #18: SearchCliTest.ReportsInvalidUtf8AsValidJson ............................................   Passed    0.00 sec
+      Start 19: SearchCliTest.WritesAllMatches
+19/73 Test #19: SearchCliTest.WritesAllMatches .........................................................   Passed    0.01 sec
+      Start 20: SearchCliTest.HandlesEmptyInput
+20/73 Test #20: SearchCliTest.HandlesEmptyInput ........................................................   Passed    0.00 sec
+      Start 21: SearchCliTest.ReportsStartupAndStreamFailures
+21/73 Test #21: SearchCliTest.ReportsStartupAndStreamFailures ..........................................   Passed    0.00 sec
+      Start 22: SearchCliTest.DefaultsToStemmingAndCanSelectExactForm
+22/73 Test #22: SearchCliTest.DefaultsToStemmingAndCanSelectExactForm ..................................   Passed    0.00 sec
+      Start 23: SearchCliTest.ExportsTfIdfScoresAndDistinguishesPartialAndStrictQueries
+23/73 Test #23: SearchCliTest.ExportsTfIdfScoresAndDistinguishesPartialAndStrictQueries ................   Passed    0.01 sec
+      Start 24: IndexFormatTest.Header
+24/73 Test #24: IndexFormatTest.Header .................................................................   Passed    0.00 sec
+      Start 25: IndexFormatTest.Section
+25/73 Test #25: IndexFormatTest.Section ................................................................   Passed    0.00 sec
+      Start 26: IndexFormatTest.Document
+26/73 Test #26: IndexFormatTest.Document ...............................................................   Passed    0.00 sec
+      Start 27: IndexFormatTest.Term
+27/73 Test #27: IndexFormatTest.Term ...................................................................   Passed    0.00 sec
+      Start 28: IndexFormatTest.Posting
+28/73 Test #28: IndexFormatTest.Posting ................................................................   Passed    0.00 sec
+      Start 29: IndexFormatTest.Statistics
+29/73 Test #29: IndexFormatTest.Statistics .............................................................   Passed    0.00 sec
+      Start 30: IndexFormatTest.EmptyStringsReplacePreviousValues
+30/73 Test #30: IndexFormatTest.EmptyStringsReplacePreviousValues ......................................   Passed    0.00 sec
+      Start 31: IndexFormatTest.IndexingTimings
+31/73 Test #31: IndexFormatTest.IndexingTimings ........................................................   Passed    0.00 sec
+      Start 32: CorpusReaderTest.DecodesEscapesAndHandlesBomBlankLinesAndCrlf
+32/73 Test #32: CorpusReaderTest.DecodesEscapesAndHandlesBomBlankLinesAndCrlf ..........................   Passed    0.01 sec
+      Start 33: CorpusReaderTest.ReadsEmptyCorpusAndRejectsMissingFile
+33/73 Test #33: CorpusReaderTest.ReadsEmptyCorpusAndRejectsMissingFile .................................   Passed    0.01 sec
+      Start 34: CorpusReaderTest.RejectsMalformedRecordsWithPhysicalLineNumber
+34/73 Test #34: CorpusReaderTest.RejectsMalformedRecordsWithPhysicalLineNumber .........................   Passed    0.00 sec
+      Start 35: TokenizationBenchmarkTest.MeasuresRoundedPrefixesAndMatchesIndexCounters
+35/73 Test #35: TokenizationBenchmarkTest.MeasuresRoundedPrefixesAndMatchesIndexCounters ...............   Passed    0.01 sec
+      Start 36: TokenizationBenchmarkTest.DefaultsToThreeMeasuredRepetitionsAfterWarmup
+36/73 Test #36: TokenizationBenchmarkTest.DefaultsToThreeMeasuredRepetitionsAfterWarmup ................   Passed    0.00 sec
+      Start 37: TokenizationBenchmarkTest.HandlesEmptyCorpusAndTextWithoutTokens
+37/73 Test #37: TokenizationBenchmarkTest.HandlesEmptyCorpusAndTextWithoutTokens .......................   Passed    0.00 sec
+      Start 38: TokenizationBenchmarkTest.RejectsInvalidRepetitionsAndMalformedInput
+38/73 Test #38: TokenizationBenchmarkTest.RejectsInvalidRepetitionsAndMalformedInput ...................   Passed    0.00 sec
+      Start 39: TokenizationBenchmarkMetricsTest.NormalizesByDecodedKibAndMeasuredRuns
+39/73 Test #39: TokenizationBenchmarkMetricsTest.NormalizesByDecodedKibAndMeasuredRuns .................   Passed    0.00 sec
+      Start 40: RussianStemmerTest.FollowsReferenceRulesAndLongestSuffixes
+40/73 Test #40: RussianStemmerTest.FollowsReferenceRulesAndLongestSuffixes .............................   Passed    0.01 sec
+      Start 41: RussianStemmerTest.LeavesNonRussianTokensUnchangedAndRejectsInvalidUtf8
+41/73 Test #41: RussianStemmerTest.LeavesNonRussianTokensUnchangedAndRejectsInvalidUtf8 ................   Passed    0.00 sec
+      Start 42: RussianStemmerTest.MatchesOfficialRussianReferenceVocabulary
+42/73 Test #42: RussianStemmerTest.MatchesOfficialRussianReferenceVocabulary ...........................   Passed    0.19 sec
+      Start 43: StemmingSearchTest.DefaultsToWordFormsAndPreservesExactMode
+43/73 Test #43: StemmingSearchTest.DefaultsToWordFormsAndPreservesExactMode ............................   Passed    0.01 sec
+      Start 44: StemmingSearchTest.AppliesFormsInsideBooleanOperatorsAndNegation
+44/73 Test #44: StemmingSearchTest.AppliesFormsInsideBooleanOperatorsAndNegation .......................   Passed    0.00 sec
+      Start 45: MatchModeTest.AcceptsOnlyExplicitModes
+45/73 Test #45: MatchModeTest.AcceptsOnlyExplicitModes .................................................   Passed    0.00 sec
+      Start 46: FrequencyTest.CountsAllOccurrencesAndRoundTripsVersion12
+46/73 Test #46: FrequencyTest.CountsAllOccurrencesAndRoundTripsVersion12 ...............................   Passed    0.01 sec
+      Start 47: FrequencyTest.KeepsLegacyIndexesSearchableWithoutInventingFrequencies
+47/73 Test #47: FrequencyTest.KeepsLegacyIndexesSearchableWithoutInventingFrequencies ..................   Passed    0.00 sec
+      Start 48: FrequencyTest.RejectsCorruptCollectionFrequencyPayloadsAndMetadata
+48/73 Test #48: FrequencyTest.RejectsCorruptCollectionFrequencyPayloadsAndMetadata .....................   Passed    0.00 sec
+      Start 49: FrequencyRecordTest.OwnsBinaryOperatorsAndValidation
+49/73 Test #49: FrequencyRecordTest.OwnsBinaryOperatorsAndValidation ...................................   Passed    0.00 sec
+      Start 50: ZipfTest.FitsKnownZipfAndMandelbrotDistributions
+50/73 Test #50: ZipfTest.FitsKnownZipfAndMandelbrotDistributions .......................................   Passed    0.00 sec
+      Start 51: ZipfTest.HandlesEmptySmallAndTiedDistributions
+51/73 Test #51: ZipfTest.HandlesEmptySmallAndTiedDistributions .........................................   Passed    0.00 sec
+      Start 52: ZipfTest.SamplesActualRanksAndPreservesEndpoints
+52/73 Test #52: ZipfTest.SamplesActualRanksAndPreservesEndpoints .......................................   Passed    0.01 sec
+      Start 53: QualityTest.CalculatesPrecisionAndRecallWithinJudgedPool
+53/73 Test #53: QualityTest.CalculatesPrecisionAndRecallWithinJudgedPool ...............................   Passed    0.00 sec
+      Start 54: QualityTest.RejectsWrongCorpusMissingJudgmentsAndInvalidRepetitions
+54/73 Test #54: QualityTest.RejectsWrongCorpusMissingJudgmentsAndInvalidRepetitions ....................   Passed    0.01 sec
+      Start 55: QualityTest.DefinesZeroRelevantPoolsAndRejectsDuplicateJudgments
+55/73 Test #55: QualityTest.DefinesZeroRelevantPoolsAndRejectsDuplicateJudgments .......................   Passed    0.00 sec
+      Start 56: PostingCodecTest.HasDocumentedBitLayoutAndCanonicalBoundaries
+56/73 Test #56: PostingCodecTest.HasDocumentedBitLayoutAndCanonicalBoundaries ..........................   Passed    0.01 sec
+      Start 57: PostingCodecTest.RejectsTruncationOverflowOverlongIntegersAndInvalidCoordinates
+57/73 Test #57: PostingCodecTest.RejectsTruncationOverflowOverlongIntegersAndInvalidCoordinates ........   Passed    0.00 sec
+      Start 58: PostingCodecTest.RoundTripsDeterministicGeneratedPostingLists
+58/73 Test #58: PostingCodecTest.RoundTripsDeterministicGeneratedPostingLists ..........................   Passed    0.03 sec
+      Start 59: PositionalIndexTest.RetainsTitleAndBodyPositionsAndRoundTripsBothEncodings
+59/73 Test #59: PositionalIndexTest.RetainsTitleAndBodyPositionsAndRoundTripsBothEncodings .............   Passed    0.00 sec
+      Start 60: PositionalIndexTest.RejectsInvalidBlockLengthsPayloadsAndCounters
+60/73 Test #60: PositionalIndexTest.RejectsInvalidBlockLengthsPayloadsAndCounters ......................   Passed    0.00 sec
+      Start 61: PositionalIndexTest.CompressionBenchmarkCountsSameDataAndRejectsLegacyIndexes
+61/73 Test #61: PositionalIndexTest.CompressionBenchmarkCountsSameDataAndRejectsLegacyIndexes ..........   Passed    0.00 sec
+      Start 62: PositionalIndexTest.FrequencyGroupsHaveDisjointDocumentFrequencyBoundaries
+62/73 Test #62: PositionalIndexTest.FrequencyGroupsHaveDisjointDocumentFrequencyBoundaries .............   Passed    0.01 sec
+      Start 63: PositionalIndexTest.EmptyPositionalIndexHasNoScoresOrTraversalPayload
+63/73 Test #63: PositionalIndexTest.EmptyPositionalIndexHasNoScoresOrTraversalPayload ..................   Passed    0.00 sec
+      Start 64: PositionalIndexTest.NewMajorVersionStillSkipsUnknownOptionalSections
+64/73 Test #64: PositionalIndexTest.NewMajorVersionStillSkipsUnknownOptionalSections ...................   Passed    0.00 sec
+      Start 65: PositionalIndexTest.FuzzyQueriesUseUnionAndExplicitBooleanQueriesKeepStrictSemantics
+65/73 Test #65: PositionalIndexTest.FuzzyQueriesUseUnionAndExplicitBooleanQueriesKeepStrictSemantics ...   Passed    0.00 sec
+      Start 66: PositionalIndexTest.IgnoresNegativeOperandsForScoringAndHandlesEmptyDocumentNorms
+66/73 Test #66: PositionalIndexTest.IgnoresNegativeOperandsForScoringAndHandlesEmptyDocumentNorms ......   Passed    0.00 sec
+      Start 67: PositionalIndexTest.UsesDocumentTfAndFullVectorCosineNormalization
+67/73 Test #67: PositionalIndexTest.UsesDocumentTfAndFullVectorCosineNormalization .....................   Passed    0.00 sec
+      Start 68: PositionalIndexTest.LegacyFilesRetainBooleanBehaviorWithoutInventedTf
+68/73 Test #68: PositionalIndexTest.LegacyFilesRetainBooleanBehaviorWithoutInventedTf ..................   Passed    0.00 sec
+      Start 69: PositionalIndexTest.SumsStemTfBeforeWeightingAndKeepsExactModeDistinct
+69/73 Test #69: PositionalIndexTest.SumsStemTfBeforeWeightingAndKeepsExactModeDistinct .................   Passed    0.00 sec
+      Start 70: FrontendTest.PreservesModesChartsAndIndexReplacementState
+70/73 Test #70: FrontendTest.PreservesModesChartsAndIndexReplacementState ..............................   Passed    0.21 sec
+      Start 71: ExportCorpusTest.ReadsLiteralEnvironmentValues
+71/73 Test #71: ExportCorpusTest.ReadsLiteralEnvironmentValues .........................................   Passed    0.09 sec
+      Start 72: ExportCorpusTest.EscapesFieldBoundaries
+72/73 Test #72: ExportCorpusTest.EscapesFieldBoundaries ................................................   Passed    0.08 sec
+      Start 73: ExportCorpusTest.ValidatesUuids
+73/73 Test #73: ExportCorpusTest.ValidatesUuids ........................................................   Passed    0.10 sec
+
+100% tests passed, 0 tests failed out of 73
+
+Total Test time (real) =   1.20 sec

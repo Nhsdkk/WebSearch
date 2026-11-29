@@ -25,6 +25,8 @@
 #include <utility>
 #include <vector>
 
+#include "index_loader.hpp"
+#include "index_saver.hpp"
 #include "test_files.hpp"
 #include "test_process.hpp"
 
@@ -260,7 +262,8 @@ TEST_F(WebApiTest, PaginatesSearchAndReturnsMetadata) {
     EXPECT_EQ(first["total_pages"].As<int>(), 2);
     ASSERT_EQ(first["results"].GetSize(), 50);
     const auto result = first["results"][0];
-    EXPECT_EQ(result.GetSize(), 3);
+    EXPECT_EQ(result.GetSize(), 4);
+    EXPECT_GE(result["score"].As<double>(), 0);
     EXPECT_EQ(result["id"].As<int>(), 0);
     EXPECT_EQ(result["title"].As<std::string>(), "<Первая>");
     EXPECT_EQ(result["url"].As<std::string>(), "https://example.test/0");
@@ -445,18 +448,53 @@ TEST_F(WebApiTest, UploadSizeLimitPreservesActiveIndex) {
 }
 
 TEST_F(WebApiTest, AcceptsIndexWithoutTimings) {
-    std::ifstream input(std::string(SEARCH_SOURCE_DIR) + "/data/demo.bin", std::ios::binary);
-    ASSERT_TRUE(input);
-    std::string bytes{std::istreambuf_iterator<char>(input), {}};
-    // Convert the optional timing section to an unknown section. Its payload is
-    // ignored by readers, just as in a version 1.0 index.
-    ASSERT_GE(bytes.size(), 224);
-    bytes[64 + 4 * 32] = 99;
-    const auto response = http_.Upload(bytes, "legacy.bin");
+    const auto source = indexing::IndexLoader{}.Load(std::string(SEARCH_SOURCE_DIR) + "/data/demo.bin");
+    auto statistics = source.statistics();
+    statistics.indexing.reset();
+    const indexing::Index legacy(source.documents(), source.terms(), statistics);
+    indexing::IndexSaver{}.Save(legacy, files_.Path("legacy.bin").string());
+    const auto response = http_.Upload(files_.Read("legacy.bin"), "legacy.bin");
     ASSERT_EQ(response.status, 200);
     EXPECT_TRUE(response.Json()["total_seconds"].IsNull());
     EXPECT_EQ(response.Json()["documents"].As<int>(), 5);
     EXPECT_EQ(http_.Search("!несуществующийтерм").Json()["total"].As<int>(), 5);
+    EXPECT_EQ(http_.Search("машина").Json()["ranking"].As<std::string>(), "unavailable");
+    EXPECT_FALSE(http_.Request("/api/benchmark/compression").Json()["available"].As<bool>());
+    EXPECT_EQ(http_.Request("/api/benchmark/compression", "{}").status, 400);
+}
+
+TEST_F(WebApiTest, RanksPartialQueriesAndFiltersExplicitBooleanQueries) {
+    const auto partial = http_.Search("машина велосипед");
+    ASSERT_EQ(partial.status, 200);
+    const auto fuzzy = partial.Json();
+    EXPECT_EQ(fuzzy["total"].As<int>(), 56);
+    EXPECT_EQ(fuzzy["ranking"].As<std::string>(), "tf-idf");
+    EXPECT_EQ(fuzzy["query_type"].As<std::string>(), "fuzzy");
+    for (std::size_t i = 1; i < fuzzy["results"].GetSize(); ++i) {
+        EXPECT_LE(fuzzy["results"][i]["score"].As<double>(), fuzzy["results"][i - 1]["score"].As<double>());
+    }
+    const auto strict = http_.Search("машина && велосипед").Json();
+    EXPECT_EQ(strict["total"].As<int>(), 0);
+    EXPECT_EQ(strict["query_type"].As<std::string>(), "boolean");
+}
+
+TEST_F(WebApiTest, BenchmarksCompressionOfThePinnedIndexAndValidatesOptions) {
+    const auto config = http_.Request("/api/benchmark/compression");
+    ASSERT_EQ(config.status, 200);
+    EXPECT_TRUE(config.Json()["available"].As<bool>());
+    const auto response = http_.Request("/api/benchmark/compression", R"({"repetitions":1})");
+    ASSERT_EQ(response.status, 200);
+    const auto report = response.Json();
+    EXPECT_EQ(report["index_name"].As<std::string>(), "corpus.bin");
+    EXPECT_EQ(report["groups"].GetSize(), 4);
+    EXPECT_EQ(report["groups"][0]["positions"].As<int>(), http_.Request("/api/stats").Json()["tokens"].As<int>());
+    EXPECT_EQ(report["compressed_index_bytes"].As<std::uint64_t>(),
+              http_.Request("/api/stats").Json()["index_bytes"].As<std::uint64_t>());
+    for (const auto* payload : {"[]", "{bad", "{\"repetitions\":0}", "{\"repetitions\":21}"}) {
+        EXPECT_EQ(http_.Request("/api/benchmark/compression", payload).status, 400);
+    }
+    EXPECT_EQ(http_.Upload("broken").status, 400);
+    EXPECT_TRUE(http_.Request("/api/benchmark/compression").Json()["available"].As<bool>());
 }
 
 TEST_F(WebApiTest, ExposesRankedCollectionFrequenciesAndDownloads) {

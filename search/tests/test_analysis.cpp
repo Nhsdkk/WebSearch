@@ -32,7 +32,8 @@ TEST_F(FrequencyTest, CountsAllOccurrencesAndRoundTripsVersion12) {
     ASSERT_TRUE(index.frequencies());
     EXPECT_EQ(*index.frequencies(), (std::vector<std::uint64_t>{2, 4, 3}));
     EXPECT_EQ(index.Lookup("b"), (indexing::DocList{0, 1}));
-    indexing::IndexSaver{}.Save(index, files_.Path("cf.bin").string(), 1);
+    const indexing::Index legacy(index.documents(), index.terms(), index.statistics(), index.frequencies());
+    indexing::IndexSaver{}.Save(legacy, files_.Path("cf.bin").string(), 1);
     const auto loaded = indexing::IndexLoader{}.Load(files_.Path("cf.bin").string());
     EXPECT_EQ(loaded.frequencies(), index.frequencies());
     std::istringstream input(files_.Read("cf.bin"), std::ios::binary);
@@ -80,6 +81,7 @@ TEST_F(FrequencyTest, RejectsCorruptCollectionFrequencyPayloadsAndMetadata) {
     }
     std::stringstream old_header(original, std::ios::binary | std::ios::in | std::ios::out);
     header.minor_version = 1;
+    header.major_version = 1;
     old_header << header;
     files_.Write("bad.bin", old_header.str());
     EXPECT_THROW(indexing::IndexLoader{}.Load(files_.Path("bad.bin").string()), std::runtime_error);

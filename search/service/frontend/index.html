@@ -143,7 +143,9 @@
               <button class="primary" type="submit">Найти</button>
             </div>
             <label class="mode"><input id="word-forms" type="checkbox" checked> Искать все словоформы</label>
-            <p class="help" id="syntax">Пробел или <kbd>&amp;&amp;</kbd> — И, <kbd>||</kbd> — ИЛИ, <kbd>!</kbd> — НЕ. Скобки меняют порядок.</p>
+            <p class="help">Слова через пробел — частичное совпадение с ранжированием TF-IDF.
+              Для строгого совпадения используйте &amp;&amp;, ||, ! и скобки.</p>
+            <p class="help" id="syntax"><kbd>&amp;&amp;</kbd> — И, <kbd>||</kbd> — ИЛИ, <kbd>!</kbd> — НЕ. Скобки меняют порядок.</p>
           </form>
           <div class="samples" id="samples">
             <p>Примеры запросов</p>
@@ -165,9 +167,10 @@
           <form class="benchmark-form" id="benchmark-form">
             <label for="benchmark-kind">Что измерить</label>
             <select id="benchmark-kind">
-              <option value="search">Булев поиск</option>
+              <option value="search">Поиск TF-IDF</option>
+              <option value="compression">Сжатие координатных блоков</option>
               <option value="tokenizer">Токенизация</option>
-              <option value="quality">Качество поиска</option>
+              <option value="quality">Словоформы: булева выборка</option>
             </select>
             <div id="benchmark-query-fields">
               <label for="benchmark-queries">Запросы, по одному на строку</label>
@@ -333,7 +336,9 @@
         history.replaceState(null, '', params.size ? `/?${params}` : '/');
         renderStats(stats);
         if (params.get('view') === 'analysis') loadAnalysis();
-        if (params.get('view') === 'benchmark' && byId('benchmark-kind').value === 'quality') initBenchmark();
+        if (params.get('view') === 'benchmark' && ['quality', 'compression'].includes(byId('benchmark-kind').value)) {
+          initBenchmark();
+        }
         status('index-status', 'Индекс загружен.');
       } catch (error) {
         status('index-status', error.message, true);
@@ -361,11 +366,20 @@
         address.className = 'url';
         address.textContent = result.url;
         item.append(address);
+        if (typeof result.score === 'number') {
+          const score = document.createElement('span');
+          score.className = 'help';
+          score.textContent = `TF-IDF: ${result.score.toFixed(4)}`;
+          item.append(score);
+        }
         byId('results').append(item);
       }
 
       const label = body.total === 0 ? 'Совпадений нет' : `Найдено: ${number.format(body.total)}`;
-      status('search-status', `${label} · ${milliseconds(body.elapsed_ms)} мс`);
+      const ranking = body.ranking === 'tf-idf'
+        ? ` · ${body.query_type === 'fuzzy' ? 'частичное совпадение' : 'строгий булев запрос'} · TF-IDF`
+        : body.notice ? ' · Для TF-IDF перестройте индекс в BIDX 2.0' : '';
+      status('search-status', `${label} · ${milliseconds(body.elapsed_ms)} мс${ranking}`);
       byId('pagination').hidden = body.total_pages < 2;
       byId('page-number').textContent = `Страница ${body.page} из ${body.total_pages}`;
       paginationLink('previous', body.query, body.page - 1, body.page > 1, body.mode);
@@ -430,21 +444,27 @@
       benchmarkReady = false;
       const tokenizer = byId('benchmark-kind').value === 'tokenizer';
       const quality = byId('benchmark-kind').value === 'quality';
-      byId('benchmark-query-fields').hidden = tokenizer || quality;
-      byId('benchmark-mode-field').hidden = tokenizer || quality;
-      byId('benchmark-queries').required = !tokenizer && !quality;
-      byId('benchmark-source').hidden = !tokenizer && !quality;
+      const compression = byId('benchmark-kind').value === 'compression';
+      byId('benchmark-query-fields').hidden = tokenizer || quality || compression;
+      byId('benchmark-mode-field').hidden = tokenizer || quality || compression;
+      byId('benchmark-queries').required = !tokenizer && !quality && !compression;
+      byId('benchmark-source').hidden = !tokenizer && !quality && !compression;
       byId('benchmark-source').textContent = '';
       byId('benchmark-submit').disabled = true;
       byId('benchmark-results').hidden = true;
       status('benchmark-status', 'Загрузка настроек…');
       try {
         const config = await api(quality ? '/api/benchmark/quality'
+          : compression ? '/api/benchmark/compression'
           : tokenizer ? '/api/benchmark/tokenizer' : '/api/benchmark', {
           signal: controller.signal,
         });
         if (benchmarkConfigRequest !== controller) return;
-        if (quality) {
+        if (compression) {
+          if (!config.available) throw new Error(config.reason);
+          byId('benchmark-source').textContent = `${config.index_name}: uint32 против gap + Variable Byte. ` +
+            'Один прогрев, обход всех документов и позиций. После загрузки поиск работает по распакованным массивам.';
+        } else if (quality) {
           if (!config.available) throw new Error(config.reason);
           byId('benchmark-source').textContent = `${config.query_count} размеченных запросов · ${config.index_name}. ` +
             'P@20 и полнота в размеченном пуле сравниваются для точной формы и всех словоформ.';
@@ -468,7 +488,46 @@
 
     byId('benchmark-kind').addEventListener('change', initBenchmark);
 
+    function renderCompression(report) {
+      const header = document.createElement('tr');
+      for (const title of ['Группа', 'Термы', 'Документы в списках', 'Позиции', 'uint32, МиБ', 'VByte, МиБ',
+                           'Размер VByte / uint32', 'Обход uint32, мс', 'Обход VByte, мс']) {
+        const cell = document.createElement('th');
+        cell.textContent = title;
+        header.append(cell);
+      }
+      byId('measurement-columns').replaceChildren(header);
+      byId('benchmark-heading').textContent = `Сжатие координатных блоков — ${report.index_name}`;
+
+      const names = {all:'Все', rare:`Редкие: df ≤ ${report.rare_max_df}`,
+        medium:`Средние: ${report.rare_max_df} < df ≤ ${report.medium_max_df}`,
+        frequent:`Частые: df > ${report.medium_max_df}`};
+      for (const group of report.groups) {
+        const row = document.createElement('tr');
+        const ratio = group.raw_bytes === 0 ? '—' : `${number.format(100 * group.compressed_bytes / group.raw_bytes)}%`;
+        for (const value of [names[group.name], number.format(group.terms), number.format(group.postings),
+          number.format(group.positions), number.format(group.raw_bytes / 1048576),
+          number.format(group.compressed_bytes / 1048576), ratio,
+          milliseconds(group.raw_scan_ms), milliseconds(group.compressed_scan_ms)]) {
+          const cell = document.createElement('td');
+          cell.textContent = value;
+          row.append(cell);
+        }
+        byId('measurements').append(row);
+      }
+
+      status('benchmark-status', `Весь индекс: ${number.format(report.raw_index_bytes / 1048576)} → ` +
+        `${number.format(report.compressed_index_bytes / 1048576)} МиБ. Кодирование: ` +
+        `${milliseconds(report.raw_encode_ms)} / ${milliseconds(report.compressed_encode_ms)} мс. ` +
+        `${report.repetitions} повторения; контрольные суммы обходов совпадают.`);
+      byId('benchmark-results').hidden = false;
+    }
+
     function renderBenchmark(report, kind) {
+      if (kind === 'compression') {
+        renderCompression(report);
+        return;
+      }
       const tokenizer = kind === 'tokenizer';
       const quality = kind === 'quality';
       const columns = quality
@@ -541,6 +600,7 @@
           payload.mode = byId('benchmark-mode').value;
         }
         const endpoint = kind === 'quality' ? '/api/benchmark/quality'
+          : kind === 'compression' ? '/api/benchmark/compression'
           : kind === 'tokenizer' ? '/api/benchmark/tokenizer' : '/api/benchmark';
         const report = await api(endpoint, {
           method: 'POST',
@@ -643,7 +703,7 @@
       byId('search-tab').removeAttribute('aria-current');
       byId('benchmark-tab').setAttribute('aria-current', 'page');
       byId('page-title').textContent = 'Замеры';
-      byId('page-intro').textContent = 'Измерьте время поиска по индексу или токенизации исходного корпуса.';
+      byId('page-intro').textContent = 'Сравните скорость поиска, токенизацию и сжатие координатных блоков.';
       initBenchmark();
     } else if (params.get('view') === 'analysis') {
       byId('search-panel').hidden = true;

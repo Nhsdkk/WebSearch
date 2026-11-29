@@ -26,12 +26,15 @@ class Indexer {
     struct Occurrence {
         std::string term;
         DocId doc = 0;
-        std::uint64_t count = 1;
+        std::uint32_t count = 1;
+        // Local token position before grouping; offset into Corpus::positions afterwards.
+        std::uint64_t position_begin = 0;
     };
 
     struct Corpus {
         std::vector<Document> documents;
         std::vector<Occurrence> occurrences;
+        std::vector<std::uint32_t> positions;
         Statistics statistics;
         std::vector<std::uint64_t> frequencies;
     };

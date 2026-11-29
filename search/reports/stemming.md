@@ -1,5 +1,10 @@
 # Поиск без учёта словоформ: русский стемминг
 
+Здесь зафиксирована оценка булевой выдачи до ЛР8 на сохранённом
+`data/corpus-v1.2.bin`. После ЛР6 `data/corpus.bin` содержит BIDX 2.0;
+его ранжированная выдача и отдельные примеры описаны в [ЛР8](tfidf.md).
+SHA-привязанный top-20 набор этого отчёта следует запускать с исходным 1.2.
+
 ## Метод и включение в поиск
 
 В отдельном модуле `morphology` реализован класс `RussianStemmer` по
@@ -37,9 +42,9 @@
 по DocId; в веб-выдаче по-прежнему 50 документов на страницу.
 
 ```sh
-search/build-clion-userver/boolean_search search/data/corpus.bin --mode stem \
+search/build-clion-userver/boolean_search search/data/corpus-v1.2.bin --mode stem \
   < search/data/relevance-queries.txt > search/build-clion-userver/forms.jsonl
-search/build-clion-userver/boolean_search search/data/corpus.bin --mode exact \
+search/build-clion-userver/boolean_search search/data/corpus-v1.2.bin --mode exact \
   < search/data/relevance-queries.txt > search/build-clion-userver/exact.jsonl
 ```
 

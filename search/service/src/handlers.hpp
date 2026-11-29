@@ -97,6 +97,15 @@ class QualityHandler final : public IndexHandler {
                               userver::server::request::RequestContext&) const override;
 };
 
+class CompressionHandler final : public IndexHandler {
+   public:
+    static constexpr std::string_view kName = "handler-compression";
+    using IndexHandler::IndexHandler;
+
+    std::string HandleRequest(userver::server::http::HttpRequest& request,
+                              userver::server::request::RequestContext&) const override;
+};
+
 }  // namespace search_web
 
 #endif  // WEBSEARCH_SEARCH_SERVICE_SRC_HANDLERS_HPP_

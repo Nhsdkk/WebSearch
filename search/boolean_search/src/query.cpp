@@ -15,7 +15,11 @@ using indexing::Index;
 BooleanSearch::BooleanSearch(const Index& index) : index_(index), stems_(index) {}
 
 DocList BooleanSearch::Search(const std::string& query, MatchMode mode) const {
-    return Parser(index_, stems_, query, mode).Run();
+    return Evaluate(query, mode, false).documents;
+}
+
+BooleanSearch::Evaluation BooleanSearch::Evaluate(const std::string& query, MatchMode mode, bool allow_partial) const {
+    return Parser(index_, stems_, query, mode, allow_partial).Run();
 }
 
 DocList BooleanSearch::Intersect(const DocList& a, const DocList& b) {

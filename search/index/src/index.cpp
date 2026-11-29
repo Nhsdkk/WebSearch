@@ -2,6 +2,7 @@
 
 #include <cstddef>
 #include <optional>
+#include <stdexcept>
 #include <string>
 #include <utility>
 #include <vector>
@@ -30,13 +31,20 @@ double IndexingTimings::KibPerSecond(std::uint64_t text_bytes) const {
 }
 
 Index::Index(std::vector<Document> documents, std::vector<Term> terms, const Statistics& statistics,
-             std::optional<std::vector<std::uint64_t>> frequencies)
+             std::optional<std::vector<std::uint64_t>> frequencies, bool has_coordinates, compression::Encoding encoding)
     : documents_(std::move(documents)),
       terms_(std::move(terms)),
       statistics_(statistics),
-      frequencies_(std::move(frequencies)) {}
+      frequencies_(std::move(frequencies)),
+      has_coordinates_(has_coordinates),
+      encoding_(encoding) {}
 
 const DocList& Index::Lookup(const std::string& term) const {
+    const auto* found = Find(term);
+    return found ? found->postings : empty_postings_;
+}
+
+const Term* Index::Find(const std::string& term) const {
     std::size_t left = 0;
     std::size_t right = terms_.size();
 
@@ -48,6 +56,51 @@ const DocList& Index::Lookup(const std::string& term) const {
             right = middle;
         }
     }
-    return left < terms_.size() && terms_[left].text == term ? terms_[left].postings : empty_postings_;
+    return left < terms_.size() && terms_[left].text == term ? &terms_[left] : nullptr;
+}
+
+void Index::ValidateCoordinates() const {
+    if (!has_coordinates_) {
+        return;
+    }
+    if (!frequencies_ || frequencies_->size() != terms_.size()) {
+        throw std::runtime_error("Positional indexes require collection frequencies");
+    }
+
+    std::uint64_t total = 0;
+    for (std::size_t i = 0; i < terms_.size(); ++i) {
+        const auto& term = terms_[i];
+        if (term.coordinates.frequencies.size() != term.postings.size() ||
+            term.coordinates.positions.size() != frequencies_->at(i) ||
+            term.coordinates.positions.size() > statistics_.token_count - total) {
+            throw std::runtime_error("Coordinate counters do not match index statistics");
+        }
+        std::size_t cursor = 0;
+        for (std::size_t posting = 0; posting < term.postings.size(); ++posting) {
+            const auto doc = term.postings[posting];
+            const auto frequency = term.coordinates.frequencies[posting];
+            if (doc >= documents_.size() || (posting != 0 && doc <= term.postings[posting - 1])) {
+                throw std::runtime_error("Coordinate document ID out of range");
+            }
+            if (frequency == 0 || frequency > term.coordinates.positions.size() - cursor) {
+                throw std::runtime_error("Invalid per-document term frequency");
+            }
+            for (std::uint32_t position = 0; position < frequency; ++position) {
+                const auto value = term.coordinates.positions[cursor];
+                if (value >= statistics_.token_count || value == UINT32_MAX ||
+                    (position != 0 && value <= term.coordinates.positions[cursor - 1])) {
+                    throw std::runtime_error("Invalid or non-increasing token position");
+                }
+                ++cursor;
+            }
+        }
+        if (cursor != term.coordinates.positions.size()) {
+            throw std::runtime_error("Unreferenced coordinates");
+        }
+        total += term.coordinates.positions.size();
+    }
+    if (total != statistics_.token_count) {
+        throw std::runtime_error("Coordinate total does not match token count");
+    }
 }
 }  // namespace indexing

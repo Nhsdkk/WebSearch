@@ -1,5 +1,10 @@
 # ЛР4 — Булев поиск
 
+Здесь сохранены измерения и поведение до ЛР6/ЛР8. Старый полный индекс
+`data/corpus-v1.2.bin` остаётся доступен; `data/corpus.bin` теперь соответствует
+BIDX 2.0. Изменения формата и ранжирования приведены в [ЛР6](compression.md)
+и [ЛР8](tfidf.md).
+
 ## Разбор и вычисление запроса
 
 ```text
@@ -60,7 +65,7 @@ unary       := { "!" } (term | "(" expression ")")
 | `(россия \|\| москва) && (политика \|\| экономика) !спорт` | 928 | 0,158875 | 0,170566 | 0,256459 |
 | `!(и && в) \|\| !(на && не)` | 33 541 | 0,532709 | 0,602335 | 0,772958 |
 
-Для повторения запустите сервис с `SEARCH_INDEX=data/corpus.bin` и отправьте
+Для повторения запустите сервис с `SEARCH_INDEX=data/corpus-v1.2.bin` и отправьте
 `{"repetitions":100,"mode":"exact"}` на `POST /api/benchmark` или запустите те же запросы на
 вкладке «Замеры». Число совпадений по всем десяти запросам совпало с замером
 от 6 ноября 2026 года. Старый запуск до перехода на userver дал в среднем
@@ -130,7 +135,7 @@ HTTP-тесты запускают индексатор и сервис с ко�
 
 ```sh
 ctest --test-dir search/build-clion-userver --output-on-failure --parallel 6
-search/build-clion-userver/boolean_search search/data/corpus.bin --mode exact \
+search/build-clion-userver/boolean_search search/data/corpus-v1.2.bin --mode exact \
   < search/data/queries.txt > search/build-clion-userver/results.jsonl
 ```
 

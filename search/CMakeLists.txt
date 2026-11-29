@@ -10,9 +10,12 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
 
 add_subdirectory(common modules/common)
+add_subdirectory(compression modules/compression)
 add_subdirectory(index modules/index)
 add_subdirectory(morphology modules/morphology)
 add_subdirectory(boolean_search modules/boolean_search)
+add_subdirectory(ranking modules/ranking)
+target_link_libraries(boolean_search_cli PUBLIC search_ranking)
 add_subdirectory(analysis modules/analysis)
 
 set(SEARCH_BUILD_WEB AUTO CACHE STRING "Build the userver search service (AUTO, ON, or OFF)")
