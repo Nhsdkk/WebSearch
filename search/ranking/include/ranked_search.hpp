@@ -30,7 +30,8 @@ struct SearchResult {
 class RankedSearch {
    public:
     RankedSearch(const indexing::Index& index, const boolsearch::BooleanSearch& boolean);
-    SearchResult Search(const std::string& query, boolsearch::MatchMode mode = boolsearch::MatchMode::kStem) const;
+    SearchResult Search(const std::string& query, boolsearch::MatchMode mode = boolsearch::MatchMode::kStem,
+                        boolsearch::SearchOptions options = {}) const;
     bool available() const { return index_.has_coordinates(); }
 
     // Logarithmic TF and smoothed IDF; document and query vectors use the same weight.

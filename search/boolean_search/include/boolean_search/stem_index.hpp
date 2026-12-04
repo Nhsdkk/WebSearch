@@ -17,6 +17,11 @@ class StemIndex {
         std::string stem;
         indexing::DocList postings;
         std::vector<std::uint32_t> frequencies;
+        std::vector<std::uint32_t> positions;
+
+        void Append(const Entry& source, std::size_t posting, std::size_t& position, bool coordinates);
+        void AppendMerged(const Entry& left, const Entry& right, std::size_t i, std::size_t j,
+                          std::size_t& left_position, std::size_t& right_position, bool coordinates);
     };
 
     explicit StemIndex(const indexing::Index& index);

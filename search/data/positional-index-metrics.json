@@ -1,0 +1,22 @@
+{
+  "encoding": "vbyte",
+  "skip_stride": 0,
+  "documents": 82889,
+  "terms": 512740,
+  "tokens": 23755935,
+  "text_bytes": 314686487,
+  "index_bytes": 115478656,
+  "positions": 23755935,
+  "postings": 16298607,
+  "average_positions_per_term": 46.331347,
+  "average_positions_per_posting": 1.457544,
+  "average_term_characters": 9.209164,
+  "average_token_characters": 6.021506,
+  "build_ms": 11430.799458,
+  "write_ms": 530.676166,
+  "total_seconds": 11.961476,
+  "ms_per_document": 0.144307,
+  "ms_per_kib": 0.038923,
+  "documents_per_second": 6929.663413,
+  "kib_per_second": 25691.731699
+}

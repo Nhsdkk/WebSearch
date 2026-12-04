@@ -196,8 +196,8 @@ DocId, tf и каждую позицию**, восстанавливает аб�
 Из корня репозитория, после сборки сервиса:
 
 ```sh
-search/build-clion-userver/boolean_index search/data/corpus.tsv search/data/corpus-v2-raw.bin --compression raw32
-search/build-clion-userver/boolean_index search/data/corpus.tsv search/data/corpus-v2-vbyte.bin --compression vbyte
+search/build-clion-userver/boolean_index search/data/corpus.tsv search/data/corpus-v2-raw.bin --compression raw32 --skip-stride 0
+search/build-clion-userver/boolean_index search/data/corpus.tsv search/data/corpus-v2-vbyte.bin --compression vbyte --skip-stride 0
 python3 search/tools/run_compression_study.py --base-url http://127.0.0.1:8081 \
   --raw search/data/corpus-v2-raw.bin --compressed search/data/corpus-v2-vbyte.bin \
   --output search/data/compression-metrics.json

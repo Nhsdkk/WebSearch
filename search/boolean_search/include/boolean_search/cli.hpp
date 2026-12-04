@@ -11,7 +11,7 @@ namespace boolsearch {
 class SearchCli {
    public:
     int Run(const std::string& index_path, std::istream& input, std::ostream& output, std::ostream& errors,
-            MatchMode mode = MatchMode::kStem) const;
+            MatchMode mode = MatchMode::kStem, bool use_jumps = true) const;
 };
 
 }  // namespace boolsearch

@@ -38,7 +38,9 @@ components_manager:
       frontend-path: service/frontend/index.html
       quality-dataset-path: $quality-dataset
       quality-dataset-path#env: SEARCH_QUALITY_DATASET
-      quality-dataset-path#fallback: data/relevance-judgments.json
+      quality-dataset-path#fallback: data/relevance-judgments-v2.1.json
+      jump-training-path: data/jump-train-queries.txt
+      jump-test-path: data/jump-test-queries.txt
     handler-frontend:
       path: /
       method: GET
@@ -81,3 +83,9 @@ components_manager:
       task_processor: benchmark-task-processor
       max_requests_in_flight: 1
       max_request_size: 1024
+    handler-jumps:
+      path: /api/benchmark/jumps
+      method: GET,POST
+      task_processor: benchmark-task-processor
+      max_requests_in_flight: 1
+      max_request_size: 2048

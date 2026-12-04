@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-29",
+  "corpus": "corpus-v2.1.bin",
+  "phrase_pagination": {
+    "query": "«ключевая ставка»",
+    "stem_total": 102,
+    "page_size": 50,
+    "pages": 3,
+    "page_2_preserves_query_and_mode": true,
+    "exact_total": 26,
+    "mode_switch_resets_page": true
+  },
+  "jump_chart_visible_after_fix": true,
+  "jump_results_cleared_after_demo_upload": true,
+  "demo_upload_documents": 5,
+  "restored_corpus_documents": 82889,
+  "quality_macro_p_at20": [
+    0.45,
+    0.478125
+  ],
+  "quality_ui_labels_boolean_evaluation": true,
+  "additional_ui_runs": [
+    {
+      "repetitions": 7,
+      "batch_size": 10,
+      "selected_stride": 24,
+      "test_baseline_us": 115.43,
+      "test_selected_us": 112.065,
+      "displayed_speedup": 1.03,
+      "chart_hidden_bug_detected": true
+    },
+    {
+      "repetitions": 7,
+      "batch_size": 10,
+      "selected_stride": 2,
+      "test_baseline_us": 118.506,
+      "test_selected_us": 120.09,
+      "displayed_speedup": 0.987,
+      "chart_visible": true
+    }
+  ],
+  "note": "UI observations, rounded displayed times; main reproducible C++ measurement is data/jump-metrics.json. No timing pass threshold."
+}

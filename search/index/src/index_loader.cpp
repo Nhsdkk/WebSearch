@@ -31,6 +31,7 @@ struct IndexLoader::Directory {
     std::optional<IndexFormat::Section> indexing;
     std::optional<IndexFormat::Section> frequencies;
     bool coordinates = false;
+    std::optional<IndexFormat::Section> skips;
 
     void Validate(const Header& header) const {
         const bool valid_documents = documents.count == header.document_count &&
@@ -52,6 +53,10 @@ struct IndexLoader::Directory {
         }
         if (coordinates && !frequencies) {
             throw std::runtime_error("Positional index has no collection frequencies");
+        }
+        if (skips &&
+            (header.major_version != 2 || header.minor_version < 1 || skips->size < IndexFormat::SkipHeader::kSize)) {
+            throw std::runtime_error("Invalid jump section version or size");
         }
         if (frequencies &&
             ((header.major_version == 1 && header.minor_version < 2) || frequencies->count != header.term_count ||
@@ -86,8 +91,9 @@ Index IndexLoader::Load(const std::string& path) const {
     const auto statistics = ReadStatistics(input, directory, term_characters);
 
     auto frequencies = ReadFrequencies(input, directory, terms, statistics.token_count);
+    auto skips = ReadSkips(input, directory, terms);
     Index index(std::move(documents), std::move(terms), statistics, std::move(frequencies), directory.coordinates,
-                static_cast<compression::Encoding>(directory.postings.flags));
+                static_cast<compression::Encoding>(directory.postings.flags), std::move(skips));
     index.ValidateCoordinates();
     return index;
 }
@@ -113,12 +119,15 @@ IndexLoader::Directory IndexLoader::ReadDirectory(std::istream& input, const Hea
                         IndexFormat::FindSection(sections, 4),
                         std::nullopt,
                         std::nullopt,
-                        header.major_version == 2};
+                        header.major_version == 2,
+                        std::nullopt};
     for (const auto& section : sections) {
         if (section.type == 5) {
             directory.indexing = section;
         } else if (section.type == 6) {
             directory.frequencies = section;
+        } else if (section.type == 7 && header.major_version == 2) {
+            directory.skips = section;
         }
     }
     directory.Validate(header);
@@ -251,6 +260,41 @@ std::optional<std::vector<std::uint64_t>> IndexLoader::ReadFrequencies(std::istr
     }
     IndexFormat::FrequencyRecord::ValidateTotal(total, token_count);
     return counts;
+}
+
+std::optional<skipping::SkipDirectory> IndexLoader::ReadSkips(std::istream& input, const Directory& directory,
+                                                              const std::vector<Term>& terms) {
+    if (!directory.skips) {
+        return std::nullopt;
+    }
+    auto records = ReadSection(input, *directory.skips);
+    IndexFormat::SkipHeader header;
+    records >> header;
+    header.Validate(*directory.skips);
+
+    std::uint64_t expected = 0;
+    for (const auto& term : terms) {
+        expected =
+            CheckedArithmetic::Add(expected, skipping::SkipTable::PointCount(term.postings.size(), header.stride));
+    }
+    if (expected != header.point_count) {
+        throw std::runtime_error("Jump checkpoint count does not match dictionary");
+    }
+
+    skipping::SkipDirectory result;
+    result.stride = header.stride;
+    result.terms.reserve(terms.size());
+    for (const auto& term : terms) {
+        std::vector<skipping::SkipPoint> points(skipping::SkipTable::PointCount(term.postings.size(), header.stride));
+        for (auto& point : points) {
+            records >> point;
+        }
+        result.terms.emplace_back(term.postings, term.coordinates.frequencies, header.stride, std::move(points));
+    }
+    if (records.peek() != std::char_traits<char>::eof()) {
+        throw std::runtime_error("Unreferenced jump bytes");
+    }
+    return result;
 }
 
 Statistics IndexLoader::ReadStatistics(std::istream& input, const Directory& directory, std::uint64_t term_characters) {

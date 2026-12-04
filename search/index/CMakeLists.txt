@@ -18,7 +18,7 @@ add_library(search_index STATIC
 set_target_properties(search_index PROPERTIES POSITION_INDEPENDENT_CODE ON)
 target_include_directories(search_index PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
 target_include_directories(search_index SYSTEM PRIVATE "${UTF8PROC_INCLUDE_DIR}")
-target_link_libraries(search_index PUBLIC search_compression PRIVATE "${UTF8PROC_LIBRARY}")
+target_link_libraries(search_index PUBLIC search_compression search_skipping PRIVATE "${UTF8PROC_LIBRARY}")
 target_compile_features(search_index PRIVATE cxx_std_20 PUBLIC cxx_std_17)
 target_compile_options(search_index PRIVATE -Wall -Wextra -Wpedantic)
 

@@ -146,6 +146,8 @@
             <p class="help">Слова через пробел — частичное совпадение с ранжированием TF-IDF.
               Для строгого совпадения используйте &amp;&amp;, ||, ! и скобки.</p>
             <p class="help" id="syntax"><kbd>&amp;&amp;</kbd> — И, <kbd>||</kbd> — ИЛИ, <kbd>!</kbd> — НЕ. Скобки меняют порядок.</p>
+            <p class="help">«что где когда» — точная последовательность слов;
+              «что где когда» / 5 — слова в том же порядке на расстоянии до 5 позиций от первого до последнего.</p>
           </form>
           <div class="samples" id="samples">
             <p>Примеры запросов</p>
@@ -153,6 +155,8 @@
               <button class="secondary" type="button">московский авиационный институт</button>
               <button class="secondary" type="button">(красный || желтый) автомобиль</button>
               <button class="secondary" type="button">руки !ноги</button>
+              <button class="secondary" type="button">«московский авиационный институт»</button>
+              <button class="secondary" type="button">«ключевая ставка» / 5</button>
             </div>
           </div>
           <p class="status" id="search-status" role="status" hidden></p>
@@ -169,6 +173,7 @@
             <select id="benchmark-kind">
               <option value="search">Поиск TF-IDF</option>
               <option value="compression">Сжатие координатных блоков</option>
+              <option value="jumps">Прыжки по индексу</option>
               <option value="tokenizer">Токенизация</option>
               <option value="quality">Словоформы: булева выборка</option>
             </select>
@@ -193,6 +198,10 @@
           <p class="status" id="benchmark-status" role="status" hidden></p>
           <div class="benchmark-results" id="benchmark-results" hidden>
             <h2 id="benchmark-heading">Время поиска по запросам</h2>
+            <div id="jump-chart-panel" hidden>
+              <svg class="chart" id="jump-chart" viewBox="0 0 760 320" role="img"
+                   aria-label="Зависимость времени поиска от шага прыжка"></svg>
+            </div>
             <div class="table-scroll">
               <table>
                 <thead id="measurement-columns"></thead>
@@ -260,6 +269,11 @@
         ['Термы', number.format(stats.terms)],
         ['Основы слов', number.format(stats.stem_terms)],
         ['Токены', number.format(stats.tokens)],
+        ['Позиции', stats.positions == null ? '—' : number.format(stats.positions)],
+        ['Пары терм–документ', stats.postings == null ? '—' : number.format(stats.postings)],
+        ['Позиций на терм', stats.average_positions_per_term == null ? '—' : number.format(stats.average_positions_per_term)],
+        ['Позиций на пару', stats.average_positions_per_posting == null ? '—' : number.format(stats.average_positions_per_posting)],
+        ['Шаг прыжка', stats.jump_stride == null ? '—' : number.format(stats.jump_stride)],
         ['Размер индекса', size(stats.index_bytes)],
         ['Объём текста', size(stats.text_bytes)],
         ['Средняя длина терма, симв.', number.format(stats.average_term_characters)],
@@ -336,7 +350,9 @@
         history.replaceState(null, '', params.size ? `/?${params}` : '/');
         renderStats(stats);
         if (params.get('view') === 'analysis') loadAnalysis();
-        if (params.get('view') === 'benchmark' && ['quality', 'compression'].includes(byId('benchmark-kind').value)) {
+        byId('jump-chart').replaceChildren();
+        byId('jump-chart-panel').hidden = true;
+        if (params.get('view') === 'benchmark' && ['quality', 'compression', 'jumps'].includes(byId('benchmark-kind').value)) {
           initBenchmark();
         }
         status('index-status', 'Индекс загружен.');
@@ -445,10 +461,11 @@
       const tokenizer = byId('benchmark-kind').value === 'tokenizer';
       const quality = byId('benchmark-kind').value === 'quality';
       const compression = byId('benchmark-kind').value === 'compression';
-      byId('benchmark-query-fields').hidden = tokenizer || quality || compression;
+      const jumps = byId('benchmark-kind').value === 'jumps';
+      byId('benchmark-query-fields').hidden = tokenizer || quality || compression || jumps;
       byId('benchmark-mode-field').hidden = tokenizer || quality || compression;
-      byId('benchmark-queries').required = !tokenizer && !quality && !compression;
-      byId('benchmark-source').hidden = !tokenizer && !quality && !compression;
+      byId('benchmark-queries').required = !tokenizer && !quality && !compression && !jumps;
+      byId('benchmark-source').hidden = !tokenizer && !quality && !compression && !jumps;
       byId('benchmark-source').textContent = '';
       byId('benchmark-submit').disabled = true;
       byId('benchmark-results').hidden = true;
@@ -456,11 +473,17 @@
       try {
         const config = await api(quality ? '/api/benchmark/quality'
           : compression ? '/api/benchmark/compression'
+          : jumps ? '/api/benchmark/jumps'
           : tokenizer ? '/api/benchmark/tokenizer' : '/api/benchmark', {
           signal: controller.signal,
         });
         if (benchmarkConfigRequest !== controller) return;
-        if (compression) {
+        if (jumps) {
+          if (!config.available) throw new Error(config.reason);
+          byId('benchmark-source').textContent = `${config.index_name}: ` +
+            `${config.training_queries.length} обучающих и ${config.test_queries.length} тестовых запросов. ` +
+            `Шаг выбирается только по обучающему пулу; каждый замер — серия из ${config.batch_size} запросов.`;
+        } else if (compression) {
           if (!config.available) throw new Error(config.reason);
           byId('benchmark-source').textContent = `${config.index_name}: uint32 против gap + Variable Byte. ` +
             'Один прогрев, обход всех документов и позиций. После загрузки поиск работает по распакованным массивам.';
@@ -523,7 +546,74 @@
       byId('benchmark-results').hidden = false;
     }
 
+    function renderJumps(report) {
+      byId('benchmark-heading').textContent = `Прыжки по индексу — ${report.index_name}`;
+      const header = document.createElement('tr');
+      for (const title of ['Шаг', 'Контрольные точки', 'Индекс, МиБ', 'Обучение, мкс', 'Ускорение', 'Подготовка, мс']) {
+        const cell = document.createElement('th');
+        cell.textContent = title;
+        header.append(cell);
+      }
+      byId('measurement-columns').replaceChildren(header);
+      for (const candidate of report.candidates) {
+        const row = document.createElement('tr');
+        for (const value of [candidate.stride === report.selected_stride ? `${candidate.stride} ✓` : candidate.stride,
+          number.format(candidate.checkpoints), number.format(candidate.index_bytes / 1048576),
+          number.format(candidate.training.mean_ms * 1000), `${number.format(candidate.training_speedup)}×`,
+          milliseconds(candidate.prepare_ms)]) {
+          const cell = document.createElement('td');
+          cell.textContent = value;
+          row.append(cell);
+        }
+        byId('measurements').append(row);
+      }
+      renderJumpChart(report);
+      status('benchmark-status', `Выбран шаг ${report.selected_stride}. Тестовый пул: ` +
+        `${number.format(report.test_baseline.mean_ms * 1000)} → ` +
+        `${number.format(report.test_selected.mean_ms * 1000)} мкс, ${number.format(report.test_speedup)}×. ` +
+        'Все результаты проверены на совпадение с линейным пересечением.');
+      byId('benchmark-results').hidden = false;
+    }
+
+    function renderJumpChart(report) {
+      const chart = byId('jump-chart');
+      chart.replaceChildren();
+      const add = (tag, attributes, text) => {
+        const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+        if (text !== undefined) node.textContent = text;
+        chart.append(node);
+      };
+      const rows = report.candidates;
+      const logs = rows.map((row) => Math.log2(row.stride));
+      const left = Math.min(...logs), right = Math.max(...logs);
+      const maximum = Math.max(0.000001, report.training_baseline.mean_ms,
+        ...rows.map((row) => row.training.mean_ms)) * 1.15;
+      const x = (stride) => 65 + (Math.log2(stride) - left) / (right - left || 1) * 670;
+      const y = (time) => 265 - time / maximum * 225;
+      add('path', {d:'M65 30 V265 H735',fill:'none',stroke:'#b8c2b6'});
+      for (let i = 0; i <= 4; ++i) {
+        const value = maximum * i / 4;
+        add('text', {x:56,y:y(value)+4,'text-anchor':'end'}, number.format(value * 1000));
+      }
+      for (const row of rows) add('text', {x:x(row.stride),y:286,'text-anchor':'middle'}, row.stride);
+      add('text', {x:65,y:18}, 'Обучающий пул: среднее время, мкс');
+      add('text', {x:395,y:313,'text-anchor':'middle'}, 'Шаг прыжка (логарифмическая шкала)');
+      add('path', {d:`M65 ${y(report.training_baseline.mean_ms)} H735`,stroke:'#b06427','stroke-dasharray':'6 4'});
+      const line = rows.map((row,i) => `${i ? 'L' : 'M'}${x(row.stride)} ${y(row.training.mean_ms)}`).join(' ');
+      add('path', {d:line,stroke:'#204b38','stroke-width':2,fill:'none'});
+      for (const row of rows) add('circle', {cx:x(row.stride),cy:y(row.training.mean_ms),
+        r:row.stride === report.selected_stride ? 5 : 3,fill:'#204b38'});
+      add('text', {x:735,y:18,'text-anchor':'end'}, 'Пунктир: без прыжков');
+      chart.hidden = false;
+    }
+
     function renderBenchmark(report, kind) {
+      byId('jump-chart-panel').hidden = kind !== 'jumps';
+      if (kind === 'jumps') {
+        renderJumps(report);
+        return;
+      }
       if (kind === 'compression') {
         renderCompression(report);
         return;
@@ -572,7 +662,7 @@
       }
       status('benchmark-status', quality
         ? `Среднее P@20: ${number.format(report.macro.exact_p_at20)} → ${number.format(report.macro.stem_p_at20)}. ` +
-          'Полнота относится только к размеченному пулу, не ко всему корпусу.'
+          'Булева выборка без ранжирования. Полнота относится только к размеченному пулу, не ко всему корпусу.'
         : tokenizer
         ? `${report.repetitions} повторения на каждый префикс · среднее время без прогрева`
         : `${number.format(report.timed_executions)} запусков · ${milliseconds(report.overall_mean_ms)} мс в среднем`);
@@ -599,8 +689,10 @@
           payload.queries = byId('benchmark-queries').value.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
           payload.mode = byId('benchmark-mode').value;
         }
+        if (kind === 'jumps') payload.mode = byId('benchmark-mode').value;
         const endpoint = kind === 'quality' ? '/api/benchmark/quality'
           : kind === 'compression' ? '/api/benchmark/compression'
+          : kind === 'jumps' ? '/api/benchmark/jumps'
           : kind === 'tokenizer' ? '/api/benchmark/tokenizer' : '/api/benchmark';
         const report = await api(endpoint, {
           method: 'POST',

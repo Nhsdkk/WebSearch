@@ -168,6 +168,8 @@ class WebApiTest : public ::testing::Test {
         search_index.Remove("quality-dataset-path#env");
         search_index.Remove("quality-dataset-path#fallback");
         search_index["quality-dataset-path"] = files_.Path("quality.json").string();
+        search_index["jump-training-path"] = files_.Write("jump-train.txt", "машина && документ\n").string();
+        search_index["jump-test-path"] = files_.Write("jump-test.txt", "машина && первая\n").string();
         search_index["benchmark-queries-path"] = files_.Write("queries.txt", "машина\n!машина\n").string();
         search_index["frontend-path"] = source + "/service/frontend/index.html";
 
@@ -495,6 +497,54 @@ TEST_F(WebApiTest, BenchmarksCompressionOfThePinnedIndexAndValidatesOptions) {
     }
     EXPECT_EQ(http_.Upload("broken").status, 400);
     EXPECT_TRUE(http_.Request("/api/benchmark/compression").Json()["available"].As<bool>());
+}
+
+TEST_F(WebApiTest, SearchesQuotedAndOrderedProximityOperandsWithBooleanFilters) {
+    const auto corpus = files_.Write("phrases.tsv",
+                                     "Игра\thttps://test/0\tчто где когда друзья хрустальная сова\n"
+                                     "Игра\thttps://test/1\tчто мы где же когда квн\n"
+                                     "Игра\thttps://test/2\tчто где когда друзья\n");
+    TestProcess indexer(
+        {SEARCH_INDEXER_EXECUTABLE, corpus.string(), files_.Path("phrases.bin").string(), "--skip-stride", "1"},
+        files_.Path("phrases.log"));
+    ASSERT_EQ(indexer.WaitFor(5s), 0);
+    ASSERT_EQ(http_.Upload(files_.Read("phrases.bin"), "phrases.bin").status, 200);
+    const auto exact = http_.Search("«что где когда»").Json();
+    EXPECT_EQ(exact["total"].As<int>(), 2);
+    EXPECT_EQ(exact["query_type"].As<std::string>(), "boolean");
+    EXPECT_EQ(exact["ranking"].As<std::string>(), "tf-idf");
+    EXPECT_EQ(http_.Search("\"что где когда\" / 5").Json()["total"].As<int>(), 3);
+    const auto filtered = http_.Search("«что где когда» && !«хрустальная сова»").Json();
+    ASSERT_EQ(filtered["results"].GetSize(), 1);
+    EXPECT_EQ(filtered["results"][0]["id"].As<int>(), 2);
+    EXPECT_EQ(http_.Search("«что где когда» / -1").status, 400);
+    const auto stats = http_.Request("/api/stats").Json();
+    EXPECT_EQ(stats["positions"].As<int>(), stats["tokens"].As<int>());
+    EXPECT_TRUE(stats["has_saved_jumps"].As<bool>());
+    EXPECT_EQ(stats["jump_stride"].As<int>(), 1);
+    EXPECT_GT(stats["average_positions_per_term"].As<double>(), 0);
+    auto bad = files_.Read("phrases.bin");
+    bad.back() = static_cast<char>(0xff);
+    EXPECT_EQ(http_.Upload(bad).status, 400);
+    EXPECT_EQ(http_.Search("«что где когда»").Json()["total"].As<int>(), 2);
+}
+
+TEST_F(WebApiTest, SelectsJumpsOnTrainingBeforeReportingHeldOutResults) {
+    const auto config = http_.Request("/api/benchmark/jumps");
+    ASSERT_EQ(config.status, 200);
+    EXPECT_EQ(config.Json()["training_queries"].GetSize(), 1);
+    EXPECT_EQ(config.Json()["test_queries"].GetSize(), 1);
+    const auto response = http_.Request("/api/benchmark/jumps", R"({"strides":[1,4],"repetitions":1,"batch_size":1})");
+    ASSERT_EQ(response.status, 200) << response.body;
+    const auto report = response.Json();
+    EXPECT_TRUE(report["selected_by_training_only"].As<bool>());
+    EXPECT_EQ(report["candidates"].GetSize(), 2);
+    EXPECT_EQ(report["test_baseline"]["queries"][0]["hits"].As<int>(), 1);
+    EXPECT_EQ(report["test_selected"]["queries"][0]["hits"].As<int>(), 1);
+    for (const auto* body :
+         {"[]", "{bad", "{\"strides\":[0]}", "{\"strides\":[1,1]}", "{\"repetitions\":0}", "{\"batch_size\":0}"}) {
+        EXPECT_EQ(http_.Request("/api/benchmark/jumps", body).status, 400);
+    }
 }
 
 TEST_F(WebApiTest, ExposesRankedCollectionFrequenciesAndDownloads) {

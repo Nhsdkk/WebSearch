@@ -7,6 +7,8 @@
 #include <utility>
 #include <vector>
 
+#include "checked_arithmetic.hpp"
+
 namespace indexing {
 double IndexingTimings::TotalSeconds() const {
     return (static_cast<double>(build_nanoseconds) + static_cast<double>(write_nanoseconds)) / 1e9;
@@ -31,13 +33,31 @@ double IndexingTimings::KibPerSecond(std::uint64_t text_bytes) const {
 }
 
 Index::Index(std::vector<Document> documents, std::vector<Term> terms, const Statistics& statistics,
-             std::optional<std::vector<std::uint64_t>> frequencies, bool has_coordinates, compression::Encoding encoding)
+             std::optional<std::vector<std::uint64_t>> frequencies, bool has_coordinates, compression::Encoding encoding,
+             std::optional<skipping::SkipDirectory> skips)
     : documents_(std::move(documents)),
       terms_(std::move(terms)),
       statistics_(statistics),
       frequencies_(std::move(frequencies)),
       has_coordinates_(has_coordinates),
-      encoding_(encoding) {}
+      encoding_(encoding),
+      skips_(std::move(skips)) {
+    statistics_.posting_count = 0;
+    std::uint64_t positions = 0;
+    for (const auto& term : terms_) {
+        statistics_.posting_count = detail::CheckedArithmetic::Add(statistics_.posting_count, term.postings.size());
+        positions = detail::CheckedArithmetic::Add(positions, term.coordinates.positions.size());
+    }
+    statistics_.position_count = has_coordinates_ ? std::optional<std::uint64_t>(positions) : std::nullopt;
+}
+
+double Statistics::AveragePositionsPerTerm(std::size_t terms) const {
+    return !position_count || terms == 0 ? 0 : static_cast<double>(*position_count) / terms;
+}
+
+double Statistics::AveragePositionsPerPosting() const {
+    return !position_count || posting_count == 0 ? 0 : static_cast<double>(*position_count) / posting_count;
+}
 
 const DocList& Index::Lookup(const std::string& term) const {
     const auto* found = Find(term);

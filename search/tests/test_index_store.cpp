@@ -112,4 +112,16 @@ TEST_F(IndexStoreTest, RetainsStemLookupAndAnalysisWithItsOriginalSnapshot) {
     EXPECT_TRUE(store.Snapshot()->Search("машина").empty());
 }
 
+TEST_F(IndexStoreTest, RetainsPhrasePositionsAndSavedJumpsAcrossReplacement) {
+    const auto index = indexing::Indexer{}.Build(files_.Write("phrases.tsv", "!\tu\tмашины красные быстро\n").string());
+    indexing::IndexSaver{}.Save(index, files_.Path("phrases.bin").string(), 1, compression::Encoding::kVariableByte, 1);
+    search_web::IndexStore store(files_.Path("phrases.bin").string());
+    const auto previous = store.Snapshot();
+    ASSERT_EQ(previous->Search("«машина красная»"), (indexing::DocList{0}));
+    store.LoadUpload(files_.Read("second.bin"), "replacement.bin");
+    EXPECT_EQ(previous->Search("«машина красная»"), (indexing::DocList{0}));
+    EXPECT_TRUE(store.Snapshot()->Search("«машина красная»").empty());
+    EXPECT_EQ(previous->index().skips()->stride, 1);
+}
+
 }  // namespace

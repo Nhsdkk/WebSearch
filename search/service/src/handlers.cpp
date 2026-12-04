@@ -256,6 +256,15 @@ ValueBuilder IndexHandler::Statistics(const IndexSnapshot& snapshot) {
     body["index_bytes"] = snapshot.bytes();
     body["text_bytes"] = stats.text_bytes;
     body["tokens"] = stats.token_count;
+    body["postings"] = stats.posting_count;
+    body["positions"] = stats.position_count ? ValueBuilder(*stats.position_count) : ValueBuilder(nullptr);
+    body["average_positions_per_term"] =
+        stats.position_count ? ValueBuilder(stats.AveragePositionsPerTerm(index.terms().size())) : ValueBuilder(nullptr);
+    body["average_positions_per_posting"] =
+        stats.position_count ? ValueBuilder(stats.AveragePositionsPerPosting()) : ValueBuilder(nullptr);
+    body["jump_stride"] = snapshot.engine().jumps().stride();
+    body["has_saved_jumps"] = index.skips().has_value();
+    body["jump_section_bytes"] = index.skips() ? index.skips()->ByteSize() : 0;
     body["average_term_characters"] = term_count == 0 ? 0.0 : static_cast<double>(stats.term_characters) / term_count;
     body["average_token_characters"] =
         token_count == 0 ? 0.0 : static_cast<double>(stats.token_characters) / token_count;

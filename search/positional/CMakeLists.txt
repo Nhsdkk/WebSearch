@@ -1,0 +1,5 @@
+add_library(search_positional STATIC src/phrase_search.cpp)
+target_include_directories(search_positional PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
+target_link_libraries(search_positional PUBLIC search_skipping)
+target_compile_features(search_positional PUBLIC cxx_std_20)
+target_compile_options(search_positional PRIVATE -Wall -Wextra -Wpedantic)

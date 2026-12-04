@@ -43,7 +43,7 @@ class JsonWriter {
     }
 
     void Result(const indexing::Index& index, const std::string& query, const ranking::SearchResult& ranked,
-                double elapsed_ms, MatchMode mode) {
+                double elapsed_ms, MatchMode mode, bool use_jumps) {
         const auto& matches = ranked.hits;
         output_ << "{\"query\":";
         String(query);
@@ -70,7 +70,8 @@ class JsonWriter {
         }
         output_ << "],\"mode\":\"" << MatchModes::Name(mode) << "\",\"ranking\":\""
                 << (ranked.ranked ? "tf-idf" : "unavailable") << "\",\"query_type\":\""
-                << (ranked.strict ? "boolean" : "fuzzy") << "\"}\n";
+                << (ranked.strict ? "boolean" : "fuzzy") << "\",\"jumps_enabled\":" << (use_jumps ? "true" : "false")
+                << "}\n";
     }
 
     void Error(const std::string& query, const std::string& message, MatchMode mode) {
@@ -93,7 +94,7 @@ class JsonWriter {
 }  // namespace
 
 int SearchCli::Run(const std::string& index_path, std::istream& input, std::ostream& output, std::ostream& errors,
-                   MatchMode mode) const {
+                   MatchMode mode, bool use_jumps) const {
     try {
         const auto index = indexing::IndexLoader{}.Load(index_path);
         const BooleanSearch search(index);
@@ -109,10 +110,10 @@ int SearchCli::Run(const std::string& index_path, std::istream& input, std::ostr
             JsonWriter writer(record);
             try {
                 const auto start = std::chrono::steady_clock::now();
-                const auto matches = ranker.Search(query, mode);
+                const auto matches = ranker.Search(query, mode, {.use_jumps = use_jumps});
                 const auto elapsed =
                     std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count();
-                writer.Result(index, query, matches, elapsed, mode);
+                writer.Result(index, query, matches, elapsed, mode, use_jumps);
             } catch (const std::runtime_error& error) {
                 query_errors = true;
                 writer.Error(query, error.what(), mode);

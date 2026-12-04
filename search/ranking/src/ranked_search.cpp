@@ -35,8 +35,9 @@ RankedSearch::RankedSearch(const indexing::Index& index, const boolsearch::Boole
     }
 }
 
-SearchResult RankedSearch::Search(const std::string& query, boolsearch::MatchMode mode) const {
-    const auto evaluated = boolean_.Evaluate(query, mode, available());
+SearchResult RankedSearch::Search(const std::string& query, boolsearch::MatchMode mode,
+                                  boolsearch::SearchOptions options) const {
+    const auto evaluated = boolean_.Evaluate(query, mode, available(), options);
     SearchResult result;
     result.ranked = available();
     result.strict = !available() || evaluated.explicit_boolean;

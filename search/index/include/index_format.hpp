@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "posting_codec.hpp"
+#include "skip_table.hpp"
 
 namespace indexing {
 class Tokenizer;
@@ -119,6 +120,17 @@ class IndexFormat {
 
         friend std::istream& operator>>(std::istream& input, CoordinateRecord& record);
         friend std::ostream& operator<<(std::ostream& output, const CoordinateRecord& record);
+    };
+
+    struct SkipHeader {
+        static constexpr std::uint64_t kSize = 16;
+        std::uint32_t stride = skipping::SkipTable::kDefaultStride;
+        std::uint32_t record_size = skipping::SkipPoint::kSize;
+        std::uint64_t point_count = 0;
+
+        void Validate(const Section& section) const;
+        friend std::istream& operator>>(std::istream& input, SkipHeader& record);
+        friend std::ostream& operator<<(std::ostream& output, const SkipHeader& record);
     };
 
     struct IndexingRecord {

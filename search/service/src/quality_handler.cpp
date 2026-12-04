@@ -35,6 +35,8 @@ std::string QualityHandler::HandleRequest(HttpRequest& request, userver::server:
     const bool configuration = request.GetMethod() == userver::server::http::HttpMethod::kGet ||
                                request.GetMethod() == userver::server::http::HttpMethod::kHead;
     auto body = AnalysisResponse::Metadata(*snapshot);
+    body["evaluation_order"] = "document_id";
+    body["query_semantics"] = "boolean";
     try {
         const auto dataset = QualityDatasetReader{}.Load(search_index_.quality_dataset_path());
         dataset.Validate(snapshot->index(), snapshot->sha256());

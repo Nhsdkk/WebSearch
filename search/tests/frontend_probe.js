@@ -5,6 +5,8 @@ const html = fs.readFileSync(process.argv[2], 'utf8');
 const script = html.split('<script>')[1].split('</script>')[0];
 assert.match(html.split('id="search-form"')[1].split('</form>')[0], /id="word-forms"/);
 assert.doesNotMatch(html, /Пробел или <kbd>&amp;&amp;/);
+assert.match(html, /<div id="jump-chart-panel" hidden>\s*<svg/);
+assert.doesNotMatch(html, /<svg[^>]*id="jump-chart"[^>]*\bhidden\b/);
 
 class Element {
   constructor() {
@@ -65,6 +67,10 @@ function harness(search, fetcher) {
         return reply({available:true,index_name:'new.bin',repetitions:3,max_repetitions:20});
       }
       if (path === '/api/analysis/zipf') return reply(distribution);
+      if (path === '/api/benchmark/jumps' && options.method !== 'POST') {
+        return reply({available:true,index_name:'new.bin',training_queries:['a && b'],test_queries:['a && c'],
+          repetitions:7,max_repetitions:100,batch_size:10});
+      }
       throw Error(path);
     }});
   vm.runInContext(script,context);
@@ -114,6 +120,13 @@ function harness(search, fetcher) {
         raw_index_bytes:500,compressed_index_bytes:430,raw_encode_ms:1,compressed_encode_ms:2,
         groups:[group,{...group,name:'rare'},{...group,name:'medium'},{...group,name:'frequent'}]});
     }
+    if (path === '/api/benchmark/jumps') {
+      assert.deepEqual(JSON.parse(options.body),{repetitions:7,mode:'stem'});
+      const row=(stride,time)=>({stride,checkpoints:10,index_bytes:1000,prepare_ms:1,
+        training:{mean_ms:time},training_speedup:0.01/time});
+      return reply({index_name:'new.bin',selected_stride:4,training_baseline:{mean_ms:0.01},
+        candidates:[row(2,0.006),row(4,0.005)],test_baseline:{mean_ms:0.02},test_selected:{mean_ms:0.01},test_speedup:2});
+    }
   });
   await tick();
   benchmark.el('benchmark-kind').value='tokenizer';
@@ -136,7 +149,16 @@ function harness(search, fetcher) {
   assert.equal(benchmark.el('measurements').children.length,4);
   assert.equal(benchmark.el('measurement-columns').children[0].children.length,9);
   assert.match(benchmark.el('benchmark-status').textContent,/контрольные суммы/);
-  console.log('PASS tokenizer, quality and compression controls load settings and render distinct result tables');
+  benchmark.el('benchmark-kind').value='jumps';
+  await benchmark.el('benchmark-kind').listeners.change();
+  assert.equal(benchmark.el('benchmark-queries').required,false);
+  assert.equal(benchmark.el('benchmark-mode-field').hidden,false);
+  await benchmark.el('benchmark-form').listeners.submit(event);
+  assert.equal(benchmark.el('measurements').children.length,2);
+  assert.ok(benchmark.el('jump-chart').children.length>10);
+  assert.equal(benchmark.el('jump-chart-panel').hidden,false);
+  assert.match(benchmark.el('benchmark-status').textContent,/Тестовый пул/);
+  console.log('PASS tokenizer, quality, compression and jump controls render tables and the chart container');
 
   const oldStats=deferred(), oldSearch=deferred(), oldBenchmark=deferred();
   let fail=false;
@@ -155,9 +177,11 @@ function harness(search, fetcher) {
   oldSearch.resolve(reply({results:[{title:'old',url:'https://old.test'}]}));
   oldBenchmark.resolve(reply({queries:[]}));
   await running;await tick();
-  assert.equal(upload.el('stats').children.length,14);
+  assert.equal(upload.el('stats').children.length,19);
   assert.equal(upload.el('results').children.length,0);
   assert.equal(upload.el('measurements').children.length,0);
+  assert.equal(upload.el('jump-chart').children.length,0);
+  assert.equal(upload.el('jump-chart-panel').hidden,true);
   assert.match(upload.el('active-index').textContent,/new.bin/);
   assert.equal(upload.el('pagination').hidden,true);
   upload.el('results').append(new Element());fail=true;

@@ -1,0 +1,38 @@
+{
+  "previous_index_sha256": "b377fec1f600ee8757ba7b6a7bd58657d31cf8664303a0254130433b8f3bb3e8",
+  "index_sha256": "28ea90b07cac80605fc30c0e94820c22d625ced8abe08209686ed7d73f70cfcd",
+  "matching_sections": {
+    "1": {
+      "bytes": 12639680,
+      "sha256": "c82e27b6f45502eb35aeb3ae1c1b7a7da1836277a763348940ce8979f8ca0e29",
+      "identical": true
+    },
+    "2": {
+      "bytes": 21553328,
+      "sha256": "61e1588b1d5cd2e3904fc8074020cbeb60d352e2b7187b803b7eb3ca2089f241",
+      "identical": true
+    },
+    "3": {
+      "bytes": 77183424,
+      "sha256": "70e7a9c88e5714fa5d9571043d24192ddac2db963256cb25c9e6f3da68fbd055",
+      "identical": true
+    },
+    "4": {
+      "bytes": 32,
+      "sha256": "dd1adb28ec00028f927eeef51dcb5cdbcd3e170e845cbadf62539fc05e0e0ab5",
+      "identical": true
+    },
+    "6": {
+      "bytes": 4101920,
+      "sha256": "b2b6c624e5cff3bd2d16ecc61adc92e0370c61abf89842db424c837196780f06",
+      "identical": true
+    }
+  },
+  "saved_jumps": {
+    "stride": 24,
+    "points": 586781,
+    "section_bytes": 4694264
+  },
+  "legacy_correspondence": "coordinate-validation.json",
+  "historical_judgment_index_sha256": "cbd151d60081b2185cd9c70aac5ddbf5d004d57391862c6dd3efffbd124f733b"
+}

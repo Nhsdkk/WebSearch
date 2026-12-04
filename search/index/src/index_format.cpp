@@ -250,6 +250,28 @@ std::ostream& operator<<(std::ostream& output, const IndexFormat::CoordinateReco
     return output;
 }
 
+void IndexFormat::SkipHeader::Validate(const Section& section) const {
+    if (stride == 0 || record_size != skipping::SkipPoint::kSize || section.size < kSize ||
+        point_count != section.count || point_count != (section.size - kSize) / record_size ||
+        (section.size - kSize) % record_size != 0) {
+        throw std::runtime_error("Invalid jump section header");
+    }
+}
+
+std::istream& operator>>(std::istream& input, IndexFormat::SkipHeader& record) {
+    ReadUint(input, record.stride);
+    ReadUint(input, record.record_size);
+    ReadUint(input, record.point_count);
+    return input;
+}
+
+std::ostream& operator<<(std::ostream& output, const IndexFormat::SkipHeader& record) {
+    WriteUint(output, record.stride);
+    WriteUint(output, record.record_size);
+    WriteUint(output, record.point_count);
+    return output;
+}
+
 void IndexFormat::PostingRecord::Validate(std::uint64_t document_count, std::optional<std::uint32_t> previous_id) const {
     if (document_id >= document_count || (previous_id && *previous_id >= document_id)) {
         throw std::runtime_error("Invalid or unsorted posting ID");

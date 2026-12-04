@@ -11,6 +11,7 @@ add_executable(search_service
   src/zipf_handler.cpp
   src/quality_handler.cpp
   src/compression_handler.cpp
+  src/jump_handler.cpp
   src/quality_dataset.cpp
 )
 target_link_libraries(search_service PRIVATE search_index_store userver::core)

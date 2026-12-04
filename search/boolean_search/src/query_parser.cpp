@@ -6,12 +6,10 @@
 #include <utility>
 #include <vector>
 
-#include "boolean_search/query.hpp"
-#include "index.hpp"
-#include "tokenizer.hpp"
+#include "phrase_search.hpp"
+#include "russian_stemmer.hpp"
 
 namespace boolsearch {
-using indexing::DocList;
 
 BooleanSearch::Evaluation BooleanSearch::Parser::Run() {
     if (current() == Kind::kEnd) {
@@ -21,79 +19,64 @@ BooleanSearch::Evaluation BooleanSearch::Parser::Run() {
     if (current() != Kind::kEnd) {
         Fail("Unexpected token (unmatched closing parenthesis?)");
     }
-    return {std::move(result), std::move(positive_terms_), explicit_boolean_};
+    return {result.Take(), std::move(positive_terms_), explicit_boolean_};
 }
 
-std::vector<BooleanSearch::Parser::Token> BooleanSearch::Parser::Lex(const std::string& query) const {
-    if (query.size() > 65536) {
-        throw std::runtime_error("Query exceeds 65536 bytes");
-    }
-    std::vector<Token> tokens;
-    for (std::size_t i = 0; i < query.size();) {
-        const std::size_t start = i;
-        const char c = query[i];
-        if (c == '&' || c == '|') {
-            if (i + 1 >= query.size() || query[i + 1] != c) {
-                throw std::runtime_error("Expected doubled operator at byte " + std::to_string(i + 1));
-            }
-            tokens.push_back({c == '&' ? Kind::kAnd : Kind::kOr, {}, i});
-            i += 2;
-        } else if (c == '!' || c == '(' || c == ')') {
-            tokens.push_back({c == '!' ? Kind::kNot : c == '(' ? Kind::kOpen : Kind::kClose, {}, i});
-            ++i;
-        } else {
-            while (i < query.size() && !IsSpecial(query[i])) {
-                ++i;
-            }
-            for (auto& word : tokenizer_.Tokenize(query.substr(start, i - start))) {
-                tokens.push_back({Kind::kWord, std::move(word), start});
-            }
-        }
-        if (tokens.size() > 4096) {
-            throw std::runtime_error("Query exceeds 4096 tokens");
-        }
-    }
-    tokens.push_back({Kind::kEnd, {}, query.size()});
-    return tokens;
-}
-
-DocList BooleanSearch::Parser::ParseExpression(unsigned depth, bool negated) {
+BooleanSearch::Parser::PostingSet BooleanSearch::Parser::ParseExpression(unsigned depth, bool negated) {
     auto result = ParseConjunction(depth, negated);
     while (current() == Kind::kOr) {
         ++cursor_;
-        result = Unite(result, ParseConjunction(depth, negated));
+        const auto right = ParseConjunction(depth, negated);
+        result = PostingSet::Own(Unite(result.documents(), right.documents()));
     }
-
     return result;
 }
 
-DocList BooleanSearch::Parser::ParseConjunction(unsigned depth, bool negated) {
+BooleanSearch::Parser::PostingSet BooleanSearch::Parser::ParseConjunction(unsigned depth, bool negated) {
     auto result = ParseUnary(depth, negated);
     while (current() == Kind::kAnd || StartsOperand(current())) {
         if (current() == Kind::kAnd) {
             ++cursor_;
         }
-        auto right = ParseUnary(depth, negated);
-        result = partial_ ? Unite(result, right) : Intersect(result, right);
+        const auto right = ParseUnary(depth, negated);
+        if (partial_) {
+            result = PostingSet::Own(Unite(result.documents(), right.documents()));
+        } else {
+            result = PostingSet::Own(
+                skipping::PostingIntersection{}.Run(result.View(), right.View(), options_.use_jumps, options_.counters));
+        }
     }
-
     return result;
 }
 
-DocList BooleanSearch::Parser::ParseUnary(unsigned depth, bool negated) {
+BooleanSearch::Parser::PostingSet BooleanSearch::Parser::ParseUnary(unsigned depth, bool negated) {
     bool negative = false;
     while (current() == Kind::kNot) {
         negative = !negative;
         ++cursor_;
     }
 
-    DocList result;
+    auto result = PostingSet::Borrow({&empty_});
     if (current() == Kind::kWord) {
         const auto& word = tokens_[cursor_++].word;
-        result = mode_ == MatchMode::kStem ? stems_.Lookup(word) : index_.Lookup(word);
+        result = PostingSet::Borrow(Lookup(word));
         if (negated == negative) {
             positive_terms_.push_back(word);
         }
+    } else if (current() == Kind::kPhrase) {
+        if (!index_.has_coordinates()) {
+            Fail("Rebuild as BIDX 2.0 or later to enable phrase search");
+        }
+        const auto& phrase = tokens_[cursor_++];
+        std::vector<skipping::PostingView> words;
+        for (const auto& word : phrase.phrase) {
+            words.push_back(Lookup(word));
+            if (negated == negative) {
+                positive_terms_.push_back(word);
+            }
+        }
+        result =
+            PostingSet::Own(positional::PhraseSearch{}.Run(words, phrase.span, options_.use_jumps, options_.counters));
     } else if (current() == Kind::kOpen) {
         if (depth >= 128) {
             Fail("Parentheses nesting exceeds 128 levels");
@@ -105,8 +88,32 @@ DocList BooleanSearch::Parser::ParseUnary(unsigned depth, bool negated) {
         }
         ++cursor_;
     } else {
-        Fail("Expected a term, !, or opening parenthesis");
+        Fail("Expected a term, phrase, !, or opening parenthesis");
     }
-    return negative ? Complement(result, index_.documents().size()) : result;
+
+    if (negative) {
+        return PostingSet::Own(Complement(result.documents(), index_.documents().size()));
+    }
+    return result;
 }
+
+skipping::PostingView BooleanSearch::Parser::Lookup(const std::string& word) const {
+    if (mode_ == MatchMode::kStem) {
+        const auto stem = morphology::RussianStemmer{}.Stem(word);
+        const auto* entry = stems_.FindStem(stem);
+        if (!entry) {
+            return {&empty_};
+        }
+        const auto number = static_cast<std::size_t>(entry - stems_.entries().data());
+        return {&entry->postings, &entry->frequencies, &entry->positions, &catalog_.Stem(number)};
+    }
+
+    const auto* term = index_.Find(word);
+    if (!term) {
+        return {&empty_};
+    }
+    const auto number = static_cast<std::size_t>(term - index_.terms().data());
+    return {&term->postings, &term->coordinates.frequencies, &term->coordinates.positions, &catalog_.Term(number)};
+}
+
 }  // namespace boolsearch

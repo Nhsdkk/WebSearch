@@ -137,7 +137,8 @@ double CompressionBenchmark::Measure(const indexing::Index& index, const Blocks&
 }
 
 void CompressionBenchmark::MeasureParts(const indexing::Index& index, Report& report) {
-    const auto sections = 4u + index.statistics().indexing.has_value() + index.frequencies().has_value();
+    const auto sections =
+        4u + index.statistics().indexing.has_value() + index.frequencies().has_value() + index.skips().has_value();
     report.header_directory_bytes = IndexFormat::Header::kSize + sections * IndexFormat::Section::kSize;
     for (const auto& document : index.documents()) {
         report.document_bytes += IndexFormat::DocumentRecord::SizeOf(document.title, document.url);
@@ -148,6 +149,9 @@ void CompressionBenchmark::MeasureParts(const indexing::Index& index, Report& re
     report.statistics_bytes = IndexFormat::StatisticsRecord::kSize +
                               (index.statistics().indexing ? IndexFormat::IndexingRecord::kSize : 0) +
                               (index.frequencies() ? index.terms().size() * IndexFormat::FrequencyRecord::kSize : 0);
+    if (index.skips()) {
+        report.statistics_bytes += index.skips()->ByteSize();
+    }
 }
 
 }  // namespace analysis

@@ -28,16 +28,20 @@ class SearchIndex final : public userver::components::ComponentBase {
     const std::vector<std::string>& benchmark_queries() const { return benchmark_queries_; }
     const std::string& tokenizer_corpus_path() const { return tokenizer_corpus_path_; }
     const std::string& quality_dataset_path() const { return quality_dataset_path_; }
+    const std::vector<std::string>& jump_training_queries() const { return jump_training_queries_; }
+    const std::vector<std::string>& jump_test_queries() const { return jump_test_queries_; }
     const std::string& frontend() const { return frontend_; }
 
    private:
-    static std::vector<std::string> LoadQueries(const std::string& path);
+    static std::vector<std::string> LoadQueries(const std::string& path, std::size_t maximum = 20);
     static std::string LoadFrontend(const std::string& path);
 
     IndexStore store_;
     const std::vector<std::string> benchmark_queries_;
     const std::string tokenizer_corpus_path_;
     const std::string quality_dataset_path_;
+    const std::vector<std::string> jump_training_queries_;
+    const std::vector<std::string> jump_test_queries_;
     const std::string frontend_;
 };
 

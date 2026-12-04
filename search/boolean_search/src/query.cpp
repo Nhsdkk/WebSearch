@@ -12,35 +12,16 @@ using indexing::DocId;
 using indexing::DocList;
 using indexing::Index;
 
-BooleanSearch::BooleanSearch(const Index& index) : index_(index), stems_(index) {}
+BooleanSearch::BooleanSearch(const Index& index) : index_(index), stems_(index), jumps_(index, stems_) {}
 
-DocList BooleanSearch::Search(const std::string& query, MatchMode mode) const {
-    return Evaluate(query, mode, false).documents;
+DocList BooleanSearch::Search(const std::string& query, MatchMode mode, SearchOptions options) const {
+    return Evaluate(query, mode, false, options).documents;
 }
 
-BooleanSearch::Evaluation BooleanSearch::Evaluate(const std::string& query, MatchMode mode, bool allow_partial) const {
-    return Parser(index_, stems_, query, mode, allow_partial).Run();
-}
-
-DocList BooleanSearch::Intersect(const DocList& a, const DocList& b) {
-    DocList result;
-    result.reserve(std::min(a.size(), b.size()));
-    std::size_t i = 0;
-    std::size_t j = 0;
-
-    while (i < a.size() && j < b.size()) {
-        if (a[i] < b[j]) {
-            ++i;
-        } else if (b[j] < a[i]) {
-            ++j;
-        } else {
-            result.push_back(a[i]);
-            ++i;
-            ++j;
-        }
-    }
-
-    return result;
+BooleanSearch::Evaluation BooleanSearch::Evaluate(const std::string& query, MatchMode mode, bool allow_partial,
+                                                  SearchOptions options) const {
+    const auto& catalog = options.catalog ? *options.catalog : jumps_;
+    return Parser(index_, stems_, catalog, query, mode, allow_partial, options).Run();
 }
 
 DocList BooleanSearch::Unite(const DocList& a, const DocList& b) {

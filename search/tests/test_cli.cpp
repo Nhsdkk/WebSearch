@@ -32,6 +32,7 @@ class SearchCliTest : public ::testing::Test {
         // Stream/escaping assertions keep the original fields; ranking is checked separately.
         result = std::regex_replace(result, std::regex(R"(,"score":(null|[0-9]+(\.[0-9]+)?(e[+-]?[0-9]+)?))"), "");
         result = std::regex_replace(result, std::regex(R"x(,"ranking":"[^"]*")x"), "");
+        result = std::regex_replace(result, std::regex(R"(,"jumps_enabled":(true|false))"), "");
         return std::regex_replace(result, std::regex(R"x(,"query_type":"[^"]*")x"), "");
     }
 
@@ -114,6 +115,17 @@ TEST_F(SearchCliTest, ExportsTfIdfScoresAndDistinguishesPartialAndStrictQueries)
     EXPECT_NE(output_.str().find("\"query_type\":\"fuzzy\""), std::string::npos);
     EXPECT_NE(output_.str().find("\"query_type\":\"boolean\""), std::string::npos);
     EXPECT_NE(output_.str().find("\"score\":"), std::string::npos);
+}
+
+TEST_F(SearchCliTest, StreamsPhrasesAndContinuesAfterInvalidDistances) {
+    std::istringstream input("«Кот А»\n\"cat\"/0\n\"cat\"/-1\ncat\n");
+    const auto result = boolsearch::SearchCli{}.Run(files_.Path("index.bin").string(), input, output_, errors_,
+                                                    boolsearch::MatchMode::kExact, false);
+    EXPECT_EQ(result, 2);
+    EXPECT_NE(output_.str().find("\"query\":\"«Кот А»\",\"total\":1"), std::string::npos);
+    EXPECT_NE(output_.str().find("\"query\":\"cat\",\"total\":1"), std::string::npos);
+    EXPECT_NE(output_.str().find("\"jumps_enabled\":false"), std::string::npos);
+    EXPECT_TRUE(errors_.str().empty());
 }
 
 }  // namespace

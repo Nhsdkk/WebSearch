@@ -16,7 +16,9 @@ SearchIndex::SearchIndex(const userver::components::ComponentConfig& config,
       store_(config["index-path"].As<std::string>()),
       benchmark_queries_(LoadQueries(config["benchmark-queries-path"].As<std::string>())),
       tokenizer_corpus_path_(config["tokenizer-corpus-path"].As<std::string>("data/demo.tsv")),
-      quality_dataset_path_(config["quality-dataset-path"].As<std::string>("data/relevance-judgments.json")),
+      quality_dataset_path_(config["quality-dataset-path"].As<std::string>("data/relevance-judgments-v2.1.json")),
+      jump_training_queries_(LoadQueries(config["jump-training-path"].As<std::string>(), 64)),
+      jump_test_queries_(LoadQueries(config["jump-test-path"].As<std::string>(), 64)),
       frontend_(LoadFrontend(config["frontend-path"].As<std::string>())) {}
 
 userver::yaml_config::Schema SearchIndex::GetStaticConfigSchema() {
@@ -40,6 +42,12 @@ properties:
     quality-dataset-path:
         type: string
         description: Judged top-20 pools bound to a binary index SHA-256
+    jump-training-path:
+        type: string
+        description: Conjunction query pool used to select the jump stride
+    jump-test-path:
+        type: string
+        description: Held-out conjunction query pool used after stride selection
 )");
 }
 
@@ -47,7 +55,7 @@ std::shared_ptr<const IndexSnapshot> SearchIndex::LoadUpload(std::string_view by
     return store_.LoadUpload(bytes, std::move(name));
 }
 
-std::vector<std::string> SearchIndex::LoadQueries(const std::string& path) {
+std::vector<std::string> SearchIndex::LoadQueries(const std::string& path, std::size_t maximum) {
     std::ifstream input(path);
     if (!input) {
         throw std::runtime_error("Cannot open benchmark queries: " + path);
@@ -62,8 +70,8 @@ std::vector<std::string> SearchIndex::LoadQueries(const std::string& path) {
             queries.push_back(line);
         }
     }
-    if (!input.eof() || queries.empty() || queries.size() > 20) {
-        throw std::runtime_error("Benchmark query file must contain 1 to 20 queries: " + path);
+    if (!input.eof() || queries.empty() || queries.size() > maximum) {
+        throw std::runtime_error("Invalid query file size: " + path);
     }
     return queries;
 }

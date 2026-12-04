@@ -9,6 +9,7 @@
 #include <ostream>
 #include <stdexcept>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "checked_arithmetic.hpp"
@@ -23,17 +24,21 @@ struct IndexSaver::Layout {
     IndexFormat::Header header;
     std::vector<IndexFormat::Section> sections;
     std::vector<IndexFormat::CoordinateRecord> blocks;
+    std::optional<skipping::SkipDirectory> skips;
 };
 
 std::optional<IndexingTimings> IndexSaver::Save(const Index& index, const std::string& path,
                                                 std::optional<std::uint64_t> build_nanoseconds,
-                                                compression::Encoding encoding) const {
+                                                compression::Encoding encoding,
+                                                std::optional<std::uint32_t> skip_stride) const {
     const auto start = std::chrono::steady_clock::now();
     auto timings = index.statistics().indexing;
     if (build_nanoseconds) {
         timings = IndexingTimings{*build_nanoseconds, 0};
     }
-    const auto layout = CalculateLayout(index, timings.has_value(), encoding);
+    const auto stride =
+        skip_stride.value_or(index.skips() ? index.skips()->stride : skipping::SkipTable::kDefaultStride);
+    const auto layout = CalculateLayout(index, timings.has_value(), encoding, stride);
     std::ofstream output(path, std::ios::binary);
     if (!output) {
         throw std::runtime_error("Cannot open index for writing: " + path);
@@ -57,6 +62,10 @@ std::optional<IndexingTimings> IndexSaver::Save(const Index& index, const std::s
         output.seekp(static_cast<std::streamoff>(IndexFormat::FindSection(layout.sections, 6).offset));
         WriteFrequencies(output, index);
     }
+    if (layout.skips) {
+        output.seekp(static_cast<std::streamoff>(IndexFormat::FindSection(layout.sections, 7).offset));
+        WriteSkips(output, *layout.skips);
+    }
     if (build_nanoseconds) {
         output.flush();
         const auto elapsed = std::chrono::steady_clock::now() - start;
@@ -74,8 +83,8 @@ std::optional<IndexingTimings> IndexSaver::Save(const Index& index, const std::s
     return timings;
 }
 
-IndexSaver::Layout IndexSaver::CalculateLayout(const Index& index, bool include_indexing,
-                                               compression::Encoding encoding) {
+IndexSaver::Layout IndexSaver::CalculateLayout(const Index& index, bool include_indexing, compression::Encoding encoding,
+                                               std::uint32_t skip_stride) {
     index.ValidateCoordinates();
     if (index.documents().size() > CheckedArithmetic::kMaxUint32) {
         throw std::runtime_error("Too many documents for 32-bit IDs");
@@ -125,6 +134,18 @@ IndexSaver::Layout IndexSaver::CalculateLayout(const Index& index, bool include_
         }
     }
 
+    std::optional<skipping::SkipDirectory> skips;
+    if (index.has_coordinates() && skip_stride != 0) {
+        skips.emplace();
+        skips->stride = skip_stride;
+        skips->terms.reserve(index.terms().size());
+        for (const auto& term : index.terms()) {
+            skips->terms.emplace_back(term.postings, term.coordinates.frequencies, skip_stride);
+        }
+        header.minor_version = 1;
+        ++header.section_count;
+    }
+
     const auto docs_offset = header.directory_offset + header.section_count * IndexFormat::Section::kSize;
     const auto terms_offset = CheckedArithmetic::Add(docs_offset, docs_size);
     const auto postings_offset = CheckedArithmetic::Add(terms_offset, terms_size);
@@ -137,7 +158,8 @@ IndexSaver::Layout IndexSaver::CalculateLayout(const Index& index, bool include_
                    {3, index.has_coordinates() ? static_cast<std::uint32_t>(encoding) : 0, postings_offset,
                     postings_size, posting_count},
                    {4, 0, stats_offset, IndexFormat::StatisticsRecord::kSize, 1}},
-                  std::move(blocks)};
+                  std::move(blocks),
+                  std::move(skips)};
     if (include_indexing) {
         layout.sections.push_back({5, 0, header.file_size, IndexFormat::IndexingRecord::kSize, 1});
         layout.header.file_size = CheckedArithmetic::Add(header.file_size, IndexFormat::IndexingRecord::kSize);
@@ -150,6 +172,11 @@ IndexSaver::Layout IndexSaver::CalculateLayout(const Index& index, bool include_
         layout.sections.push_back({6, 0, layout.header.file_size, size * IndexFormat::FrequencyRecord::kSize, size});
         layout.header.file_size =
             CheckedArithmetic::Add(layout.header.file_size, size * IndexFormat::FrequencyRecord::kSize);
+    }
+    if (layout.skips) {
+        const auto size = layout.skips->ByteSize();
+        layout.sections.push_back({7, 0, layout.header.file_size, size, layout.skips->PointCount()});
+        layout.header.file_size = CheckedArithmetic::Add(layout.header.file_size, size);
     }
     return layout;
 }
@@ -209,5 +236,14 @@ void IndexSaver::WriteFrequencies(std::ostream& out, const Index& index) {
         out << record;
     }
     IndexFormat::FrequencyRecord::ValidateTotal(total, index.statistics().token_count);
+}
+
+void IndexSaver::WriteSkips(std::ostream& out, const skipping::SkipDirectory& skips) {
+    out << IndexFormat::SkipHeader{skips.stride, skipping::SkipPoint::kSize, skips.PointCount()};
+    for (const auto& table : skips.terms) {
+        for (const auto& point : table.points()) {
+            out << point;
+        }
+    }
 }
 }  // namespace indexing

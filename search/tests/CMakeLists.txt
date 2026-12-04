@@ -28,6 +28,10 @@ add_executable(test_compression_ranking test_compression_ranking.cpp)
 target_link_libraries(test_compression_ranking PRIVATE search_analysis search_ranking GTest::gtest_main)
 gtest_discover_tests(test_compression_ranking)
 
+add_executable(test_phrase_jumps test_phrase_jumps.cpp)
+target_link_libraries(test_phrase_jumps PRIVATE search_analysis search_ranking GTest::gtest_main)
+gtest_discover_tests(test_phrase_jumps)
+
 find_program(SEARCH_TEST_NODE node)
 if(SEARCH_TEST_NODE)
   add_executable(test_frontend test_frontend.cpp)
