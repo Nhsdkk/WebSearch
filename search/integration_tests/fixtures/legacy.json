@@ -1,0 +1,65 @@
+{
+  "provenance": "Independent struct.pack according to FORMAT.md; no product index writer used.",
+  "documents": [
+    {
+      "title": "!",
+      "url": "https://legacy.test/0",
+      "text": "a a b"
+    },
+    {
+      "title": "!",
+      "url": "https://legacy.test/1",
+      "text": "b"
+    },
+    {
+      "title": "!",
+      "url": "https://legacy.test/2",
+      "text": ""
+    }
+  ],
+  "files": [
+    {
+      "name": "legacy-1.0.bin",
+      "minor": 0,
+      "sha256": "9bd09199c6b992d85db14fad7154a94de77d6928d992fe011bf54be68a2517d4"
+    },
+    {
+      "name": "legacy-1.1.bin",
+      "minor": 1,
+      "sha256": "7560ec1c8fa227b8b5b4c2c08d691859416bbc7c770d6c0fde8ae5dae1fb5074"
+    },
+    {
+      "name": "legacy-1.2.bin",
+      "minor": 2,
+      "sha256": "67c56985c95a63ce888cb6afb0a25611650a69ea874f7d312f7a68cd2d124a10"
+    }
+  ],
+  "cases": [
+    {
+      "query": "a",
+      "ids": [
+        0
+      ]
+    },
+    {
+      "query": "a b",
+      "ids": [
+        0
+      ]
+    },
+    {
+      "query": "a || b",
+      "ids": [
+        0,
+        1
+      ]
+    },
+    {
+      "query": "!a",
+      "ids": [
+        1,
+        2
+      ]
+    }
+  ]
+}

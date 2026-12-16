@@ -57,16 +57,4 @@ if(TARGET search_service)
   add_executable(test_index_store test_index_store.cpp)
   target_link_libraries(test_index_store PRIVATE search_index_store GTest::gtest_main)
   gtest_discover_tests(test_index_store)
-  if(NOT TARGET CURL::libcurl)
-    find_package(CURL REQUIRED)
-  endif()
-  add_executable(test_web_api test_web_api.cpp)
-  target_link_libraries(test_web_api PRIVATE search_index userver::universal CURL::libcurl GTest::gtest_main)
-  target_compile_definitions(test_web_api PRIVATE
-    SEARCH_INDEXER_EXECUTABLE="$<TARGET_FILE:boolean_index>"
-    SEARCH_SERVICE_EXECUTABLE="$<TARGET_FILE:search_service>"
-    SEARCH_SOURCE_DIR="${PROJECT_SOURCE_DIR}"
-  )
-  add_dependencies(test_web_api boolean_index search_service)
-  gtest_discover_tests(test_web_api PROPERTIES TIMEOUT 45)
 endif()

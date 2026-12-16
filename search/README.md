@@ -44,6 +44,7 @@ search/
 │   ├── frontend/            # поиск, статистика и замеры
 │   └── static_config.yaml
 ├── tests/                   # проверки модулей и их взаимодействия
+├── integration_tests/       # GoogleTest: процессы CLI, HTTP и пользовательские сценарии
 └── CMakeLists.txt            # подключение модулей и тестов
 ```
 
@@ -446,6 +447,21 @@ Python сохраняет ответы C++ и рисует графики; по�
 Старые двоичные индексы `corpus-v1.2.bin` и `corpus-v2-vbyte.bin` сохранены для совместимости.
 
 ## Проверки и отчёты
+
+Пользовательские сценарии выделены в [модуль интеграционных тестов](integration_tests/README.md).
+Он запускает настоящие индексатор, поисковый CLI и userver, проверяет независимые
+эталоны выдачи, загрузку и перезапуск индекса, статистику, Ципфа и все бенчмарки.
+Существующие HTTP-тесты перенесены в него с сохранением имён `WebApiTest.*`.
+Браузерная автоматизация не требуется; HTML и API проверяются напрямую.
+
+```sh
+ctest --test-dir search/build-clion-userver -L integration --parallel 4 --output-on-failure
+ctest --test-dir search/build-clion-userver -LE integration --output-on-failure
+```
+
+Параметр `SEARCH_BUILD_INTEGRATION_TESTS` включён по умолчанию при сборке сервиса
+и выключен в core-only профиле. Новый набор доступен в CLion как обычные GoogleTest-цели.
+Описание покрытия, эталоны и свежие журналы: [отчёт интеграционного тестирования](reports/integration-tests.md).
 
 Тесты написаны на GoogleTest и автоматически регистрируются в CTest.
 Для локальной сборки тестов нужны установленный GoogleTest (`brew install googletest` на macOS)

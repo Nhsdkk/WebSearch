@@ -25,114 +25,20 @@
 #include <utility>
 #include <vector>
 
+#include "http_client.hpp"
 #include "index_loader.hpp"
 #include "index_saver.hpp"
-#include "test_files.hpp"
-#include "test_process.hpp"
+#include "process_runner.hpp"
+#include "workspace.hpp"
 
 namespace {
-using search_test::TestFiles;
-using search_test::TestProcess;
+using TestFiles = integration::Workspace;
+using TestProcess = integration::ProcessRunner;
 namespace json = userver::formats::json;
 namespace yaml = userver::formats::yaml;
 using namespace std::chrono_literals;
 
-class HttpClient {
-   public:
-    struct Response {
-        long status = 0;
-        std::string body;
-
-        json::Value Json() const { return json::FromString(body); }
-    };
-
-    explicit HttpClient(std::string socket) : socket_(std::move(socket)) {
-        Check(curl_global_init(CURL_GLOBAL_DEFAULT));
-    }
-
-    HttpClient(const HttpClient&) = delete;
-    HttpClient& operator=(const HttpClient&) = delete;
-
-    ~HttpClient() { curl_global_cleanup(); }
-
-    Response Request(const std::string& path, std::optional<std::string_view> payload = std::nullopt,
-                     std::string_view content_type = "application/json") const {
-        auto request = MakeHandle();
-        const std::string url = "http://localhost" + path;
-        Response response;
-        const auto receive = +[](char* data, std::size_t size, std::size_t count, void* out) -> std::size_t {
-            try {
-                static_cast<std::string*>(out)->append(data, size * count);
-                return size * count;
-            } catch (...) {
-                return 0;
-            }
-        };
-        Check(curl_easy_setopt(request.get(), CURLOPT_URL, url.c_str()));
-        Check(curl_easy_setopt(request.get(), CURLOPT_UNIX_SOCKET_PATH, socket_.c_str()));
-        Check(curl_easy_setopt(request.get(), CURLOPT_NOPROXY, "*"));
-        Check(curl_easy_setopt(request.get(), CURLOPT_TIMEOUT_MS, 2000L));
-        Check(curl_easy_setopt(request.get(), CURLOPT_NOSIGNAL, 1L));
-        Check(curl_easy_setopt(request.get(), CURLOPT_WRITEFUNCTION, receive));
-        Check(curl_easy_setopt(request.get(), CURLOPT_WRITEDATA, &response.body));
-        std::unique_ptr<curl_slist, decltype(&curl_slist_free_all)> headers(nullptr, curl_slist_free_all);
-        if (payload) {
-            const auto header = "Content-Type: " + std::string(content_type);
-            headers.reset(curl_slist_append(nullptr, header.c_str()));
-            if (!headers) {
-                throw std::bad_alloc();
-            }
-            Check(curl_easy_setopt(request.get(), CURLOPT_HTTPHEADER, headers.get()));
-            Check(
-                curl_easy_setopt(request.get(), CURLOPT_POSTFIELDSIZE_LARGE, static_cast<curl_off_t>(payload->size())));
-            Check(curl_easy_setopt(request.get(), CURLOPT_POSTFIELDS, payload->data()));
-        }
-
-        const auto error = curl_easy_perform(request.get());
-        if (error == CURLE_COULDNT_CONNECT) {
-            return response;
-        }
-        Check(error);
-        Check(curl_easy_getinfo(request.get(), CURLINFO_RESPONSE_CODE, &response.status));
-        return response;
-    }
-
-    Response Search(const std::string& query, std::string_view page = "1") const {
-        return Request("/api/search?q=" + Encode(query) + "&page=" + std::string(page));
-    }
-
-    Response Upload(std::string_view bytes, const std::string& name = "uploaded.bin") const {
-        return Request("/api/index/load?filename=" + Encode(name), bytes, "application/octet-stream");
-    }
-
-   private:
-    static std::string Encode(const std::string& text) {
-        auto request = MakeHandle();
-        std::unique_ptr<char, decltype(&curl_free)> encoded(curl_easy_escape(request.get(), text.c_str(), 0), curl_free);
-        if (!encoded) {
-            throw std::bad_alloc();
-        }
-        return encoded.get();
-    }
-
-    using Handle = std::unique_ptr<CURL, decltype(&curl_easy_cleanup)>;
-
-    static Handle MakeHandle() {
-        Handle handle(curl_easy_init(), curl_easy_cleanup);
-        if (!handle) {
-            throw std::runtime_error("Cannot initialize curl request");
-        }
-        return handle;
-    }
-
-    static void Check(CURLcode code) {
-        if (code != CURLE_OK) {
-            throw std::runtime_error(curl_easy_strerror(code));
-        }
-    }
-
-    std::string socket_;
-};
+using integration::HttpClient;
 
 class WebApiTest : public ::testing::Test {
    protected:
@@ -220,7 +126,7 @@ class WebApiTest : public ::testing::Test {
     }
 
     TestFiles files_;
-    HttpClient http_{files_.Path("http").string()};
+    HttpClient http_{files_.Path("http").string(), &files_};
     std::optional<TestProcess> server_;
 };
 
@@ -450,7 +356,15 @@ TEST_F(WebApiTest, UploadSizeLimitPreservesActiveIndex) {
 }
 
 TEST_F(WebApiTest, AcceptsIndexWithoutTimings) {
-    const auto source = indexing::IndexLoader{}.Load(std::string(SEARCH_SOURCE_DIR) + "/data/demo.bin");
+    std::string corpus;
+    for (int i = 0; i < 5; ++i) {
+        corpus += "!\tu" + std::to_string(i) + "\tмашина\n";
+    }
+    const auto input = files_.Write("untimed.tsv", corpus);
+    const auto path = files_.Path("untimed-source.bin");
+    TestProcess indexer({SEARCH_INDEXER_EXECUTABLE, input.string(), path.string()}, files_.Path("untimed.log"));
+    ASSERT_EQ(indexer.WaitFor(5s), 0) << files_.Read("untimed.log");
+    const auto source = indexing::IndexLoader{}.Load(path.string());
     auto statistics = source.statistics();
     statistics.indexing.reset();
     const indexing::Index legacy(source.documents(), source.terms(), statistics);

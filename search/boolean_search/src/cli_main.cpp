@@ -1,3 +1,4 @@
+#include <cstdio>
 #include <exception>
 #include <iostream>
 #include <stdexcept>
@@ -34,7 +35,13 @@ int main(int argc, char* argv[]) {
                 throw std::invalid_argument("Expected --mode stem|exact and --jumps on|off without duplicates");
             }
         }
-        return boolsearch::SearchCli{}.Run(argv[1], std::cin, std::cout, std::cerr, mode, jumps);
+        const auto status = boolsearch::SearchCli{}.Run(argv[1], std::cin, std::cout, std::cerr, mode, jumps);
+        // A synchronized stdin may expose a C read error as iostream EOF.
+        if (status != 1 && std::ferror(stdin) != 0) {
+            std::cerr << "boolean_search: Cannot read search queries\n";
+            return 1;
+        }
+        return status;
     } catch (const std::exception& error) {
         std::cerr << "boolean_search: " << error.what() << '\n';
         return 1;

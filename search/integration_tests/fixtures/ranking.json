@@ -1,0 +1,243 @@
+{
+  "documents": [
+    {
+      "title": "!",
+      "url": "https://example.test/0",
+      "text": "a a b",
+      "tokens": [
+        "a",
+        "a",
+        "b"
+      ]
+    },
+    {
+      "title": "!",
+      "url": "https://example.test/1",
+      "text": "a c c c",
+      "tokens": [
+        "a",
+        "c",
+        "c",
+        "c"
+      ]
+    },
+    {
+      "title": "!",
+      "url": "https://example.test/2",
+      "text": "b",
+      "tokens": [
+        "b"
+      ]
+    },
+    {
+      "title": "!",
+      "url": "https://example.test/3",
+      "text": "b",
+      "tokens": [
+        "b"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "query": "a",
+      "ids": [
+        0,
+        1
+      ],
+      "positive_terms": [
+        "a"
+      ],
+      "strict": false,
+      "mode": "exact",
+      "ranked": [
+        {
+          "id": 0,
+          "score": 0.9021715203942673
+        },
+        {
+          "id": 1,
+          "score": 0.35168334517543637
+        }
+      ]
+    },
+    {
+      "query": "b",
+      "ids": [
+        0,
+        2,
+        3
+      ],
+      "positive_terms": [
+        "b"
+      ],
+      "strict": false,
+      "mode": "exact",
+      "ranked": [
+        {
+          "id": 2,
+          "score": 1.0
+        },
+        {
+          "id": 3,
+          "score": 1.0
+        },
+        {
+          "id": 0,
+          "score": 0.4313775003283042
+        }
+      ]
+    },
+    {
+      "query": "a b",
+      "ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "positive_terms": [
+        "a",
+        "b"
+      ],
+      "strict": false,
+      "mode": "exact",
+      "ranked": [
+        {
+          "id": 0,
+          "score": 0.9726213898909746
+        },
+        {
+          "id": 2,
+          "score": 0.6292275146695526
+        },
+        {
+          "id": 3,
+          "score": 0.6292275146695526
+        },
+        {
+          "id": 1,
+          "score": 0.27333573822093493
+        }
+      ]
+    },
+    {
+      "query": "a a b",
+      "ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "positive_terms": [
+        "a",
+        "a",
+        "b"
+      ],
+      "strict": false,
+      "mode": "exact",
+      "ranked": [
+        {
+          "id": 0,
+          "score": 1.0
+        },
+        {
+          "id": 2,
+          "score": 0.4313775003283042
+        },
+        {
+          "id": 3,
+          "score": 0.4313775003283042
+        },
+        {
+          "id": 1,
+          "score": 0.31727869821426535
+        }
+      ]
+    },
+    {
+      "query": "a && b",
+      "ids": [
+        0
+      ],
+      "positive_terms": [
+        "a",
+        "b"
+      ],
+      "strict": true,
+      "mode": "exact",
+      "ranked": [
+        {
+          "id": 0,
+          "score": 0.9726213898909746
+        }
+      ]
+    },
+    {
+      "query": "a && !c",
+      "ids": [
+        0
+      ],
+      "positive_terms": [
+        "a"
+      ],
+      "strict": true,
+      "mode": "exact",
+      "ranked": [
+        {
+          "id": 0,
+          "score": 0.9021715203942673
+        }
+      ]
+    },
+    {
+      "query": "!a",
+      "ids": [
+        2,
+        3
+      ],
+      "positive_terms": [],
+      "strict": true,
+      "mode": "exact",
+      "ranked": [
+        {
+          "id": 2,
+          "score": 0.0
+        },
+        {
+          "id": 3,
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "query": "!(!a || c)",
+      "ids": [
+        0
+      ],
+      "positive_terms": [
+        "a"
+      ],
+      "strict": true,
+      "mode": "exact",
+      "ranked": [
+        {
+          "id": 0,
+          "score": 0.9021715203942673
+        }
+      ]
+    }
+  ],
+  "stems": {},
+  "statistics": {
+    "documents": 4,
+    "terms": 3,
+    "stem_terms": 3,
+    "tokens": 9,
+    "positions": 9,
+    "postings": 6,
+    "text_bytes": 18,
+    "token_characters": 9,
+    "term_characters": 3
+  }
+}

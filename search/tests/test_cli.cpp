@@ -93,6 +93,8 @@ TEST_F(SearchCliTest, ReportsStartupAndStreamFailures) {
     EXPECT_FALSE(errors_.str().empty());
     input.setstate(std::ios::badbit);
     EXPECT_EQ(cli.Run(files_.Path("index.bin").string(), input, output_, errors_), 1);
+    input.setstate(std::ios::eofbit);
+    EXPECT_EQ(cli.Run(files_.Path("index.bin").string(), input, output_, errors_), 1);
     output_.setstate(std::ios::badbit);
     EXPECT_EQ(Run("cat\n"), 1);
 }

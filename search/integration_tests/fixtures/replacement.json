@@ -1,0 +1,41 @@
+{
+  "documents": [
+    {
+      "title": "Замена",
+      "url": "https://example.test/0",
+      "text": "дельфин море",
+      "tokens": [
+        "замена",
+        "дельфин",
+        "море"
+      ]
+    },
+    {
+      "title": "Другой",
+      "url": "https://example.test/1",
+      "text": "дельфин",
+      "tokens": [
+        "другой",
+        "дельфин"
+      ]
+    }
+  ],
+  "cases": [],
+  "stems": {
+    "замена": "замен",
+    "дельфин": "дельфин",
+    "море": "мор",
+    "другой": "друг"
+  },
+  "statistics": {
+    "documents": 2,
+    "terms": 4,
+    "stem_terms": 4,
+    "tokens": 5,
+    "positions": 5,
+    "postings": 5,
+    "text_bytes": 61,
+    "token_characters": 30,
+    "term_characters": 23
+  }
+}

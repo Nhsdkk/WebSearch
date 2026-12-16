@@ -123,7 +123,7 @@ int SearchCli::Run(const std::string& index_path, std::istream& input, std::ostr
                 throw std::runtime_error("Cannot write search results");
             }
         }
-        if (!input.eof()) {
+        if (input.bad() || !input.eof()) {
             throw std::runtime_error("Cannot read search queries");
         }
         output.flush();

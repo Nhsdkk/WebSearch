@@ -1,0 +1,286 @@
+Test project /Users/avnikittsev/PycharmProjects/WebSearch/search/build-clion-userver
+        Start 121: SearchWorkflowTest.PreservesGoldensAcrossCodecsAndPersistedJumpStrides
+        Start 112: CliWorkflowTest.SearchesEveryBusinessGoldenInBothJumpModes
+        Start 120: SearchWorkflowTest.CliAndHttpIndependentlyMatchEveryBusinessGolden
+        Start 125: SearchWorkflowTest.ReadsLegacyVersionsWithExplicitlyUnavailableFeatures
+  1/138 Test #125: SearchWorkflowTest.ReadsLegacyVersionsWithExplicitlyUnavailableFeatures ...........................   Passed    0.64 sec
+        Start 118: CliWorkflowTest.ReportsRealInputReadFailuresOnStderrWithExitCodeOne
+  2/138 Test #118: CliWorkflowTest.ReportsRealInputReadFailuresOnStderrWithExitCodeOne ...............................   Passed    0.10 sec
+        Start 123: SearchWorkflowTest.EveryPaginationBoundaryMatchesTheCompleteCliDump
+  3/138 Test #120: SearchWorkflowTest.CliAndHttpIndependentlyMatchEveryBusinessGolden ................................   Passed    1.29 sec
+        Start 115: CliWorkflowTest.ValidatesRealArgumentsAndStartupDiagnostics
+  4/138 Test #123: SearchWorkflowTest.EveryPaginationBoundaryMatchesTheCompleteCliDump ...............................   Passed    0.57 sec
+        Start 129: IndexLifecycleTest.StartupFailuresAreReportedAndProcessesExitWithoutBecomingReady
+  5/138 Test #129: IndexLifecycleTest.StartupFailuresAreReportedAndProcessesExitWithoutBecomingReady .................   Passed    0.36 sec
+        Start 127: IndexLifecycleTest.ReplacementUpdatesEveryIndexDependentSectionAndRestartRestoresConfiguredFile
+  6/138 Test #115: CliWorkflowTest.ValidatesRealArgumentsAndStartupDiagnostics .......................................   Passed    0.42 sec
+        Start 116: CliWorkflowTest.MatchesIndependentTfIdfIncludingUnequalDfRepeatedQueriesAndTies
+  7/138 Test #127: IndexLifecycleTest.ReplacementUpdatesEveryIndexDependentSectionAndRestartRestoresConfiguredFile ...   Passed    0.28 sec
+        Start 132: AnalysisWorkflowTest.EmptyCollectionHasZeroStatisticsEmptySearchAndNoFittedModels
+  8/138 Test #116: CliWorkflowTest.MatchesIndependentTfIdfIncludingUnequalDfRepeatedQueriesAndTies ...................   Passed    0.28 sec
+        Start 107: WebApiTest.SearchesQuotedAndOrderedProximityOperandsWithBooleanFilters
+  9/138 Test #112: CliWorkflowTest.SearchesEveryBusinessGoldenInBothJumpModes ........................................   Passed    2.16 sec
+        Start 130: IndexLifecycleTest.ConcurrentRequestsRemainInternallyConsistentAcrossReplacement
+ 10/138 Test #132: AnalysisWorkflowTest.EmptyCollectionHasZeroStatisticsEmptySearchAndNoFittedModels .................   Passed    0.22 sec
+        Start 134: AnalysisWorkflowTest.TokenizerUsesConfiguredCorpusAndRetainsItAfterIndexReplacement
+ 11/138 Test #107: WebApiTest.SearchesQuotedAndOrderedProximityOperandsWithBooleanFilters ............................   Passed    0.21 sec
+        Start 122: SearchWorkflowTest.RanksHttpResultsAgainstIndependentFullVectorTfIdf
+ 12/138 Test #130: IndexLifecycleTest.ConcurrentRequestsRemainInternallyConsistentAcrossReplacement ..................   Passed    0.19 sec
+        Start 124: SearchWorkflowTest.ServesHtmlAndRecoversAfterInvalidSearchRequests
+ 13/138 Test #134: AnalysisWorkflowTest.TokenizerUsesConfiguredCorpusAndRetainsItAfterIndexReplacement ...............   Passed    0.18 sec
+        Start 108: WebApiTest.SelectsJumpsOnTrainingBeforeReportingHeldOutResults
+ 14/138 Test #122: SearchWorkflowTest.RanksHttpResultsAgainstIndependentFullVectorTfIdf ..............................   Passed    0.17 sec
+        Start 138: AnalysisWorkflowTest.EveryBenchmarkRejectsMalformedOptionsAndRemainsUsable
+ 15/138 Test #124: SearchWorkflowTest.ServesHtmlAndRecoversAfterInvalidSearchRequests ................................   Passed    0.15 sec
+        Start 128: IndexLifecycleTest.InvalidUploadsPreserveTheEntireActiveSnapshot
+ 16/138 Test #138: AnalysisWorkflowTest.EveryBenchmarkRejectsMalformedOptionsAndRemainsUsable ........................   Passed    0.16 sec
+        Start 131: AnalysisWorkflowTest.ZipfJsonAndFullDownloadMatchIndependentOccurrenceCounts
+ 17/138 Test #108: WebApiTest.SelectsJumpsOnTrainingBeforeReportingHeldOutResults ....................................   Passed    0.19 sec
+        Start 136: AnalysisWorkflowTest.JumpSelectionUsesTrainingAndLeavesTheActiveIndexUnchanged
+ 18/138 Test #128: IndexLifecycleTest.InvalidUploadsPreserveTheEntireActiveSnapshot ..................................   Passed    0.17 sec
+        Start 135: AnalysisWorkflowTest.CompressionTraversesEveryPositionAndPartitionsFrequencyGroups
+ 19/138 Test #131: AnalysisWorkflowTest.ZipfJsonAndFullDownloadMatchIndependentOccurrenceCounts ......................   Passed    0.16 sec
+        Start 133: AnalysisWorkflowTest.SearchBenchmarkCountsAgreeWithTheSearchBusinessContract
+ 20/138 Test #136: AnalysisWorkflowTest.JumpSelectionUsesTrainingAndLeavesTheActiveIndexUnchanged ....................   Passed    0.16 sec
+        Start 119: CliWorkflowTest.IndexerRejectsInvalidSourceBeforeReplacingAnExistingIndex
+ 21/138 Test #135: AnalysisWorkflowTest.CompressionTraversesEveryPositionAndPartitionsFrequencyGroups ................   Passed    0.17 sec
+        Start 137: AnalysisWorkflowTest.QualityUsesBoundJudgmentsAndRejectsMismatchesAndMissingCoverage
+ 22/138 Test #133: AnalysisWorkflowTest.SearchBenchmarkCountsAgreeWithTheSearchBusinessContract ......................   Passed    0.15 sec
+        Start 126: IndexLifecycleTest.StatisticsMatchIndependentCountsAndIndexerOutput
+ 23/138 Test #119: CliWorkflowTest.IndexerRejectsInvalidSourceBeforeReplacingAnExistingIndex .........................   Passed    0.15 sec
+        Start 106: WebApiTest.BenchmarksCompressionOfThePinnedIndexAndValidatesOptions
+ 24/138 Test #137: AnalysisWorkflowTest.QualityUsesBoundJudgmentsAndRejectsMismatchesAndMissingCoverage ..............   Passed    0.16 sec
+        Start 105: WebApiTest.RanksPartialQueriesAndFiltersExplicitBooleanQueries
+ 25/138 Test #126: IndexLifecycleTest.StatisticsMatchIndependentCountsAndIndexerOutput ...............................   Passed    0.16 sec
+        Start 110: WebApiTest.SearchesAndBenchmarksSelectedWordFormMode
+ 26/138 Test #106: WebApiTest.BenchmarksCompressionOfThePinnedIndexAndValidatesOptions ...............................   Passed    0.19 sec
+        Start 113: CliWorkflowTest.PreservesStreamBoundariesAndEscapesMetadata
+ 27/138 Test #113: CliWorkflowTest.PreservesStreamBoundariesAndEscapesMetadata .......................................   Passed    0.09 sec
+        Start 117: CliWorkflowTest.WritesAllResultsBeyondOneWebPage
+ 28/138 Test #105: WebApiTest.RanksPartialQueriesAndFiltersExplicitBooleanQueries ....................................   Passed    0.17 sec
+        Start 109: WebApiTest.ExposesRankedCollectionFrequenciesAndDownloads
+ 29/138 Test #110: WebApiTest.SearchesAndBenchmarksSelectedWordFormMode ..............................................   Passed    0.22 sec
+        Start 111: WebApiTest.EvaluatesJudgedPoolsAndRejectsMismatchedDataset
+ 30/138 Test #117: CliWorkflowTest.WritesAllResultsBeyondOneWebPage ..................................................   Passed    0.10 sec
+        Start  99: WebApiTest.RejectsInvalidTokenizerBenchmarkPayloads
+ 31/138 Test #109: WebApiTest.ExposesRankedCollectionFrequenciesAndDownloads .........................................   Passed    0.18 sec
+        Start 101: WebApiTest.UploadSwitchesSearchStatisticsAndBenchmarks
+ 32/138 Test #111: WebApiTest.EvaluatesJudgedPoolsAndRejectsMismatchedDataset ........................................   Passed    0.20 sec
+        Start  98: WebApiTest.BenchmarksConfiguredTokenizerCorpus
+ 33/138 Test  #99: WebApiTest.RejectsInvalidTokenizerBenchmarkPayloads ...............................................   Passed    0.18 sec
+        Start 104: WebApiTest.AcceptsIndexWithoutTimings
+ 34/138 Test #101: WebApiTest.UploadSwitchesSearchStatisticsAndBenchmarks ............................................   Passed    0.21 sec
+        Start 103: WebApiTest.UploadSizeLimitPreservesActiveIndex
+ 35/138 Test  #98: WebApiTest.BenchmarksConfiguredTokenizerCorpus ....................................................   Passed    0.19 sec
+        Start 102: WebApiTest.InvalidUploadsPreserveActiveIndex
+ 36/138 Test #104: WebApiTest.AcceptsIndexWithoutTimings .............................................................   Passed    0.22 sec
+        Start 114: CliWorkflowTest.ContinuesAfterSyntaxLimitsAndInvalidUtf8WithExitCodeTwo
+ 37/138 Test #114: CliWorkflowTest.ContinuesAfterSyntaxLimitsAndInvalidUtf8WithExitCodeTwo ...........................   Passed    0.07 sec
+        Start  83: FrontendTest.PreservesModesChartsAndIndexReplacementState
+ 38/138 Test #103: WebApiTest.UploadSizeLimitPreservesActiveIndex ....................................................   Passed    0.19 sec
+        Start  94: WebApiTest.PaginatesSearchAndReturnsMetadata
+ 39/138 Test #102: WebApiTest.InvalidUploadsPreserveActiveIndex ......................................................   Passed    0.18 sec
+        Start  93: WebApiTest.ServesFrontendAndIndexStatistics
+ 40/138 Test  #83: FrontendTest.PreservesModesChartsAndIndexReplacementState .........................................   Passed    0.19 sec
+        Start  96: WebApiTest.BenchmarksDefaultAndCustomQueries
+ 41/138 Test  #94: WebApiTest.PaginatesSearchAndReturnsMetadata ......................................................   Passed    0.17 sec
+        Start  97: WebApiTest.RejectsInvalidBenchmarkPayloads
+ 42/138 Test  #93: WebApiTest.ServesFrontendAndIndexStatistics .......................................................   Passed    0.18 sec
+        Start 100: WebApiTest.ServesConcurrentQueries
+ 43/138 Test  #96: WebApiTest.BenchmarksDefaultAndCustomQueries ......................................................   Passed    0.18 sec
+        Start  95: WebApiTest.EvaluatesQueriesAndRejectsInvalidInput
+ 44/138 Test  #97: WebApiTest.RejectsInvalidBenchmarkPayloads ........................................................   Passed    0.19 sec
+        Start  86: ExportCorpusTest.ValidatesUuids
+ 45/138 Test #100: WebApiTest.ServesConcurrentQueries ................................................................   Passed    0.19 sec
+        Start  79: PhraseOracleTest.ExhaustiveShortDocumentsMatchIndependentOrderedSubsequenceOracle
+ 46/138 Test  #79: PhraseOracleTest.ExhaustiveShortDocumentsMatchIndependentOrderedSubsequenceOracle .................   Passed    0.04 sec
+        Start  92: IndexStoreTest.RetainsPhrasePositionsAndSavedJumpsAcrossReplacement
+ 47/138 Test  #92: IndexStoreTest.RetainsPhrasePositionsAndSavedJumpsAcrossReplacement ...............................   Passed    0.02 sec
+        Start  13: IndexFileTest.RejectsEveryTruncation
+ 48/138 Test  #86: ExportCorpusTest.ValidatesUuids ...................................................................   Passed    0.15 sec
+        Start  85: ExportCorpusTest.EscapesFieldBoundaries
+ 49/138 Test  #95: WebApiTest.EvaluatesQueriesAndRejectsInvalidInput .................................................   Passed    0.17 sec
+        Start  43: RussianStemmerTest.MatchesOfficialRussianReferenceVocabulary
+ 50/138 Test  #13: IndexFileTest.RejectsEveryTruncation ..............................................................   Passed    0.06 sec
+        Start  84: ExportCorpusTest.ReadsLiteralEnvironmentValues
+ 51/138 Test  #43: RussianStemmerTest.MatchesOfficialRussianReferenceVocabulary ......................................   Passed    0.03 sec
+        Start  90: IndexStoreTest.ConcurrentReadersObserveCompleteSnapshots
+ 52/138 Test  #90: IndexStoreTest.ConcurrentReadersObserveCompleteSnapshots ..........................................   Passed    0.02 sec
+        Start  91: IndexStoreTest.RetainsStemLookupAndAnalysisWithItsOriginalSnapshot
+ 53/138 Test  #85: ExportCorpusTest.EscapesFieldBoundaries ...........................................................   Passed    0.06 sec
+        Start  24: SearchCliTest.StreamsPhrasesAndContinuesAfterInvalidDistances
+ 54/138 Test  #91: IndexStoreTest.RetainsStemLookupAndAnalysisWithItsOriginalSnapshot ................................   Passed    0.01 sec
+        Start  87: IndexStoreTest.ActivatesValidatedUploadAndPreservesExistingReader
+ 55/138 Test  #24: SearchCliTest.StreamsPhrasesAndContinuesAfterInvalidDistances .....................................   Passed    0.01 sec
+        Start  89: IndexStoreTest.SnapshotOutlivesStoreAndRestartUsesConfiguredFile
+ 56/138 Test  #84: ExportCorpusTest.ReadsLiteralEnvironmentValues ....................................................   Passed    0.06 sec
+        Start  88: IndexStoreTest.FailedUploadPreservesActiveIndex
+ 57/138 Test  #87: IndexStoreTest.ActivatesValidatedUploadAndPreservesExistingReader .................................   Passed    0.01 sec
+        Start  77: PhraseTest.RejectsCorruptJumpHeadersAndCheckpointDestinations
+ 58/138 Test  #89: IndexStoreTest.SnapshotOutlivesStoreAndRestartUsesConfiguredFile ..................................   Passed    0.01 sec
+        Start  63: PositionalIndexTest.FrequencyGroupsHaveDisjointDocumentFrequencyBoundaries
+ 59/138 Test  #77: PhraseTest.RejectsCorruptJumpHeadersAndCheckpointDestinations .....................................   Passed    0.01 sec
+        Start  59: PostingCodecTest.RoundTripsDeterministicGeneratedPostingLists
+ 60/138 Test  #63: PositionalIndexTest.FrequencyGroupsHaveDisjointDocumentFrequencyBoundaries ........................   Passed    0.01 sec
+        Start  78: PhraseTest.SelectsStrideFromTrainingAndRejectsOverlappingOrInvalidPools
+ 61/138 Test  #59: PostingCodecTest.RoundTripsDeterministicGeneratedPostingLists .....................................   Passed    0.01 sec
+        Start  71: PhraseTest.SupportsBothQuotesExactOrderAndInclusiveEndpointDistance
+ 62/138 Test  #78: PhraseTest.SelectsStrideFromTrainingAndRejectsOverlappingOrInvalidPools ...........................   Passed    0.01 sec
+        Start  76: PhraseTest.SavesAndLoadsCheckpointsAndContinuesReadingVersion20
+ 63/138 Test  #88: IndexStoreTest.FailedUploadPreservesActiveIndex ...................................................   Passed    0.02 sec
+        Start  75: PhraseTest.RejectsMalformedQuotesDistancesLimitsAndUnavailablePositions
+ 64/138 Test  #71: PhraseTest.SupportsBothQuotesExactOrderAndInclusiveEndpointDistance ...............................   Passed    0.00 sec
+        Start  72: PhraseTest.CombinesPhrasesWithBooleanOperatorsAndNegation
+ 65/138 Test  #76: PhraseTest.SavesAndLoadsCheckpointsAndContinuesReadingVersion20 ...................................   Passed    0.00 sec
+        Start  80: SkipTableTest.SkipsNeverChangeIntersectionsAcrossStridesAndSkew
+ 66/138 Test  #75: PhraseTest.RejectsMalformedQuotesDistancesLimitsAndUnavailablePositions ...........................   Passed    0.00 sec
+        Start  73: PhraseTest.RepeatedWordsRequireDistinctOccurrencesAndPreserveStemmingPositions
+ 67/138 Test  #72: PhraseTest.CombinesPhrasesWithBooleanOperatorsAndNegation .........................................   Passed    0.00 sec
+        Start  74: PhraseTest.QuotedQueriesRemainStrictUnderTfIdfAndDocumentCoordinatesIncludeTitle
+ 68/138 Test  #80: SkipTableTest.SkipsNeverChangeIntersectionsAcrossStridesAndSkew ...................................   Passed    0.00 sec
+        Start  65: PositionalIndexTest.NewMajorVersionStillSkipsUnknownOptionalSections
+ 69/138 Test  #73: PhraseTest.RepeatedWordsRequireDistinctOccurrencesAndPreserveStemmingPositions ....................   Passed    0.00 sec
+        Start  81: SkipTableTest.UsesCheckpointsIncludingEqualTargetsAndTracksAvoidedPostings
+ 70/138 Test  #74: PhraseTest.QuotedQueriesRemainStrictUnderTfIdfAndDocumentCoordinatesIncludeTitle ..................   Passed    0.00 sec
+        Start  67: PositionalIndexTest.IgnoresNegativeOperandsForScoringAndHandlesEmptyDocumentNorms
+ 71/138 Test  #81: SkipTableTest.UsesCheckpointsIncludingEqualTargetsAndTracksAvoidedPostings ........................   Passed    0.00 sec
+        Start  61: PositionalIndexTest.RejectsInvalidBlockLengthsPayloadsAndCounters
+ 72/138 Test  #65: PositionalIndexTest.NewMajorVersionStillSkipsUnknownOptionalSections ..............................   Passed    0.00 sec
+        Start  62: PositionalIndexTest.CompressionBenchmarkCountsSameDataAndRejectsLegacyIndexes
+ 73/138 Test  #67: PositionalIndexTest.IgnoresNegativeOperandsForScoringAndHandlesEmptyDocumentNorms .................   Passed    0.00 sec
+        Start  82: SkipTableTest.OwnsBinaryRecordsValidatesCheckpointsAndRestoresPositionOffsets
+ 74/138 Test  #62: PositionalIndexTest.CompressionBenchmarkCountsSameDataAndRejectsLegacyIndexes .....................   Passed    0.00 sec
+        Start  60: PositionalIndexTest.RetainsTitleAndBodyPositionsAndRoundTripsBothEncodings
+ 75/138 Test  #61: PositionalIndexTest.RejectsInvalidBlockLengthsPayloadsAndCounters .................................   Passed    0.00 sec
+ 76/138 Test  #82: SkipTableTest.OwnsBinaryRecordsValidatesCheckpointsAndRestoresPositionOffsets .....................   Passed    0.00 sec
+        Start  69: PositionalIndexTest.LegacyFilesRetainBooleanBehaviorWithoutInventedTf
+        Start  64: PositionalIndexTest.EmptyPositionalIndexHasNoScoresOrTraversalPayload
+ 77/138 Test  #69: PositionalIndexTest.LegacyFilesRetainBooleanBehaviorWithoutInventedTf .............................   Passed    0.00 sec
+        Start  68: PositionalIndexTest.UsesDocumentTfAndFullVectorCosineNormalization
+ 78/138 Test  #60: PositionalIndexTest.RetainsTitleAndBodyPositionsAndRoundTripsBothEncodings ........................   Passed    0.00 sec
+ 79/138 Test  #64: PositionalIndexTest.EmptyPositionalIndexHasNoScoresOrTraversalPayload .............................   Passed    0.00 sec
+        Start  70: PositionalIndexTest.SumsStemTfBeforeWeightingAndKeepsExactModeDistinct
+        Start  23: SearchCliTest.ExportsTfIdfScoresAndDistinguishesPartialAndStrictQueries
+ 80/138 Test  #68: PositionalIndexTest.UsesDocumentTfAndFullVectorCosineNormalization ................................   Passed    0.00 sec
+        Start  66: PositionalIndexTest.FuzzyQueriesUseUnionAndExplicitBooleanQueriesKeepStrictSemantics
+ 81/138 Test  #70: PositionalIndexTest.SumsStemTfBeforeWeightingAndKeepsExactModeDistinct ............................   Passed    0.00 sec
+        Start  35: CorpusReaderTest.RejectsMalformedRecordsWithPhysicalLineNumber
+ 82/138 Test  #23: SearchCliTest.ExportsTfIdfScoresAndDistinguishesPartialAndStrictQueries ...........................   Passed    0.00 sec
+        Start  58: PostingCodecTest.RejectsTruncationOverflowOverlongIntegersAndInvalidCoordinates
+ 83/138 Test  #66: PositionalIndexTest.FuzzyQueriesUseUnionAndExplicitBooleanQueriesKeepStrictSemantics ..............   Passed    0.00 sec
+        Start  49: FrequencyTest.RejectsCorruptCollectionFrequencyPayloadsAndMetadata
+ 84/138 Test  #58: PostingCodecTest.RejectsTruncationOverflowOverlongIntegersAndInvalidCoordinates ...................   Passed    0.00 sec
+        Start  57: PostingCodecTest.HasDocumentedBitLayoutAndCanonicalBoundaries
+ 85/138 Test  #35: CorpusReaderTest.RejectsMalformedRecordsWithPhysicalLineNumber ....................................   Passed    0.00 sec
+        Start  53: ZipfTest.SamplesActualRanksAndPreservesEndpoints
+ 86/138 Test  #57: PostingCodecTest.HasDocumentedBitLayoutAndCanonicalBoundaries .....................................   Passed    0.00 sec
+        Start  56: QualityTest.DefinesZeroRelevantPoolsAndRejectsDuplicateJudgments
+ 87/138 Test  #49: FrequencyTest.RejectsCorruptCollectionFrequencyPayloadsAndMetadata ................................   Passed    0.00 sec
+        Start  14: IndexFileTest.RejectsInvalidSectionsAndRecords
+ 88/138 Test  #56: QualityTest.DefinesZeroRelevantPoolsAndRejectsDuplicateJudgments ..................................   Passed    0.00 sec
+        Start  39: TokenizationBenchmarkTest.RejectsInvalidRepetitionsAndMalformedInput
+ 89/138 Test  #53: ZipfTest.SamplesActualRanksAndPreservesEndpoints ..................................................   Passed    0.00 sec
+        Start  48: FrequencyTest.KeepsLegacyIndexesSearchableWithoutInventingFrequencies
+ 90/138 Test  #14: IndexFileTest.RejectsInvalidSectionsAndRecords ....................................................   Passed    0.01 sec
+        Start  36: TokenizationBenchmarkTest.MeasuresRoundedPrefixesAndMatchesIndexCounters
+ 91/138 Test  #39: TokenizationBenchmarkTest.RejectsInvalidRepetitionsAndMalformedInput ..............................   Passed    0.00 sec
+        Start  22: SearchCliTest.DefaultsToStemmingAndCanSelectExactForm
+ 92/138 Test  #48: FrequencyTest.KeepsLegacyIndexesSearchableWithoutInventingFrequencies .............................   Passed    0.00 sec
+        Start  41: RussianStemmerTest.FollowsReferenceRulesAndLongestSuffixes
+ 93/138 Test  #36: TokenizationBenchmarkTest.MeasuresRoundedPrefixesAndMatchesIndexCounters ..........................   Passed    0.00 sec
+        Start  47: FrequencyTest.CountsAllOccurrencesAndRoundTripsVersion12
+ 94/138 Test  #41: RussianStemmerTest.FollowsReferenceRulesAndLongestSuffixes ........................................   Passed    0.00 sec
+        Start  45: StemmingSearchTest.AppliesFormsInsideBooleanOperatorsAndNegation
+ 95/138 Test  #22: SearchCliTest.DefaultsToStemmingAndCanSelectExactForm .............................................   Passed    0.00 sec
+        Start  55: QualityTest.RejectsWrongCorpusMissingJudgmentsAndInvalidRepetitions
+ 96/138 Test  #45: StemmingSearchTest.AppliesFormsInsideBooleanOperatorsAndNegation ..................................   Passed    0.00 sec
+        Start  38: TokenizationBenchmarkTest.HandlesEmptyCorpusAndTextWithoutTokens
+ 97/138 Test  #47: FrequencyTest.CountsAllOccurrencesAndRoundTripsVersion12 ..........................................   Passed    0.00 sec
+        Start  20: SearchCliTest.HandlesEmptyInput
+ 98/138 Test  #55: QualityTest.RejectsWrongCorpusMissingJudgmentsAndInvalidRepetitions ...............................   Passed    0.00 sec
+        Start  37: TokenizationBenchmarkTest.DefaultsToThreeMeasuredRepetitionsAfterWarmup
+ 99/138 Test  #38: TokenizationBenchmarkTest.HandlesEmptyCorpusAndTextWithoutTokens ..................................   Passed    0.00 sec
+        Start  42: RussianStemmerTest.LeavesNonRussianTokensUnchangedAndRejectsInvalidUtf8
+100/138 Test  #20: SearchCliTest.HandlesEmptyInput ...................................................................   Passed    0.00 sec
+        Start   8: SearchTest.PreservesIndexingMetricsWhenReloadingAndSaving
+101/138 Test  #37: TokenizationBenchmarkTest.DefaultsToThreeMeasuredRepetitionsAfterWarmup ...........................   Passed    0.00 sec
+        Start  50: FrequencyRecordTest.OwnsBinaryOperatorsAndValidation
+102/138 Test  #42: RussianStemmerTest.LeavesNonRussianTokensUnchangedAndRejectsInvalidUtf8 ...........................   Passed    0.00 sec
+        Start  19: SearchCliTest.WritesAllMatches
+103/138 Test  #50: FrequencyRecordTest.OwnsBinaryOperatorsAndValidation ..............................................   Passed    0.00 sec
+        Start  33: CorpusReaderTest.DecodesEscapesAndHandlesBomBlankLinesAndCrlf
+104/138 Test   #8: SearchTest.PreservesIndexingMetricsWhenReloadingAndSaving .........................................   Passed    0.00 sec
+        Start  46: MatchModeTest.AcceptsOnlyExplicitModes
+105/138 Test  #19: SearchCliTest.WritesAllMatches ....................................................................   Passed    0.00 sec
+        Start  44: StemmingSearchTest.DefaultsToWordFormsAndPreservesExactMode
+106/138 Test  #33: CorpusReaderTest.DecodesEscapesAndHandlesBomBlankLinesAndCrlf .....................................   Passed    0.00 sec
+107/138 Test  #46: MatchModeTest.AcceptsOnlyExplicitModes ............................................................   Passed    0.00 sec
+        Start  17: SearchCliTest.ContinuesAfterQueryErrors
+        Start  16: SearchCliTest.ProcessesCrLfBlankLinesAndFinalLineWithoutNewline
+108/138 Test  #44: StemmingSearchTest.DefaultsToWordFormsAndPreservesExactMode .......................................   Passed    0.00 sec
+        Start  54: QualityTest.CalculatesPrecisionAndRecallWithinJudgedPool
+109/138 Test  #17: SearchCliTest.ContinuesAfterQueryErrors ...........................................................   Passed    0.00 sec
+        Start  29: IndexFormatTest.Posting
+110/138 Test  #16: SearchCliTest.ProcessesCrLfBlankLinesAndFinalLineWithoutNewline ...................................   Passed    0.00 sec
+        Start  34: CorpusReaderTest.ReadsEmptyCorpusAndRejectsMissingFile
+111/138 Test  #54: QualityTest.CalculatesPrecisionAndRecallWithinJudgedPool ..........................................   Passed    0.00 sec
+        Start  52: ZipfTest.HandlesEmptySmallAndTiedDistributions
+112/138 Test  #29: IndexFormatTest.Posting ...........................................................................   Passed    0.00 sec
+        Start  51: ZipfTest.FitsKnownZipfAndMandelbrotDistributions
+113/138 Test  #34: CorpusReaderTest.ReadsEmptyCorpusAndRejectsMissingFile ............................................   Passed    0.00 sec
+        Start  21: SearchCliTest.ReportsStartupAndStreamFailures
+114/138 Test  #52: ZipfTest.HandlesEmptySmallAndTiedDistributions ....................................................   Passed    0.00 sec
+        Start  18: SearchCliTest.ReportsInvalidUtf8AsValidJson
+115/138 Test  #51: ZipfTest.FitsKnownZipfAndMandelbrotDistributions ..................................................   Passed    0.00 sec
+        Start   3: TokenizerTest.PreservesCurrentAccentHyphenAndTechnicalNameRules
+116/138 Test  #21: SearchCliTest.ReportsStartupAndStreamFailures .....................................................   Passed    0.00 sec
+        Start  12: SearchTest.MatchesDocumentByDocumentOracle
+117/138 Test  #18: SearchCliTest.ReportsInvalidUtf8AsValidJson .......................................................   Passed    0.00 sec
+        Start  40: TokenizationBenchmarkMetricsTest.NormalizesByDecodedKibAndMeasuredRuns
+118/138 Test   #3: TokenizerTest.PreservesCurrentAccentHyphenAndTechnicalNameRules ...................................   Passed    0.00 sec
+        Start   7: SearchTest.RoundTripsIndexDeterministically
+119/138 Test  #40: TokenizationBenchmarkMetricsTest.NormalizesByDecodedKibAndMeasuredRuns ............................   Passed    0.00 sec
+        Start  32: IndexFormatTest.IndexingTimings
+120/138 Test  #12: SearchTest.MatchesDocumentByDocumentOracle ........................................................   Passed    0.00 sec
+        Start   6: SearchTest.RejectsMalformedQueries
+121/138 Test   #7: SearchTest.RoundTripsIndexDeterministically .......................................................   Passed    0.00 sec
+        Start   9: SearchTest.DecodesAndPreservesTsvEscapes
+122/138 Test  #32: IndexFormatTest.IndexingTimings ...................................................................   Passed    0.00 sec
+        Start  10: SearchTest.RejectsInvalidTsv
+123/138 Test   #6: SearchTest.RejectsMalformedQueries ................................................................   Passed    0.00 sec
+        Start   4: SearchTest.IndexesTitlesAndDeduplicatesPostings
+124/138 Test   #9: SearchTest.DecodesAndPreservesTsvEscapes ..........................................................   Passed    0.00 sec
+        Start  11: SearchTest.HandlesEmptyCorpus
+125/138 Test  #10: SearchTest.RejectsInvalidTsv ......................................................................   Passed    0.00 sec
+        Start  28: IndexFormatTest.Term
+126/138 Test   #4: SearchTest.IndexesTitlesAndDeduplicatesPostings ...................................................   Passed    0.00 sec
+        Start  15: IndexFileTest.SkipsUnknownSectionInNewMinorVersion
+127/138 Test  #11: SearchTest.HandlesEmptyCorpus .....................................................................   Passed    0.00 sec
+        Start  30: IndexFormatTest.Statistics
+128/138 Test  #28: IndexFormatTest.Term ..............................................................................   Passed    0.00 sec
+        Start   1: TokenizerTest.NormalizesLatinAndCyrillic
+129/138 Test  #15: IndexFileTest.SkipsUnknownSectionInNewMinorVersion ................................................   Passed    0.00 sec
+        Start   5: SearchTest.EvaluatesBooleanOperatorsAndPrecedence
+130/138 Test  #30: IndexFormatTest.Statistics ........................................................................   Passed    0.00 sec
+131/138 Test   #1: TokenizerTest.NormalizesLatinAndCyrillic ..........................................................   Passed    0.00 sec
+        Start  25: IndexFormatTest.Header
+        Start   2: TokenizerTest.RejectsMalformedUtf8
+132/138 Test   #5: SearchTest.EvaluatesBooleanOperatorsAndPrecedence .................................................   Passed    0.00 sec
+        Start  27: IndexFormatTest.Document
+133/138 Test  #25: IndexFormatTest.Header ............................................................................   Passed    0.00 sec
+134/138 Test   #2: TokenizerTest.RejectsMalformedUtf8 ................................................................   Passed    0.00 sec
+        Start  26: IndexFormatTest.Section
+        Start  31: IndexFormatTest.EmptyStringsReplacePreviousValues
+135/138 Test  #27: IndexFormatTest.Document ..........................................................................   Passed    0.00 sec
+136/138 Test  #31: IndexFormatTest.EmptyStringsReplacePreviousValues .................................................   Passed    0.00 sec
+137/138 Test  #26: IndexFormatTest.Section ...........................................................................   Passed    0.00 sec
+138/138 Test #121: SearchWorkflowTest.PreservesGoldensAcrossCodecsAndPersistedJumpStrides ............................   Passed    6.74 sec
+
+100% tests passed, 0 tests failed out of 138
+
+Label Time Summary:
+cli            =   3.38 sec*proc (8 tests)
+http           =  15.68 sec*proc (38 tests)
+integration    =  19.06 sec*proc (46 tests)
+
+Total Test time (real) =   6.75 sec
