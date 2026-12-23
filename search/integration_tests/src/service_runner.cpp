@@ -35,13 +35,15 @@ void ServiceRunner::Configure(const std::filesystem::path& index, const std::fil
     listener["unix-socket"] = workspace_.Path("http").string();
     components["handler-load-index"]["max_request_size"] = 16384;
     auto search = components["search-index"];
-    for (const auto* key : {"index-path", "tokenizer-corpus-path", "quality-dataset-path"}) {
+    for (const auto* key : {"index-path", "benchmark-queries-path", "tokenizer-corpus-path", "quality-dataset-path",
+                            "lemma-quality-dataset-path"}) {
         search.Remove(std::string(key) + "#env");
         search.Remove(std::string(key) + "#fallback");
     }
     search["index-path"] = index.string();
     search["tokenizer-corpus-path"] = corpus.string();
     search["quality-dataset-path"] = workspace_.Path("quality.json").string();
+    search["lemma-quality-dataset-path"] = workspace_.Path("lemma-quality.json").string();
     search["frontend-path"] = std::string(SEARCH_SOURCE_DIR) + "/service/frontend/index.html";
     search["benchmark-queries-path"] = workspace_.Write("queries.txt", "машина\n!машина\n").string();
     search["jump-training-path"] = workspace_.Write("train.txt", "машина && документ\n").string();

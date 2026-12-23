@@ -17,6 +17,8 @@ SearchIndex::SearchIndex(const userver::components::ComponentConfig& config,
       benchmark_queries_(LoadQueries(config["benchmark-queries-path"].As<std::string>())),
       tokenizer_corpus_path_(config["tokenizer-corpus-path"].As<std::string>("data/demo.tsv")),
       quality_dataset_path_(config["quality-dataset-path"].As<std::string>("data/relevance-judgments-v2.1.json")),
+      lemma_quality_dataset_path_(
+          config["lemma-quality-dataset-path"].As<std::string>("data/lemma-relevance-judgments.json")),
       jump_training_queries_(LoadQueries(config["jump-training-path"].As<std::string>(), 64)),
       jump_test_queries_(LoadQueries(config["jump-test-path"].As<std::string>(), 64)),
       frontend_(LoadFrontend(config["frontend-path"].As<std::string>())) {}
@@ -42,6 +44,9 @@ properties:
     quality-dataset-path:
         type: string
         description: Judged top-20 pools bound to a binary index SHA-256
+    lemma-quality-dataset-path:
+        type: string
+        description: Judged exact/lemma top-20 pools bound to the binary index
     jump-training-path:
         type: string
         description: Conjunction query pool used to select the jump stride

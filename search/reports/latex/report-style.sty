@@ -1,0 +1,92 @@
+\ProvidesPackage{report-style}[2026/12/22 WebSearch laboratory report]
+\RequirePackage[a4paper,left=25mm,right=20mm,top=22mm,bottom=22mm]{geometry}
+\RequirePackage{fontspec}
+\RequirePackage{polyglossia}
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+\setmainfont{DejaVuSerif}[Path=fonts/,Extension=.ttf,UprightFont=*,
+    BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\setmonofont{DejaVuSansMono}[Path=fonts/,Extension=.ttf,UprightFont=*,BoldFont=*-Bold]
+\newfontfamily\cyrillicfont{DejaVuSerif}[Path=fonts/,Extension=.ttf,UprightFont=*,
+    BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\newfontfamily\cyrillicfonttt{DejaVuSansMono}[Path=fonts/,Extension=.ttf,UprightFont=*,BoldFont=*-Bold]
+\IfFontExistsTF{Times New Roman}{%
+    \newfontfamily\CoverFont{Times New Roman}
+}{%
+    \newfontfamily\CoverFont{DejaVuSerif}[Path=fonts/,Extension=.ttf,UprightFont=*,
+        BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+}
+\RequirePackage{amsmath,amssymb,graphicx,array,longtable,tabularx,booktabs,xcolor,fancyhdr,ragged2e}
+\PassOptionsToPackage{hyphens}{url}
+\RequirePackage[unicode,colorlinks=true,linkcolor=black,urlcolor=blue!45!black]{hyperref}
+\Urlmuskip=0mu plus 1mu
+\setlength{\RaggedRightRightskip}{0pt plus 1fil}
+\setlength{\RaggedRightParfillskip}{0pt plus 1fil}
+\AtBeginDocument{\RaggedRight\setlength{\parindent}{1.2cm}}
+\hypersetup{pdfauthor={Никитцев А.В.},pdftitle={Лабораторные работы. Поисковая система WebSearch}}
+\setlength{\parindent}{1.2cm}
+\setlength{\parskip}{3pt}
+\linespread{1.12}
+\setlength{\emergencystretch}{3em}
+\setlength{\headheight}{16pt}
+\pagestyle{fancy}
+\fancyhf{}
+\newcommand{\CurrentLab}{Лабораторные работы}
+\fancyhead[L]{\small WebSearch}
+\fancyhead[R]{\small \CurrentLab}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{8pt}
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\input{metadata.tex}
+
+\newcommand{\ReportTitle}[1]{%
+    \clearpage
+    \newgeometry{left=25mm,right=25mm,top=25mm,bottom=25mm}
+    \thispagestyle{empty}
+    \begingroup
+    \CoverFont\fontsize{14}{21}\selectfont
+    \setlength{\unitlength}{1pt}
+    \noindent\begin{picture}(0,0)
+        % Шапка университета и института.
+        \put(0,-2){\makebox(\textwidth,0)[c]{\UniversityName}}
+        \put(0,-22){\makebox(\textwidth,0)[c]{%
+            \resizebox{\textwidth}{!}{\fontsize{16}{20}\selectfont\UniversityStatus}}}
+        \put(0,-53){\makebox(\textwidth,0)[c]{\InstituteName}}
+
+        % Название отчёта, курс и тема проекта.
+        \put(0,-168){\makebox(\textwidth,0)[c]{\bfseries Отчёт по лабораторным работам}}
+        \put(0,-189){\makebox(\textwidth,0)[c]{\bfseries по курсу «\CourseName»}}
+        \put(0,-264){\parbox[t]{\textwidth}{\centering\bfseries #1}}
+
+        % Правый нижний блок и поля для отметки о сдаче.
+        \put(217,-465){\parbox[t]{235pt}{\raggedright
+            Выполнил: \StudentName\\
+            Группа: \StudentGroup\\
+            Преподаватель: \InstructorName\\[7pt]
+            Оценка:\enspace\rule{122pt}{0.4pt}\\[7pt]
+            Дата сдачи:\enspace\rule{105pt}{0.4pt}
+        }}
+        \put(0,-666){\makebox(\textwidth,0)[c]{\ReportCity, \ReportYear}}
+    \end{picture}
+    \null\vfill\clearpage
+    \endgroup
+    \restoregeometry
+}
+\newcommand{\BeginLab}[2]{%
+    \clearpage
+    \renewcommand{\CurrentLab}{#2}
+    \refstepcounter{section}\setcounter{subsection}{0}
+    \section*{#1}\addcontentsline{toc}{section}{#1}
+}
+\newcommand{\LabSection}[1]{\subsection{#1}}
+\newcommand{\ReportFigure}[3]{%
+    \begin{center}\begin{minipage}{\linewidth}\centering
+    \includegraphics[width=#1\linewidth]{figures/#2}\par\smallskip
+    \refstepcounter{figure}{\small Рисунок~\thefigure. #3}
+    \end{minipage}\end{center}
+}
+\newcommand{\SourceFile}[1]{{\small\path{#1}}}

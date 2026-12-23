@@ -1,0 +1,29 @@
+{
+  "corpus_sha256": "130b67f96bafc29aeb7118fcae90d32654e70ed5a56f8cff35fce5c0ed12d5f7",
+  "overall": {
+    "documents": 541056,
+    "unique_urls": 541056,
+    "repeated_title_body_pairs": 373,
+    "text_bytes": 1754988943,
+    "mean_bytes": 3243.6364128666905,
+    "median_bytes": 2348.0
+  },
+  "sources": {
+    "ria.ru": {
+      "documents": 402192,
+      "unique_urls": 402192,
+      "repeated_title_body_pairs": 354,
+      "text_bytes": 1180026851,
+      "mean_bytes": 2933.9888685006167,
+      "median_bytes": 2303.0
+    },
+    "iz.ru": {
+      "documents": 138864,
+      "unique_urls": 138864,
+      "repeated_title_body_pairs": 19,
+      "text_bytes": 574962092,
+      "mean_bytes": 4140.469034450974,
+      "median_bytes": 2537.0
+    }
+  }
+}

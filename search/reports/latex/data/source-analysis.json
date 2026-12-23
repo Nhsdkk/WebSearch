@@ -1,0 +1,99 @@
+{
+  "historical_notebook": "notebooks/history/lr1-2026-11-06.ipynb",
+  "historical_notebook_sha256": "710cf63c86b7b8300c33b3e1c6dfe34ea8608addf3dd9aca9f691e813ea1dab6",
+  "historical_sources": [
+    {
+      "host": "ria.ru",
+      "sitemap_urls": 4453692,
+      "mean_response_kib_rounded": 179,
+      "mean_text_kib_rounded": 2,
+      "estimated_site_html_mib": 778118,
+      "estimated_site_text_mib": 9455
+    },
+    {
+      "host": "iz.ru",
+      "sitemap_urls": 1613574,
+      "mean_response_kib_rounded": 168,
+      "mean_text_kib_rounded": 4,
+      "estimated_site_html_mib": 264966,
+      "estimated_site_text_mib": 6405
+    }
+  ],
+  "sample_size_requested_per_source": 100,
+  "actual_historical_sample_size_recorded": false,
+  "sampling": "First up to 100 sitemap loc entries; not a random sample. Site totals are extrapolated estimates, not downloaded/indexed document counts.",
+  "query_observations": [
+    {
+      "site": "ria.ru",
+      "query": "Глава МИД Украины выдвинул наглое требование после удара ВС России site:ria.ru",
+      "observation": "По сохранённому наблюдению Google и Яндекс показывали нужную страницу первой."
+    },
+    {
+      "site": "ria.ru",
+      "query": "Глава МИД Украины выдвинул наглое требование после удара ВС России",
+      "observation": "В Google ниже присутствовала более старая похожая статья; в сохранённом наблюдении Яндекса второй статьи не было."
+    },
+    {
+      "site": "iz.ru",
+      "query": "ФРС США повысила ключевую ставку впервые за три года site:iz.ru",
+      "observation": "По сохранённому наблюдению Google первым показывал мобильную версию, результаты были близки."
+    },
+    {
+      "site": "iz.ru",
+      "query": "ФРС США повысила ключевую ставку впервые за три года",
+      "observation": "В сохранённом наблюдении iz.ru был в первой десятке Яндекса и не был в первой десятке Google."
+    }
+  ],
+  "observation_status": "Historical saved notebook observations; not new external search results. No timestamp or screenshots retained for those searches.",
+  "current_corpus": {
+    "index_sha256": "c5cffe7e26b467f96c1057359a261e5a52dbc99651973ff4efe65d836fddf5c3",
+    "corpus_sha256": "130b67f96bafc29aeb7118fcae90d32654e70ed5a56f8cff35fce5c0ed12d5f7",
+    "documents": 541056,
+    "unique_urls": 541056,
+    "duplicate_url_records": 0,
+    "tsv_bytes": 1781261849,
+    "text_bytes": 1754988943,
+    "mean_text_bytes": 3243.6364128666905,
+    "raw_html_bytes": null,
+    "raw_html_sizes_available": false,
+    "sources": [
+      {
+        "documents": 138864,
+        "text_bytes": 574962092,
+        "text_characters": 315263685,
+        "tokens": 43489795,
+        "token_characters": 261373184,
+        "token_bytes": 518633738,
+        "host": "iz.ru",
+        "average_text_bytes": 4140.469034450974,
+        "average_text_characters": 2270.3053707224335,
+        "average_tokens_per_document": 313.1826463302224,
+        "average_token_characters": 6.009988872102064,
+        "raw_html_bytes": null
+      },
+      {
+        "documents": 402192,
+        "text_bytes": 1180026851,
+        "text_characters": 646766427,
+        "tokens": 88680586,
+        "token_characters": 537049150,
+        "token_bytes": 1063593011,
+        "host": "ria.ru",
+        "average_text_bytes": 2933.9888685006167,
+        "average_text_characters": 1608.1036594462346,
+        "average_tokens_per_document": 220.49316246966623,
+        "average_token_characters": 6.055994600667163,
+        "raw_html_bytes": null
+      }
+    ]
+  },
+  "export": {
+    "examined": 550609,
+    "exported": 541056,
+    "skipped_empty_content": 9553,
+    "skipped_missing_url": 0,
+    "output_bytes": 1781261849,
+    "elapsed_seconds": 491.562169
+  },
+  "units": "KiB=1024 bytes; MiB=1024**2 bytes. Historical means are rounded outputs; text includes title plus article body."
+}

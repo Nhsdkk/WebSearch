@@ -2,7 +2,9 @@
 
 #include <cmath>
 #include <cstddef>
+#include <iomanip>
 #include <limits>
+#include <ostream>
 #include <stdexcept>
 #include <vector>
 
@@ -30,6 +32,22 @@ ZipfAnalysis::Report ZipfAnalysis::Run(const indexing::Index& index) const {
         }
     }
     return report;
+}
+
+void ZipfAnalysis::Report::WriteTable(const indexing::Index& index, std::ostream& table) const {
+    table << "rank\tterm\tfrequency\tzipf\tmandelbrot\n" << std::setprecision(17);
+    for (std::size_t i = 0; i < terms.size(); ++i) {
+        const auto& term = terms[i];
+        table << i + 1 << '\t' << index.terms().at(term.term).text << '\t' << term.frequency << '\t';
+        if (zipf) {
+            table << zipf->Predict(i + 1.0);
+        }
+        table << '\t';
+        if (mandelbrot) {
+            table << mandelbrot->Predict(i + 1.0);
+        }
+        table << '\n';
+    }
 }
 
 std::vector<std::size_t> ZipfAnalysis::Report::SampleRanks(std::size_t limit) const {

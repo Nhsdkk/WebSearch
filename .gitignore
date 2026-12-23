@@ -1,6 +1,11 @@
 .idea
 .venv
 .env
+.DS_Store
+__pycache__/
+*.py[co]
+.pytest_cache/
+.ipynb_checkpoints/
 /compose/data/
 /k8s/secret.env
 /k8s/secret.yaml

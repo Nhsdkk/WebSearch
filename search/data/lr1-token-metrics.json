@@ -1,14 +1,15 @@
 {
-  "documents": 82889,
-  "text_bytes": 314686487,
-  "tokens": 23755935,
-  "token_characters": 143046511,
-  "token_bytes": 283715750,
-  "average_token_characters": 6.021506246754758,
-  "average_token_bytes": 11.942941837481875,
+  "documents": 541056,
+  "text_bytes": 1754988943,
+  "tokens": 132170381,
+  "token_characters": 798422334,
+  "token_bytes": 1582226749,
+  "average_token_characters": 6.040856718117503,
+  "average_token_bytes": 11.97111438303261,
   "tokenization": "[A-Za-z0-9А-Яа-яЁё]+; lowercase; title and body; no stop-word removal",
   "cpp_index_metrics_match": true,
-  "unique_terms_cpp": 512740,
-  "average_term_characters_cpp": 9.209164,
-  "term_minus_token_characters": 3.187657753245241
+  "unique_terms_cpp": 1022110,
+  "average_term_characters_cpp": 9.219547,
+  "term_minus_token_characters": 3.1786902818824974,
+  "corpus_sha256": "130b67f96bafc29aeb7118fcae90d32654e70ed5a56f8cff35fce5c0ed12d5f7"
 }

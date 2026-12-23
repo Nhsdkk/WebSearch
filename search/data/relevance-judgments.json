@@ -3534,5 +3534,8 @@
         }
       ]
     }
-  ]
+  ],
+  "historical": true,
+  "historical_documents": 82889,
+  "current_draft": "relevance-judgments-draft.json"
 }

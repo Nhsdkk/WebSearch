@@ -1,0 +1,100 @@
+
+\renewcommand{\CurrentLab}{Приложения}
+\section*{Приложения: исходники, запуск и протоколы}
+\addcontentsline{toc}{section}{Приложения: исходники, запуск и протоколы}
+\subsection*{Комплект поставки}
+Сбор корпуса описан в двух частях ИП ЛР1. В корне полного архива находятся
+ноутбук \SourceFile{1.ipynb}, две страницы для разбора, \SourceFile{main.py},
+каталоги application, infrastructure и models, миграции и конфигурация робота.
+Инструкция по запуску приведена в \SourceFile{search/reports/crawler.md}.
+
+В каталоге \SourceFile{search} находятся код C++, интерфейс, настройки, тесты,
+примеры данных, эталоны Snowball и словарь UniMorph с лицензиями.
+В \SourceFile{search/reports/latex/} лежат исходник \SourceFile{all-reports.tex},
+реквизиты \SourceFile{metadata.tex}, рисунки и шрифты DejaVu.
+Автотесты работают на малых корпусах из комплекта. Для полных замеров
+нужны \SourceFile{search/data/corpus.tsv} и пересборка индекса.
+
+\subsection*{Требования к компиляции и запуску}
+Для анализа корпуса нужны Python 3.13 или новее и uv. Из корня комплекта
+установите зависимости и проверьте все ячейки ноутбука на локальных данных.
+\begin{verbatim}
+uv sync --frozen
+uv run --frozen python search/scripts/check_notebook.py
+\end{verbatim}
+Для просмотра в Jupyter откройте \SourceFile{1.ipynb} с ядром из \SourceFile{.venv}.
+Сетевой обход требует PostgreSQL, MongoDB, миграций Alembic и настроек подключения.
+
+C++20, CMake не ниже 3.21, Make или Ninja, utf8proc headers/library, GoogleTest,
+Python 3 и Node.js (обязателен для frontend GoogleTest). Для полного режима нужны userver 3.2
+и его зависимости, libcurl. При нестандартной установке передаётся --prefix.
+Список зависимостей и локальный macOS SDK приведены в README комплекта.
+Core-only не является заменой полного HTTP-набора.
+\begin{verbatim}
+cd search
+bash scripts/reproduce.sh
+# Только ядро, когда userver не установлен:
+bash scripts/reproduce.sh --core-only
+\end{verbatim}
+Скрипт выводит путь к результатам и возвращает ненулевой код при ошибке.
+
+\clearpage
+\subsection*{Запуск поиска}
+Рабочий каталог сервиса — search, конфигурация — \SourceFile{service/static_config.yaml}.
+Адрес по умолчанию — 127.0.0.1:8081. Для полного корпуса задаются
+SEARCH\_INDEX и TOKENIZER\_CORPUS. Если программы доступны в PATH, для построения
+индекса и поиска из консоли выполните следующие команды. Вводите по запросу на строку.
+\begin{verbatim}
+boolean_index CORPUS.tsv INDEX.bin
+boolean_search INDEX.bin --mode stem
+\end{verbatim}
+
+\subsection*{Результаты и контроль происхождения}
+Данные по источникам приведены в \SourceFile{data/source-analysis.json} и
+\SourceFile{data/corpus-recount.json}, размеры копий HTML в \SourceFile{data/stored-html-metrics.json}.
+Протоколы Jupyter и экспортёра лежат в \SourceFile{results/source-preparation/},
+модульных проверок в \SourceFile{results/unit-tests/}.
+
+Каталог \SourceFile{reports/latex/results}: native.txt и core.txt, native.xml и core.xml,
+test-cases.tsv, summary.json, окружение, configure/build журналы и demo-search-*.jsonl.
+Первый конфликт SDK сохранён в initial-sdk-failure.txt отдельно от успешного тестового плана.
+Каталог data содержит разметку и пересчёт P/DCG/NDCG/ERR; quality\_metrics.py
+проверяет совпадение хешей, покрытие пулов и значения P с C++.
+
+Основной полный индекс: 576\,482\,859 байтов, SHA-256:\\
+{\footnotesize\texttt{c5cffe7e26b467f96c1057359a261e5a52dbc99651973ff4efe65d836fddf5c3}}.
+Сырые замеры находятся в приложенных JSON; исторические 82\,889 документов не смешаны
+с текущими 541\,056. Полные большие TSV/CLI-дампы доступны в исходном рабочем проекте
+и описаны его манифестом, в компактный архив повторно не упакованы.
+
+\subsection*{Сборка LaTeX}
+\begin{verbatim}
+cd search/reports/latex
+bash build.sh
+\end{verbatim}
+Нужен XeLaTeX с fontspec, polyglossia, geometry, amsmath, longtable, booktabs,
+array, tabularx, fancyhdr, xcolor, graphicx, hyperref.
+Скрипт собирает один отчёт из \SourceFile{all-reports.tex}. Главы редактируются в
+\SourceFile{sections/}. Для обновления оглавления выполняются три прохода XeLaTeX.
+Готовый файл находится в \SourceFile{search/reports/output/pdf/all-reports.pdf}.
+
+\clearpage
+\subsection*{Источники}
+\begin{enumerate}
+\item Карты статей РИА Новости и «Известий» в исходном исследовании
+\SourceFile{notebooks/history/lr1-2026-11-06.ipynb}.
+Адреса карт приведены в разделе о поисковом роботе.
+\item Manning C., Raghavan P., Schütze H. Introduction to Information Retrieval.
+Cambridge University Press, 2008. Главы о частотах, TF-IDF и оценке ранжирования:
+\url{https://nlp.stanford.edu/IR-book/}.
+\item Snowball. Russian stemming algorithm:
+\url{https://snowballstem.org/algorithms/russian/stemmer.html}.
+\item Chapelle O., Metzler D., Zhang Y., Grinspan P. Expected Reciprocal Rank for Graded Relevance.
+CIKM, 2009, pp. 621--630, DOI 10.1145/1645953.1646033:
+\url{https://research.google/pubs/expected-reciprocal-rank-for-graded-relevance/}.
+\item Исходные задания, C++-реализация WebSearch, GoogleTest-фикстуры, FORMAT.md,
+срез измерений 16.12.2026 и повторный тестовый прогон 22.12.2026.
+\item UniMorph Russian dataset, исходный файл rus, CC BY-SA 3.0:
+\url{https://github.com/unimorph/rus}. Зафиксированная версия и контрольные суммы --
+\SourceFile{lemmatization/data/source.json}.
+\end{enumerate}

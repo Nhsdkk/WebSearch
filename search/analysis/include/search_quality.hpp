@@ -33,6 +33,7 @@ class SearchQualityBenchmark {
     struct Dataset {
         std::string index_sha256;
         std::vector<Case> cases;
+        std::string dictionary_fingerprint;
 
         void Validate(const indexing::Index& index, const std::string& sha256) const;
     };
@@ -53,14 +54,17 @@ class SearchQualityBenchmark {
         std::string category;
         std::size_t pool_relevant = 0;
         Result exact;
+        // Legacy field name: contains the selected stem or lemma comparison.
         Result stem;
     };
 
     std::vector<Comparison> Run(const indexing::Index& index, const boolsearch::BooleanSearch& search,
-                                const Dataset& dataset, const std::string& sha256, std::uint32_t repetitions = 3) const;
+                                const Dataset& dataset, const std::string& sha256, std::uint32_t repetitions = 3,
+                                boolsearch::MatchMode form_mode = boolsearch::MatchMode::kStem) const;
 
    private:
-    static Comparison Compare(const boolsearch::BooleanSearch& search, const Case& sample, std::uint32_t repetitions);
+    static Comparison Compare(const boolsearch::BooleanSearch& search, const Case& sample, std::uint32_t repetitions,
+                              boolsearch::MatchMode form_mode);
     static Result Measure(const boolsearch::BooleanSearch& search, const std::string& query, boolsearch::MatchMode mode,
                           std::uint32_t repetitions);
     static std::size_t CountPoolRelevant(const Case& sample, const Comparison& comparison);

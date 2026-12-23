@@ -1,0 +1,55 @@
+{
+  "index_sha256": "c5cffe7e26b467f96c1057359a261e5a52dbc99651973ff4efe65d836fddf5c3",
+  "raw_sha256": "9a36081b571e27bf9b190f33bb95c1f4f8b972f3e1a2977ee6e70d09e5988a5b",
+  "mode": "stem",
+  "queries": [
+    {
+      "query": "ключевая ставка",
+      "total": 20373,
+      "all_scores_and_metadata_equal": true,
+      "http_first_page_equal": true
+    },
+    {
+      "query": "запуск спутника",
+      "total": 11242,
+      "all_scores_and_metadata_equal": true,
+      "http_first_page_equal": true
+    },
+    {
+      "query": "московский авиационный институт",
+      "total": 73836,
+      "all_scores_and_metadata_equal": true,
+      "http_first_page_equal": true
+    },
+    {
+      "query": "роза цветок",
+      "total": 1535,
+      "all_scores_and_metadata_equal": true,
+      "http_first_page_equal": true
+    },
+    {
+      "query": "ключевая && ставка",
+      "total": 1352,
+      "all_scores_and_metadata_equal": true,
+      "http_first_page_equal": true
+    },
+    {
+      "query": "московский && авиационный && институт",
+      "total": 295,
+      "all_scores_and_metadata_equal": true,
+      "http_first_page_equal": true
+    },
+    {
+      "query": "спутник !вакцина",
+      "total": 4021,
+      "all_scores_and_metadata_equal": true,
+      "http_first_page_equal": true
+    },
+    {
+      "query": "замок",
+      "total": 451,
+      "all_scores_and_metadata_equal": true,
+      "http_first_page_equal": true
+    }
+  ]
+}

@@ -3027,5 +3027,9 @@
   ],
   "warmup_per_query": 1,
   "timing_scope": "boolean_query_parse_lookup_intersection_and_result_materialization",
-  "selected_by_training_only": true
+  "selected_by_training_only": true,
+  "historical": true,
+  "historical_documents": 82889,
+  "current_manifest": "corpus-manifest.json",
+  "note": "Historical measurement retained for BIDX compatibility; not the current corpus."
 }

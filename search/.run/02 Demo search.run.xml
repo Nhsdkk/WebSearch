@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration name="02 Demo search" type="CMakeRunConfiguration" factoryName="Application"
+    folderName="Labs - Demo" WORKING_DIR="file://$PROJECT_DIR$" REDIRECT_INPUT="false"
+    PROGRAM_PARAMS="search build-clion-userver/lab-vbyte.bin --syntax auto --mode lemma --jumps on"
+    PROJECT_NAME="boolean_search_labs" TARGET_NAME="cli" CONFIG_NAME="macos-userver"
+    RUN_TARGET_PROJECT_NAME="boolean_search_labs" RUN_TARGET_NAME="cli">
+    <method v="2">
+      <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+    </method>
+  </configuration>
+</component>

@@ -1,5 +1,4 @@
 #include <cstddef>
-#include <iomanip>
 #include <locale>
 #include <optional>
 #include <sstream>
@@ -91,19 +90,7 @@ std::string ZipfResponse::Table(const IndexSnapshot& snapshot) {
     const auto& report = snapshot.zipf();
     std::ostringstream table;
     table.imbue(std::locale::classic());
-    table << "rank\tterm\tfrequency\tzipf\tmandelbrot\n" << std::setprecision(17);
-    for (std::size_t i = 0; i < report.terms.size(); ++i) {
-        const auto& term = report.terms[i];
-        table << i + 1 << '\t' << snapshot.index().terms()[term.term].text << '\t' << term.frequency << '\t';
-        if (report.zipf) {
-            table << report.zipf->Predict(i + 1.0);
-        }
-        table << '\t';
-        if (report.mandelbrot) {
-            table << report.mandelbrot->Predict(i + 1.0);
-        }
-        table << '\n';
-    }
+    report.WriteTable(snapshot.index(), table);
     return table.str();
 }
 

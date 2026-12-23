@@ -7,11 +7,15 @@
   "average_term_characters": 9.209164,
   "average_token_characters": 6.021506,
   "build_ms": 9241.089541,
-  "write_ms": 344.720500,
-  "total_seconds": 9.585810,
+  "write_ms": 344.7205,
+  "total_seconds": 9.58581,
   "ms_per_document": 0.115646,
   "ms_per_kib": 0.031193,
-  "documents_per_second": 8647.052220,
+  "documents_per_second": 8647.05222,
   "kib_per_second": 32058.951841,
-  "peak_rss_bytes": 1276837888
+  "peak_rss_bytes": 1276837888,
+  "historical": true,
+  "historical_documents": 82889,
+  "current_manifest": "corpus-manifest.json",
+  "note": "Historical measurement retained for BIDX compatibility; not the current corpus."
 }

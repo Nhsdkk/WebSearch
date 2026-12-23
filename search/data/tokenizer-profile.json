@@ -1,102 +1,102 @@
 {
-  "documents": 82889,
+  "documents": 541056,
   "characters": {
-    "code_points": 172560242,
-    "utf8_bytes": 314686487,
-    "current_ascii": 2377272,
-    "current_cyrillic": 140669239,
-    "other_alphanumeric": 1550,
-    "non_alphanumeric": 29512181
+    "code_points": 962030112,
+    "utf8_bytes": 1754988943,
+    "current_ascii": 14617919,
+    "current_cyrillic": 783804415,
+    "other_alphanumeric": 6640,
+    "non_alphanumeric": 163601138
   },
   "variants": {
     "ascii": {
-      "tokens": 840025,
-      "code_points": 2377272
+      "tokens": 5299711,
+      "code_points": 14617919
     },
     "current": {
-      "tokens": 23755935,
-      "code_points": 143046511
+      "tokens": 132170381,
+      "code_points": 798422334
     },
     "unicode_alnum": {
-      "tokens": 23755655,
-      "code_points": 143048061
+      "tokens": 132168465,
+      "code_points": 798428974
     }
   },
   "current_token_features": {
-    "with_cyrillic": 22923796,
-    "with_latin": 230020,
-    "mixed_cyrillic_and_latin": 2578,
-    "with_ascii_digits": 616556,
-    "only_ascii_digits": 604697,
-    "with_yo": 13634,
-    "changed_by_lowercasing": 4071034,
-    "unicode_tokens_with_excluded_characters": 797
+    "with_cyrillic": 126909343,
+    "with_latin": 1163326,
+    "mixed_cyrillic_and_latin": 10945,
+    "with_ascii_digits": 4167258,
+    "only_ascii_digits": 4108657,
+    "with_yo": 78505,
+    "changed_by_lowercasing": 24027317,
+    "unicode_tokens_with_excluded_characters": 4116
   },
   "distinct_current_tokens": {
-    "case_sensitive": 587011,
-    "lowercase": 512740,
-    "lowercase_with_yo_folded": 511246
+    "case_sensitive": 1185911,
+    "lowercase": 1022110,
+    "lowercase_with_yo_folded": 1016913
   },
   "top_excluded_alphanumeric": [
     {
+      "character": "ü",
+      "code_point": "U+00FC",
+      "count": 510
+    },
+    {
       "character": "é",
       "code_point": "U+00E9",
-      "count": 111
+      "count": 476
     },
     {
       "character": "і",
       "code_point": "U+0456",
-      "count": 90
+      "count": 390
     },
     {
       "character": "ا",
       "code_point": "U+0627",
-      "count": 66
-    },
-    {
-      "character": "ü",
-      "code_point": "U+00FC",
-      "count": 63
-    },
-    {
-      "character": "ó",
-      "code_point": "U+00F3",
-      "count": 35
-    },
-    {
-      "character": "í",
-      "code_point": "U+00ED",
-      "count": 34
-    },
-    {
-      "character": "ل",
-      "code_point": "U+0644",
-      "count": 34
+      "count": 234
     },
     {
       "character": "ı",
       "code_point": "U+0131",
-      "count": 30
+      "count": 199
     },
     {
-      "character": "ر",
-      "code_point": "U+0631",
-      "count": 30
+      "character": "í",
+      "code_point": "U+00ED",
+      "count": 168
+    },
+    {
+      "character": "ó",
+      "code_point": "U+00F3",
+      "count": 166
     },
     {
       "character": "ي",
       "code_point": "U+064A",
-      "count": 28
+      "count": 152
     },
     {
-      "character": "è",
-      "code_point": "U+00E8",
-      "count": 24
+      "character": "ر",
+      "code_point": "U+0631",
+      "count": 129
     },
     {
-      "character": "à",
-      "code_point": "U+00E0",
-      "count": 23
+      "character": "ä",
+      "code_point": "U+00E4",
+      "count": 125
+    },
+    {
+      "character": "م",
+      "code_point": "U+0645",
+      "count": 122
+    },
+    {
+      "character": "ö",
+      "code_point": "U+00F6",
+      "count": 120
     }
   ]
 }

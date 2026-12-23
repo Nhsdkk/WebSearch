@@ -22,6 +22,7 @@ analysis::SearchQualityBenchmark::Dataset QualityDatasetReader::Load(const std::
 
     const auto root = userver::formats::json::FromString(bytes);
     analysis::SearchQualityBenchmark::Dataset dataset;
+    dataset.dictionary_fingerprint = root["dictionary_fingerprint"].As<std::string>("");
     dataset.index_sha256 = root["index_sha256"].As<std::string>();
     if (!root["queries"].IsArray()) {
         throw std::invalid_argument("Quality queries must be an array");

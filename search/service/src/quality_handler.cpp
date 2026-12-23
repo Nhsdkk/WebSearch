@@ -23,7 +23,8 @@ using userver::server::http::HttpStatus;
 
 class QualityResponse {
    public:
-    static void AddResults(ValueBuilder& body, const std::vector<analysis::SearchQualityBenchmark::Comparison>& results);
+    static void AddResults(ValueBuilder& body, const std::vector<analysis::SearchQualityBenchmark::Comparison>& results,
+                           const std::string& mode);
 
    private:
     static ValueBuilder Result(const analysis::SearchQualityBenchmark::Result& result);
@@ -38,7 +39,24 @@ std::string QualityHandler::HandleRequest(HttpRequest& request, userver::server:
     body["evaluation_order"] = "document_id";
     body["query_semantics"] = "boolean";
     try {
-        const auto dataset = QualityDatasetReader{}.Load(search_index_.quality_dataset_path());
+        auto mode = boolsearch::MatchMode::kStem;
+        if (request.HasArg("mode")) {
+            mode = boolsearch::MatchModes::Parse(request.GetArg("mode"));
+        }
+        if (!configuration && !request.RequestBody().empty()) {
+            const auto options = userver::formats::json::FromString(request.RequestBody());
+            if (options.HasMember("mode")) {
+                mode = boolsearch::MatchModes::Parse(options["mode"].As<std::string>());
+            }
+        }
+        if (mode == boolsearch::MatchMode::kExact) {
+            throw std::invalid_argument("Quality comparison mode must be stem or lemma");
+        }
+        const std::string mode_name(boolsearch::MatchModes::Name(mode));
+        body["mode"] = mode_name;
+        const auto& path = mode == boolsearch::MatchMode::kLemma ? search_index_.lemma_quality_dataset_path()
+                                                                 : search_index_.quality_dataset_path();
+        const auto dataset = QualityDatasetReader{}.Load(path);
         dataset.Validate(snapshot->index(), snapshot->sha256());
 
         body["available"] = true;
@@ -62,8 +80,8 @@ std::string QualityHandler::HandleRequest(HttpRequest& request, userver::server:
         }
 
         const auto results = analysis::SearchQualityBenchmark{}.Run(snapshot->index(), snapshot->engine(), dataset,
-                                                                    snapshot->sha256(), repetitions);
-        QualityResponse::AddResults(body, results);
+                                                                    snapshot->sha256(), repetitions, mode);
+        QualityResponse::AddResults(body, results, mode_name);
         body["repetitions"] = repetitions;
         body["warmup_per_query_mode"] = 1;
         return AnalysisResponse::Json(request, std::move(body));
@@ -77,7 +95,8 @@ std::string QualityHandler::HandleRequest(HttpRequest& request, userver::server:
 
 namespace {
 void QualityResponse::AddResults(ValueBuilder& body,
-                                 const std::vector<analysis::SearchQualityBenchmark::Comparison>& results) {
+                                 const std::vector<analysis::SearchQualityBenchmark::Comparison>& results,
+                                 const std::string& mode) {
     ValueBuilder rows(Type::kArray);
     double exact_precision = 0;
     double stem_precision = 0;
@@ -91,7 +110,7 @@ void QualityResponse::AddResults(ValueBuilder& body,
         row["category"] = result.category;
         row["pool_relevant"] = result.pool_relevant;
         row["exact"] = Result(result.exact);
-        row["stem"] = Result(result.stem);
+        row[mode] = Result(result.stem);
         rows.PushBack(std::move(row));
 
         exact_precision += result.exact.precision;
@@ -102,9 +121,9 @@ void QualityResponse::AddResults(ValueBuilder& body,
 
     ValueBuilder macro(Type::kObject);
     macro["exact_p_at20"] = exact_precision / results.size();
-    macro["stem_p_at20"] = stem_precision / results.size();
+    macro[mode + "_p_at20"] = stem_precision / results.size();
     macro["exact_pool_recall_at20"] = exact_recall / results.size();
-    macro["stem_pool_recall_at20"] = stem_recall / results.size();
+    macro[mode + "_pool_recall_at20"] = stem_recall / results.size();
     body["macro"] = std::move(macro);
     body["queries"] = std::move(rows);
 }

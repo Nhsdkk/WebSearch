@@ -1,1 +1,92 @@
-{"corpus":"corpus.tsv","total_documents":82889,"repetitions":3,"warmup_per_sample":1,"samples":[{"percentage":1,"documents":829,"text_bytes":3163637,"tokens":237626,"token_characters":1438639,"token_bytes":2853294,"average_token_characters":6.054215447804533,"average_token_bytes":12.007499179382727,"tokenization_mean_ms":16.043103000000013,"total_mean_ms":35.343930666666665,"ms_per_kib":0.00519280102995382,"kib_per_second":192574.29549710537,"runs":[{"tokenization_ms":16.08803500000001,"total_ms":34.393209},{"tokenization_ms":16.021601000000018,"total_ms":36.519417},{"tokenization_ms":16.019673000000008,"total_ms":35.119166}]},{"percentage":10,"documents":8289,"text_bytes":31349857,"tokens":2359173,"token_characters":14255419,"token_bytes":28272434,"average_token_characters":6.0425492322945376,"average_token_bytes":11.98404440878223,"tokenization_mean_ms":173.47587400000307,"total_mean_ms":415.0337363333333,"ms_per_kib":0.005666351045110131,"kib_per_second":176480.4178277952,"runs":[{"tokenization_ms":158.280633000004,"total_ms":358.136208},{"tokenization_ms":159.79067400000284,"total_ms":362.074667},{"tokenization_ms":202.3563150000024,"total_ms":524.890334}]},{"percentage":100,"documents":82889,"text_bytes":314686487,"tokens":23755935,"token_characters":143046511,"token_bytes":283715750,"average_token_characters":6.021506246754758,"average_token_bytes":11.942941837481875,"tokenization_mean_ms":1589.2769949998665,"total_mean_ms":3644.459236,"ms_per_kib":0.0051715587103677045,"kib_per_second":193365.29971036504,"runs":[{"tokenization_ms":1576.4034469999021,"total_ms":3504.6235},{"tokenization_ms":1601.6284929998385,"total_ms":3661.537583},{"tokenization_ms":1589.799044999859,"total_ms":3767.216625}]}]}
+{
+  "corpus": "corpus.tsv",
+  "total_documents": 541056,
+  "repetitions": 3,
+  "warmup_per_sample": 1,
+  "samples": [
+    {
+      "percentage": 1,
+      "documents": 5411,
+      "text_bytes": 17792832,
+      "tokens": 1337679,
+      "token_characters": 8096670,
+      "token_bytes": 16046357,
+      "average_token_characters": 6.052774993103727,
+      "average_token_bytes": 11.995670859750359,
+      "tokenization_mean_ms": 84.93350466666706,
+      "total_mean_ms": 183.27113900000003,
+      "ms_per_kib": 0.004888030684416459,
+      "kib_per_second": 204581.36713177807,
+      "runs": [
+        {
+          "tokenization_ms": 85.0747630000004,
+          "total_ms": 183.90975
+        },
+        {
+          "tokenization_ms": 85.20030000000031,
+          "total_ms": 183.955292
+        },
+        {
+          "tokenization_ms": 84.52545100000046,
+          "total_ms": 181.948375
+        }
+      ]
+    },
+    {
+      "percentage": 10,
+      "documents": 54106,
+      "text_bytes": 174882428,
+      "tokens": 13161596,
+      "token_characters": 79567401,
+      "token_bytes": 157673974,
+      "average_token_characters": 6.045421922994749,
+      "average_token_bytes": 11.979852139512564,
+      "tokenization_mean_ms": 829.5668676669252,
+      "total_mean_ms": 1799.9205696666668,
+      "ms_per_kib": 0.004857414676853248,
+      "kib_per_second": 205870.83181620072,
+      "runs": [
+        {
+          "tokenization_ms": 828.1984490002604,
+          "total_ms": 1799.032
+        },
+        {
+          "tokenization_ms": 834.1951600002637,
+          "total_ms": 1808.3265
+        },
+        {
+          "tokenization_ms": 826.3069940002515,
+          "total_ms": 1792.403209
+        }
+      ]
+    },
+    {
+      "percentage": 100,
+      "documents": 541056,
+      "text_bytes": 1754988943,
+      "tokens": 132170381,
+      "token_characters": 798422334,
+      "token_bytes": 1582226749,
+      "average_token_characters": 6.040856718117503,
+      "average_token_bytes": 11.97111438303261,
+      "tokenization_mean_ms": 8460.421501327422,
+      "total_mean_ms": 18348.868236,
+      "ms_per_kib": 0.004936482165266429,
+      "kib_per_second": 202573.4048096229,
+      "runs": [
+        {
+          "tokenization_ms": 8448.492307993956,
+          "total_ms": 18245.592833
+        },
+        {
+          "tokenization_ms": 8465.608315994084,
+          "total_ms": 18423.864042
+        },
+        {
+          "tokenization_ms": 8467.163879994227,
+          "total_ms": 18377.147833
+        }
+      ]
+    }
+  ]
+}

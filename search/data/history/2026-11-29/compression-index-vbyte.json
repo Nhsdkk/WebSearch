@@ -1,0 +1,17 @@
+{
+  "encoding": "vbyte",
+  "documents": 82889,
+  "terms": 512740,
+  "tokens": 23755935,
+  "text_bytes": 314686487,
+  "index_bytes": 115478656,
+  "average_term_characters": 9.209164,
+  "average_token_characters": 6.021506,
+  "build_ms": 11244.769500,
+  "write_ms": 643.300500,
+  "total_seconds": 11.888070,
+  "ms_per_document": 0.143422,
+  "ms_per_kib": 0.038684,
+  "documents_per_second": 6972.452215,
+  "kib_per_second": 25850.371209
+}

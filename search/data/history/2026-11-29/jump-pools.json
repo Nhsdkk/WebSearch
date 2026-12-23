@@ -1,0 +1,29 @@
+{
+  "frozen_on": "2026-11-29",
+  "selection": "Training mean only; held-out queries evaluated after selecting the stride.",
+  "pools": {
+    "jump-train-queries.txt": "9d2a6d0ff3cb44d75afcb87fa730217e5dfc094f8aa1501db0aa9282fc31906d",
+    "jump-test-queries.txt": "b8518b9ba13d90db05525a39081fc39bd6122714653ebeef330f3848098270bd"
+  },
+  "exact_document_frequencies": {
+    "банк": 1374,
+    "в": 82532,
+    "власти": 10141,
+    "выборы": 2338,
+    "года": 31164,
+    "и": 76634,
+    "компания": 3795,
+    "москва": 16617,
+    "на": 76816,
+    "области": 11052,
+    "по": 68026,
+    "президент": 12485,
+    "россии": 31077,
+    "россия": 9219,
+    "рублей": 9285,
+    "страны": 13634,
+    "суд": 5391,
+    "что": 63136,
+    "экономики": 2771
+  }
+}

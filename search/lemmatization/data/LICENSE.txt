@@ -1,0 +1,11 @@
+unimorph-rus.tsv: Russian UniMorph data, redistributed unchanged from
+https://github.com/unimorph/rus (file rus).
+Attribution: UniMorph contributors and the Wikipedia source identified by the upstream README.
+License: Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0).
+License terms: https://creativecommons.org/licenses/by-sa/3.0/legalcode
+Upstream identifies the source as Wikipedia; see source.json for the pinned commit and checksum.
+
+supplement.tsv: manually added Russian word-form/lemma pairs in this project, distributed under
+CC BY-SA 3.0 as an addition to this lexical dataset. It does not change the license of the application code.
+Changes: addition of common irregular paradigms and the paradigms читать and красный.
+No ready-made lemmatizer implementation is included or called.

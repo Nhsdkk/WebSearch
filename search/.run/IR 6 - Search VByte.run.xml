@@ -1,0 +1,12 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration name="IR 6 - Search VByte" type="CMakeRunConfiguration" factoryName="Application"
+    folderName="Labs - Corpus" WORKING_DIR="file://$PROJECT_DIR$"
+    PROGRAM_PARAMS="search build-clion-userver/lab-vbyte.bin --output build-clion-userver/lab-search-vbyte.jsonl"
+    REDIRECT_INPUT="true" REDIRECT_INPUT_PATH="$PROJECT_DIR$/data/tfidf-queries.txt"
+    PROJECT_NAME="boolean_search_labs" TARGET_NAME="cli" CONFIG_NAME="macos-userver"
+    RUN_TARGET_PROJECT_NAME="boolean_search_labs" RUN_TARGET_NAME="cli">
+    <method v="2">
+      <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+    </method>
+  </configuration>
+</component>

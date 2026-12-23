@@ -2,6 +2,9 @@
 /build-*/
 /cmake-build-*/
 /.idea/
+/.env*
+/reports/
+/data/history/
 /data/*.bin
 /data/corpus.tsv
 /data/zipf-frequencies.tsv*

@@ -1,0 +1,26 @@
+services:
+  search:
+    platform: linux/amd64
+    build:
+      context: ./search
+      args:
+        BUILD_TESTING: "OFF"
+    ports:
+      - "127.0.0.1:${SEARCH_PORT:-8081}:8081"
+    environment:
+      SEARCH_ADDRESS: 0.0.0.0
+      SEARCH_INDEX:
+      TOKENIZER_CORPUS:
+    volumes:
+      - type: bind
+        source: ${SEARCH_DATA_DIR:-./search/data}
+        target: /inputs
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8081/api/stats"]
+      interval: 10s
+      timeout: 5s
+      start_period: 2m
+      retries: 6

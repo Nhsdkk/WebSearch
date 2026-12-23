@@ -27,7 +27,7 @@ class ProductTest : public ::testing::Test {
     void TearDown() override { service_.Stop(); }
 
     ProcessResult Cli(const std::string& queries, const std::vector<std::string>& options = {}) {
-        std::vector<std::string> arguments{SEARCH_CLI_EXECUTABLE, index_.string()};
+        std::vector<std::string> arguments{SEARCH_CLI_EXECUTABLE, "search", index_.string()};
         arguments.insert(arguments.end(), options.begin(), options.end());
         return ProcessRunner::Execute(workspace_, "cli-" + std::to_string(++sequence_), std::move(arguments), queries);
     }

@@ -1,0 +1,20 @@
+{
+  "source": "https://github.com/unimorph/rus",
+  "commit": "50dcabfd0a04bd4d187ffb0d5cdd54af94863dec",
+  "url": "https://raw.githubusercontent.com/unimorph/rus/50dcabfd0a04bd4d187ffb0d5cdd54af94863dec/rus",
+  "license": "CC BY-SA 3.0",
+  "upstream_source": "Wikipedia (as stated by UniMorph README)",
+  "raw_records": 473481,
+  "dictionary_fingerprint": "d78add34555b41c85ae6c6380cd1bf786dbda717cb61846d706207b82ff042ab",
+  "files": {
+    "unimorph-rus.tsv": {
+      "bytes": 25151401,
+      "sha256": "6c13f849fc12844b23f46e70a02a45a2f537e60c62c8ffd8798bdff3991dc880"
+    },
+    "supplement.tsv": {
+      "bytes": 2151,
+      "sha256": "3c4c16cf5f66c928d3b8caeed9136540eac040d5d680248a40ef75746e74bc45"
+    }
+  },
+  "normalized_form_keys": 316839
+}

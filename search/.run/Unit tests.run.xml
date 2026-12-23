@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration name="Unit tests" type="CMakeRunConfiguration" factoryName="Application"
+    folderName="Labs - Tests" WORKING_DIR="file://$PROJECT_DIR$"
+    PROGRAM_PARAMS="--gtest_filter=-*WorkflowTest.*:IndexLifecycleTest.*:WebApiTest.*"
+    PROJECT_NAME="boolean_search_labs" TARGET_NAME="tests" CONFIG_NAME="macos-userver"
+    RUN_TARGET_PROJECT_NAME="boolean_search_labs" RUN_TARGET_NAME="tests">
+    <method v="2">
+      <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+    </method>
+  </configuration>
+</component>

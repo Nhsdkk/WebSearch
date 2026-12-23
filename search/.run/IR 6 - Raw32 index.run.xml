@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration name="IR 6 - Raw32 index" type="CMakeRunConfiguration" factoryName="Application"
+    folderName="Labs - Corpus" WORKING_DIR="file://$PROJECT_DIR$"
+    PROGRAM_PARAMS="index data/corpus.tsv build-clion-userver/lab-raw32.bin --compression raw32 --skip-stride 24"
+    PROJECT_NAME="boolean_search_labs" TARGET_NAME="cli" CONFIG_NAME="macos-userver"
+    RUN_TARGET_PROJECT_NAME="boolean_search_labs" RUN_TARGET_NAME="cli">
+    <method v="2">
+      <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+    </method>
+  </configuration>
+</component>

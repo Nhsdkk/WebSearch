@@ -38,6 +38,9 @@ class BooleanSearch {
     Evaluation Evaluate(const std::string& query, MatchMode mode, bool allow_partial, SearchOptions options = {}) const;
     const StemIndex& stems() const { return stems_; }
     std::size_t stem_count() const { return stems_.size(); }
+    const WordFormIndex& lemmas() const { return lemmas_; }
+    std::size_t lemma_count() const { return lemmas_.size(); }
+    const WordFormIndex& forms(MatchMode mode) const { return mode == MatchMode::kLemma ? lemmas_ : stems_; }
     const JumpCatalog& jumps() const { return jumps_; }
 
    private:
@@ -48,6 +51,7 @@ class BooleanSearch {
 
     const indexing::Index& index_;
     StemIndex stems_;
+    WordFormIndex lemmas_;
     JumpCatalog jumps_;
 };
 }  // namespace boolsearch

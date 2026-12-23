@@ -9,7 +9,6 @@
 #include <vector>
 
 #include "manual_merge_sort.hpp"
-#include "russian_stemmer.hpp"
 
 namespace ranking {
 
@@ -22,13 +21,17 @@ RankedSearch::RankedSearch(const indexing::Index& index, const boolsearch::Boole
 
     exact_norms_.resize(index.documents().size());
     stem_norms_.resize(index.documents().size());
+    lemma_norms_.resize(index.documents().size());
     for (const auto& term : index.terms()) {
         AccumulateNorms(term.postings, term.coordinates.frequencies, exact_norms_);
     }
     for (const auto& stem : boolean.stems().entries()) {
         AccumulateNorms(stem.postings, stem.frequencies, stem_norms_);
     }
-    for (auto* norms : {&exact_norms_, &stem_norms_}) {
+    for (const auto& lemma : boolean.lemmas().entries()) {
+        AccumulateNorms(lemma.postings, lemma.frequencies, lemma_norms_);
+    }
+    for (auto* norms : {&exact_norms_, &stem_norms_, &lemma_norms_}) {
         for (auto& norm : *norms) {
             norm = std::sqrt(norm);
         }
@@ -37,10 +40,11 @@ RankedSearch::RankedSearch(const indexing::Index& index, const boolsearch::Boole
 
 SearchResult RankedSearch::Search(const std::string& query, boolsearch::MatchMode mode,
                                   boolsearch::SearchOptions options) const {
-    const auto evaluated = boolean_.Evaluate(query, mode, available(), options);
+    const bool allow_partial = available() && !options.force_boolean;
+    const auto evaluated = boolean_.Evaluate(query, mode, allow_partial, options);
     SearchResult result;
     result.ranked = available();
-    result.strict = !available() || evaluated.explicit_boolean;
+    result.strict = !allow_partial || evaluated.explicit_boolean;
     if (!available()) {
         for (const auto id : evaluated.documents) {
             result.hits.push_back({id, 0});
@@ -51,7 +55,9 @@ SearchResult RankedSearch::Search(const std::string& query, boolsearch::MatchMod
     const auto terms = CollectTerms(evaluated.positive_terms, mode);
     std::vector<double> scores(index_.documents().size());
     const auto query_norm = AccumulateScores(terms, mode, scores);
-    const auto& norms = mode == boolsearch::MatchMode::kStem ? stem_norms_ : exact_norms_;
+    const auto& norms = mode == boolsearch::MatchMode::kExact   ? exact_norms_
+                        : mode == boolsearch::MatchMode::kLemma ? lemma_norms_
+                                                                : stem_norms_;
     for (const auto id : evaluated.documents) {
         const auto denominator = query_norm * norms[id];
         result.hits.push_back({id, denominator == 0 ? 0 : scores[id] / denominator});
@@ -68,8 +74,8 @@ double RankedSearch::Weight(std::uint32_t tf, std::size_t df, std::size_t docume
 }
 
 RankedSearch::PostingView RankedSearch::Lookup(const std::string& term, boolsearch::MatchMode mode) const {
-    if (mode == boolsearch::MatchMode::kStem) {
-        const auto* found = boolean_.stems().FindStem(term);
+    if (mode != boolsearch::MatchMode::kExact) {
+        const auto* found = boolean_.forms(mode).Find(term);
         return found ? PostingView{&found->postings, &found->frequencies} : PostingView{};
     }
     const auto* found = index_.Find(term);
@@ -80,7 +86,7 @@ std::vector<RankedSearch::QueryTerm> RankedSearch::CollectTerms(const std::vecto
                                                                 boolsearch::MatchMode mode) const {
     std::vector<QueryTerm> occurrences;
     for (const auto& word : words) {
-        occurrences.push_back({mode == boolsearch::MatchMode::kStem ? morphology::RussianStemmer{}.Stem(word) : word});
+        occurrences.push_back({mode == boolsearch::MatchMode::kExact ? word : boolean_.forms(mode).Normalize(word)});
     }
     search_common::ManualMergeSort::Sort(occurrences);
 

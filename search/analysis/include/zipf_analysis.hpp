@@ -3,6 +3,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <iosfwd>
 #include <optional>
 #include <vector>
 
@@ -36,6 +37,7 @@ class ZipfAnalysis {
         std::optional<Model> zipf;
         std::optional<Model> mandelbrot;
 
+        void WriteTable(const indexing::Index& index, std::ostream& table) const;
         std::vector<std::size_t> SampleRanks(std::size_t limit = 2000) const;
     };
 

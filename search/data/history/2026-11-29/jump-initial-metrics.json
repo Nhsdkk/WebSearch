@@ -1,0 +1,3031 @@
+{
+  "index_name": "corpus-v2-vbyte.bin",
+  "index_sha256": "b377fec1f600ee8757ba7b6a7bd58657d31cf8664303a0254130433b8f3bb3e8",
+  "available": true,
+  "repetitions": 21,
+  "max_repetitions": 100,
+  "batch_size": 20,
+  "mode": "stem",
+  "training_queries": [
+    "и && экономики",
+    "в && банк",
+    "на && выборы",
+    "что && суд",
+    "россии && президент",
+    "москва && области",
+    "страны && власти",
+    "года && компания",
+    "и && в",
+    "на && по",
+    "и && россия",
+    "в && рублей",
+    "и && (в && экономики)",
+    "на && (что && суд)",
+    "россии && (страны && президент)",
+    "года && (в && компания)"
+  ],
+  "test_queries": [
+    "и && суд",
+    "в && экономики",
+    "на && банк",
+    "что && выборы",
+    "россии && власти",
+    "москва && президент",
+    "страны && компания",
+    "года && рублей",
+    "в && на",
+    "и && по",
+    "на && россия",
+    "что && рублей",
+    "и && (по && экономики)",
+    "в && (на && суд)",
+    "россии && (президент && власти)",
+    "года && (банк && компания)"
+  ],
+  "strides": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8,
+    12,
+    16,
+    24,
+    32,
+    48,
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "base_index_bytes": 115478656,
+  "minimum_df": 828,
+  "selected_stride": 3,
+  "training_baseline": {
+    "mean_ms": 0.13014738794642858,
+    "queries": [
+      {
+        "query": "и && экономики",
+        "hits": 4256,
+        "mean_ms": 0.07360942142857144,
+        "document_comparisons": 76904,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      },
+      {
+        "query": "в && банк",
+        "hits": 3499,
+        "mean_ms": 0.07556328809523809,
+        "document_comparisons": 82548,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      },
+      {
+        "query": "на && выборы",
+        "hits": 6636,
+        "mean_ms": 0.07627459047619048,
+        "document_comparisons": 77002,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      },
+      {
+        "query": "что && суд",
+        "hits": 9064,
+        "mean_ms": 0.07220823095238094,
+        "document_comparisons": 64660,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      },
+      {
+        "query": "россии && президент",
+        "hits": 12076,
+        "mean_ms": 0.13861676904761908,
+        "document_comparisons": 43719,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      },
+      {
+        "query": "москва && области",
+        "hits": 4365,
+        "mean_ms": 0.05962321190476191,
+        "document_comparisons": 36013,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      },
+      {
+        "query": "страны && власти",
+        "hits": 6912,
+        "mean_ms": 0.07766309047619047,
+        "document_comparisons": 32035,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      },
+      {
+        "query": "года && компания",
+        "hits": 8000,
+        "mean_ms": 0.060762509523809516,
+        "document_comparisons": 46252,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      },
+      {
+        "query": "и && в",
+        "hits": 76560,
+        "mean_ms": 0.16376140714285714,
+        "document_comparisons": 82804,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      },
+      {
+        "query": "на && по",
+        "hits": 63915,
+        "mean_ms": 0.1697641785714286,
+        "document_comparisons": 80932,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      },
+      {
+        "query": "и && россия",
+        "hits": 33689,
+        "mean_ms": 0.25472361190476195,
+        "document_comparisons": 78437,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      },
+      {
+        "query": "в && рублей",
+        "hits": 9876,
+        "mean_ms": 0.0982974261904762,
+        "document_comparisons": 82568,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      },
+      {
+        "query": "и && (в && экономики)",
+        "hits": 4248,
+        "mean_ms": 0.15918640714285712,
+        "document_comparisons": 159440,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      },
+      {
+        "query": "на && (что && суд)",
+        "hits": 8734,
+        "mean_ms": 0.1835075404761905,
+        "document_comparisons": 141808,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      },
+      {
+        "query": "россии && (страны && президент)",
+        "hits": 6378,
+        "mean_ms": 0.23853888809523807,
+        "document_comparisons": 74895,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      },
+      {
+        "query": "года && (в && компания)",
+        "hits": 7996,
+        "mean_ms": 0.1802576357142857,
+        "document_comparisons": 128777,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      }
+    ]
+  },
+  "test_baseline": {
+    "mean_ms": 0.10771733273809525,
+    "queries": [
+      {
+        "query": "и && суд",
+        "hits": 10185,
+        "mean_ms": 0.07870794047619048,
+        "document_comparisons": 77235,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      },
+      {
+        "query": "в && экономики",
+        "hits": 4320,
+        "mean_ms": 0.06750803571428571,
+        "document_comparisons": 82540,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      },
+      {
+        "query": "на && банк",
+        "hits": 3416,
+        "mean_ms": 0.06087827619047619,
+        "document_comparisons": 76918,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      },
+      {
+        "query": "что && выборы",
+        "hits": 6077,
+        "mean_ms": 0.06304940000000002,
+        "document_comparisons": 63879,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      },
+      {
+        "query": "россии && власти",
+        "hits": 6437,
+        "mean_ms": 0.08152301904761905,
+        "document_comparisons": 42323,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      },
+      {
+        "query": "москва && президент",
+        "hits": 6912,
+        "mean_ms": 0.12853551904761906,
+        "document_comparisons": 41339,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      },
+      {
+        "query": "страны && компания",
+        "hits": 4179,
+        "mean_ms": 0.05654087142857143,
+        "document_comparisons": 32686,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      },
+      {
+        "query": "года && рублей",
+        "hits": 7683,
+        "mean_ms": 0.05812162857142858,
+        "document_comparisons": 45102,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      },
+      {
+        "query": "в && на",
+        "hits": 76529,
+        "mean_ms": 0.15790565714285718,
+        "document_comparisons": 82822,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      },
+      {
+        "query": "и && по",
+        "hits": 64094,
+        "mean_ms": 0.16243155000000004,
+        "document_comparisons": 80766,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      },
+      {
+        "query": "на && россия",
+        "hits": 33341,
+        "mean_ms": 0.21286012619047617,
+        "document_comparisons": 78772,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      },
+      {
+        "query": "что && рублей",
+        "hits": 8197,
+        "mean_ms": 0.07289643333333334,
+        "document_comparisons": 64852,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      },
+      {
+        "query": "и && (по && экономики)",
+        "hits": 3967,
+        "mean_ms": 0.12922649523809523,
+        "document_comparisons": 145219,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      },
+      {
+        "query": "в && (на && суд)",
+        "hits": 10090,
+        "mean_ms": 0.2062198404761905,
+        "document_comparisons": 159848,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      },
+      {
+        "query": "россии && (президент && власти)",
+        "hits": 3058,
+        "mean_ms": 0.13389960476190477,
+        "document_comparisons": 66171,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      },
+      {
+        "query": "года && (банк && компания)",
+        "hits": 1089,
+        "mean_ms": 0.0531729261904762,
+        "document_comparisons": 56664,
+        "checkpoint_comparisons": 0,
+        "jumps": 0,
+        "skipped_postings": 0
+      }
+    ]
+  },
+  "test_selected": {
+    "mean_ms": 0.12697695833333336,
+    "queries": [
+      {
+        "query": "и && суд",
+        "hits": 10185,
+        "mean_ms": 0.11262053571428571,
+        "document_comparisons": 27533,
+        "checkpoint_comparisons": 40072,
+        "jumps": 7908,
+        "skipped_postings": 49702
+      },
+      {
+        "query": "в && экономики",
+        "hits": 4320,
+        "mean_ms": 0.057351392857142865,
+        "document_comparisons": 12220,
+        "checkpoint_comparisons": 27548,
+        "jumps": 3880,
+        "skipped_postings": 70320
+      },
+      {
+        "query": "на && банк",
+        "hits": 3416,
+        "mean_ms": 0.05100763809523809,
+        "document_comparisons": 10109,
+        "checkpoint_comparisons": 24071,
+        "jumps": 3223,
+        "skipped_postings": 66809
+      },
+      {
+        "query": "что && выборы",
+        "hits": 6077,
+        "mean_ms": 0.07216041190476191,
+        "document_comparisons": 18645,
+        "checkpoint_comparisons": 30806,
+        "jumps": 5418,
+        "skipped_postings": 45234
+      },
+      {
+        "query": "россии && власти",
+        "hits": 6437,
+        "mean_ms": 0.10817321190476191,
+        "document_comparisons": 30351,
+        "checkpoint_comparisons": 33092,
+        "jumps": 6192,
+        "skipped_postings": 11972
+      },
+      {
+        "query": "москва && президент",
+        "hits": 6912,
+        "mean_ms": 0.13030257619047622,
+        "document_comparisons": 36195,
+        "checkpoint_comparisons": 36310,
+        "jumps": 6306,
+        "skipped_postings": 5144
+      },
+      {
+        "query": "страны && компания",
+        "hits": 4179,
+        "mean_ms": 0.07648283333333333,
+        "document_comparisons": 24955,
+        "checkpoint_comparisons": 27507,
+        "jumps": 4948,
+        "skipped_postings": 7731
+      },
+      {
+        "query": "года && рублей",
+        "hits": 7683,
+        "mean_ms": 0.08877201904761904,
+        "document_comparisons": 24372,
+        "checkpoint_comparisons": 28607,
+        "jumps": 5954,
+        "skipped_postings": 20730
+      },
+      {
+        "query": "в && на",
+        "hits": 76529,
+        "mean_ms": 0.17790724285714285,
+        "document_comparisons": 82682,
+        "checkpoint_comparisons": 8200,
+        "jumps": 2047,
+        "skipped_postings": 140
+      },
+      {
+        "query": "и && по",
+        "hits": 64094,
+        "mean_ms": 0.2047857142857143,
+        "document_comparisons": 79917,
+        "checkpoint_comparisons": 20981,
+        "jumps": 5131,
+        "skipped_postings": 849
+      },
+      {
+        "query": "на && россия",
+        "hits": 33341,
+        "mean_ms": 0.24262906428571432,
+        "document_comparisons": 64100,
+        "checkpoint_comparisons": 45474,
+        "jumps": 12006,
+        "skipped_postings": 14672
+      },
+      {
+        "query": "что && рублей",
+        "hits": 8197,
+        "mean_ms": 0.08700763809523808,
+        "document_comparisons": 26199,
+        "checkpoint_comparisons": 36532,
+        "jumps": 7040,
+        "skipped_postings": 38653
+      },
+      {
+        "query": "и && (по && экономики)",
+        "hits": 3967,
+        "mean_ms": 0.12526835714285714,
+        "document_comparisons": 23659,
+        "checkpoint_comparisons": 51260,
+        "jumps": 7370,
+        "skipped_postings": 121560
+      },
+      {
+        "query": "в && (на && суд)",
+        "hits": 10090,
+        "mean_ms": 0.2652717238095238,
+        "document_comparisons": 54244,
+        "checkpoint_comparisons": 80997,
+        "jumps": 15758,
+        "skipped_postings": 105604
+      },
+      {
+        "query": "россии && (президент && власти)",
+        "hits": 3058,
+        "mean_ms": 0.1872835285714286,
+        "document_comparisons": 39181,
+        "checkpoint_comparisons": 44276,
+        "jumps": 7970,
+        "skipped_postings": 26990
+      },
+      {
+        "query": "года && (банк && компания)",
+        "hits": 1089,
+        "mean_ms": 0.044607445238095234,
+        "document_comparisons": 12893,
+        "checkpoint_comparisons": 21465,
+        "jumps": 3143,
+        "skipped_postings": 43771
+      }
+    ]
+  },
+  "test_speedup": 0.8483218857339555,
+  "candidates": [
+    {
+      "stride": 1,
+      "checkpoints": 15785867,
+      "section_bytes": 126286952,
+      "index_bytes": 241765640,
+      "prepare_ms": 364.142541,
+      "training": {
+        "mean_ms": 0.16281135163690477,
+        "queries": [
+          {
+            "query": "и && экономики",
+            "hits": 4256,
+            "mean_ms": 0.08463581190476192,
+            "document_comparisons": 8456,
+            "checkpoint_comparisons": 35621,
+            "jumps": 4057,
+            "skipped_postings": 68448
+          },
+          {
+            "query": "в && банк",
+            "hits": 3499,
+            "mean_ms": 0.07243590952380953,
+            "document_comparisons": 6915,
+            "checkpoint_comparisons": 32204,
+            "jumps": 3377,
+            "skipped_postings": 75633
+          },
+          {
+            "query": "на && выборы",
+            "hits": 6636,
+            "mean_ms": 0.11282589285714285,
+            "document_comparisons": 13207,
+            "checkpoint_comparisons": 46563,
+            "jumps": 6216,
+            "skipped_postings": 63795
+          },
+          {
+            "query": "что && суд",
+            "hits": 9064,
+            "mean_ms": 0.14005257857142855,
+            "document_comparisons": 20530,
+            "checkpoint_comparisons": 53430,
+            "jumps": 8892,
+            "skipped_postings": 44130
+          },
+          {
+            "query": "россии && президент",
+            "hits": 12076,
+            "mean_ms": 0.1498012880952381,
+            "document_comparisons": 32996,
+            "checkpoint_comparisons": 44896,
+            "jumps": 11982,
+            "skipped_postings": 10723
+          },
+          {
+            "query": "москва && области",
+            "hits": 4365,
+            "mean_ms": 0.11229583095238097,
+            "document_comparisons": 23792,
+            "checkpoint_comparisons": 40708,
+            "jumps": 8598,
+            "skipped_postings": 12221
+          },
+          {
+            "query": "страны && власти",
+            "hits": 6912,
+            "mean_ms": 0.10880089047619049,
+            "document_comparisons": 22884,
+            "checkpoint_comparisons": 34357,
+            "jumps": 8419,
+            "skipped_postings": 9151
+          },
+          {
+            "query": "года && компания",
+            "hits": 8000,
+            "mean_ms": 0.11003323809523807,
+            "document_comparisons": 21836,
+            "checkpoint_comparisons": 44632,
+            "jumps": 8749,
+            "skipped_postings": 24416
+          },
+          {
+            "query": "и && в",
+            "hits": 76560,
+            "mean_ms": 0.15038521666666668,
+            "document_comparisons": 82337,
+            "checkpoint_comparisons": 12010,
+            "jumps": 5741,
+            "skipped_postings": 467
+          },
+          {
+            "query": "на && по",
+            "hits": 63915,
+            "mean_ms": 0.17107500238095236,
+            "document_comparisons": 78770,
+            "checkpoint_comparisons": 30828,
+            "jumps": 13565,
+            "skipped_postings": 2162
+          },
+          {
+            "query": "и && россия",
+            "hits": 33689,
+            "mean_ms": 0.27633382380952376,
+            "document_comparisons": 55031,
+            "checkpoint_comparisons": 66822,
+            "jumps": 19609,
+            "skipped_postings": 23406
+          },
+          {
+            "query": "в && рублей",
+            "hits": 9876,
+            "mean_ms": 0.1374468261904762,
+            "document_comparisons": 18687,
+            "checkpoint_comparisons": 57909,
+            "jumps": 8739,
+            "skipped_postings": 63881
+          },
+          {
+            "query": "и && (в && экономики)",
+            "hits": 4248,
+            "mean_ms": 0.16095614523809523,
+            "document_comparisons": 16857,
+            "checkpoint_comparisons": 72083,
+            "jumps": 8130,
+            "skipped_postings": 142583
+          },
+          {
+            "query": "на && (что && суд)",
+            "hits": 8734,
+            "mean_ms": 0.2795053547619048,
+            "document_comparisons": 37861,
+            "checkpoint_comparisons": 107021,
+            "jumps": 16862,
+            "skipped_postings": 103947
+          },
+          {
+            "query": "россии && (страны && президент)",
+            "hits": 6378,
+            "mean_ms": 0.24456706428571431,
+            "document_comparisons": 49145,
+            "checkpoint_comparisons": 71255,
+            "jumps": 17173,
+            "skipped_postings": 25750
+          },
+          {
+            "query": "года && (в && компания)",
+            "hits": 7996,
+            "mean_ms": 0.29383075238095235,
+            "document_comparisons": 43052,
+            "checkpoint_comparisons": 102146,
+            "jumps": 17760,
+            "skipped_postings": 85725
+          }
+        ]
+      },
+      "training_speedup": 0.7993753914449281
+    },
+    {
+      "stride": 2,
+      "checkpoints": 7811400,
+      "section_bytes": 62491216,
+      "index_bytes": 177969904,
+      "prepare_ms": 109.42825,
+      "training": {
+        "mean_ms": 0.14709210580357143,
+        "queries": [
+          {
+            "query": "и && экономики",
+            "hits": 4256,
+            "mean_ms": 0.06481646666666666,
+            "document_comparisons": 10365,
+            "checkpoint_comparisons": 29445,
+            "jumps": 3949,
+            "skipped_postings": 66539
+          },
+          {
+            "query": "в && банк",
+            "hits": 3499,
+            "mean_ms": 0.057644947619047614,
+            "document_comparisons": 8523,
+            "checkpoint_comparisons": 27024,
+            "jumps": 3299,
+            "skipped_postings": 74025
+          },
+          {
+            "query": "на && выборы",
+            "hits": 6636,
+            "mean_ms": 0.08499494047619048,
+            "document_comparisons": 15977,
+            "checkpoint_comparisons": 37271,
+            "jumps": 5937,
+            "skipped_postings": 61025
+          },
+          {
+            "query": "что && суд",
+            "hits": 9064,
+            "mean_ms": 0.10703937857142858,
+            "document_comparisons": 24149,
+            "checkpoint_comparisons": 41273,
+            "jumps": 8075,
+            "skipped_postings": 40511
+          },
+          {
+            "query": "россии && президент",
+            "hits": 12076,
+            "mean_ms": 0.13355416666666667,
+            "document_comparisons": 35577,
+            "checkpoint_comparisons": 35283,
+            "jumps": 8619,
+            "skipped_postings": 8142
+          },
+          {
+            "query": "москва && области",
+            "hits": 4365,
+            "mean_ms": 0.08300058809523811,
+            "document_comparisons": 26012,
+            "checkpoint_comparisons": 32660,
+            "jumps": 6576,
+            "skipped_postings": 10001
+          },
+          {
+            "query": "страны && власти",
+            "hits": 6912,
+            "mean_ms": 0.09132331666666667,
+            "document_comparisons": 24893,
+            "checkpoint_comparisons": 27083,
+            "jumps": 6141,
+            "skipped_postings": 7142
+          },
+          {
+            "query": "года && компания",
+            "hits": 8000,
+            "mean_ms": 0.10296964761904766,
+            "document_comparisons": 24918,
+            "checkpoint_comparisons": 34332,
+            "jumps": 7414,
+            "skipped_postings": 21334
+          },
+          {
+            "query": "и && в",
+            "hits": 76560,
+            "mean_ms": 0.15053630476190477,
+            "document_comparisons": 82547,
+            "checkpoint_comparisons": 9085,
+            "jumps": 3077,
+            "skipped_postings": 257
+          },
+          {
+            "query": "на && по",
+            "hits": 63915,
+            "mean_ms": 0.19453243809523807,
+            "document_comparisons": 79660,
+            "checkpoint_comparisons": 23720,
+            "jumps": 7798,
+            "skipped_postings": 1272
+          },
+          {
+            "query": "и && россия",
+            "hits": 33689,
+            "mean_ms": 0.24104028809523811,
+            "document_comparisons": 60269,
+            "checkpoint_comparisons": 49156,
+            "jumps": 15067,
+            "skipped_postings": 18168
+          },
+          {
+            "query": "в && рублей",
+            "hits": 9876,
+            "mean_ms": 0.11264225952380955,
+            "document_comparisons": 22539,
+            "checkpoint_comparisons": 45275,
+            "jumps": 8196,
+            "skipped_postings": 60029
+          },
+          {
+            "query": "и && (в && экономики)",
+            "hits": 4248,
+            "mean_ms": 0.1418810523809524,
+            "document_comparisons": 20682,
+            "checkpoint_comparisons": 59602,
+            "jumps": 7903,
+            "skipped_postings": 138758
+          },
+          {
+            "query": "на && (что && суд)",
+            "hits": 8734,
+            "mean_ms": 0.25193105,
+            "document_comparisons": 45054,
+            "checkpoint_comparisons": 83320,
+            "jumps": 15560,
+            "skipped_postings": 96754
+          },
+          {
+            "query": "россии && (страны && президент)",
+            "hits": 6378,
+            "mean_ms": 0.26430346428571433,
+            "document_comparisons": 53622,
+            "checkpoint_comparisons": 55674,
+            "jumps": 13087,
+            "skipped_postings": 21273
+          },
+          {
+            "query": "года && (в && компания)",
+            "hits": 7996,
+            "mean_ms": 0.2712633833333333,
+            "document_comparisons": 50378,
+            "checkpoint_comparisons": 78213,
+            "jumps": 16156,
+            "skipped_postings": 78399
+          }
+        ]
+      },
+      "training_speedup": 0.8848019901233106
+    },
+    {
+      "stride": 3,
+      "checkpoints": 5162426,
+      "section_bytes": 41299424,
+      "index_bytes": 156778112,
+      "prepare_ms": 61.212792,
+      "training": {
+        "mean_ms": 0.14353162767857142,
+        "queries": [
+          {
+            "query": "и && экономики",
+            "hits": 4256,
+            "mean_ms": 0.05583888571428572,
+            "document_comparisons": 12186,
+            "checkpoint_comparisons": 26730,
+            "jumps": 3824,
+            "skipped_postings": 64718
+          },
+          {
+            "query": "в && банк",
+            "hits": 3499,
+            "mean_ms": 0.05080118809523809,
+            "document_comparisons": 10204,
+            "checkpoint_comparisons": 24766,
+            "jumps": 3230,
+            "skipped_postings": 72344
+          },
+          {
+            "query": "на && выборы",
+            "hits": 6636,
+            "mean_ms": 0.07690992142857143,
+            "document_comparisons": 18757,
+            "checkpoint_comparisons": 33556,
+            "jumps": 5684,
+            "skipped_postings": 58245
+          },
+          {
+            "query": "что && суд",
+            "hits": 9064,
+            "mean_ms": 0.1123501976190476,
+            "document_comparisons": 27429,
+            "checkpoint_comparisons": 36990,
+            "jumps": 7445,
+            "skipped_postings": 37231
+          },
+          {
+            "query": "россии && президент",
+            "hits": 12076,
+            "mean_ms": 0.14203204285714285,
+            "document_comparisons": 37350,
+            "checkpoint_comparisons": 32928,
+            "jumps": 6602,
+            "skipped_postings": 6369
+          },
+          {
+            "query": "москва && области",
+            "hits": 4365,
+            "mean_ms": 0.08680842857142858,
+            "document_comparisons": 27754,
+            "checkpoint_comparisons": 30625,
+            "jumps": 5361,
+            "skipped_postings": 8259
+          },
+          {
+            "query": "страны && власти",
+            "hits": 6912,
+            "mean_ms": 0.09382777142857142,
+            "document_comparisons": 26222,
+            "checkpoint_comparisons": 25356,
+            "jumps": 4925,
+            "skipped_postings": 5813
+          },
+          {
+            "query": "года && компания",
+            "hits": 8000,
+            "mean_ms": 0.08798322857142857,
+            "document_comparisons": 27295,
+            "checkpoint_comparisons": 31049,
+            "jumps": 6457,
+            "skipped_postings": 18957
+          },
+          {
+            "query": "и && в",
+            "hits": 76560,
+            "mean_ms": 0.16414643095238096,
+            "document_comparisons": 82630,
+            "checkpoint_comparisons": 8148,
+            "jumps": 2077,
+            "skipped_postings": 174
+          },
+          {
+            "query": "на && по",
+            "hits": 63915,
+            "mean_ms": 0.19179851190476185,
+            "document_comparisons": 80071,
+            "checkpoint_comparisons": 21401,
+            "jumps": 5225,
+            "skipped_postings": 861
+          },
+          {
+            "query": "и && россия",
+            "hits": 33689,
+            "mean_ms": 0.2558752976190476,
+            "document_comparisons": 63912,
+            "checkpoint_comparisons": 44953,
+            "jumps": 12020,
+            "skipped_postings": 14525
+          },
+          {
+            "query": "в && рублей",
+            "hits": 9876,
+            "mean_ms": 0.11309425714285715,
+            "document_comparisons": 26029,
+            "checkpoint_comparisons": 40292,
+            "jumps": 7693,
+            "skipped_postings": 56539
+          },
+          {
+            "query": "и && (в && экономики)",
+            "hits": 4248,
+            "mean_ms": 0.12980485952380955,
+            "document_comparisons": 24374,
+            "checkpoint_comparisons": 54165,
+            "jumps": 7696,
+            "skipped_postings": 135066
+          },
+          {
+            "query": "на && (что && суд)",
+            "hits": 8734,
+            "mean_ms": 0.2399029738095238,
+            "document_comparisons": 51587,
+            "checkpoint_comparisons": 74611,
+            "jumps": 14487,
+            "skipped_postings": 90221
+          },
+          {
+            "query": "россии && (страны && президент)",
+            "hits": 6378,
+            "mean_ms": 0.23709494285714278,
+            "document_comparisons": 56839,
+            "checkpoint_comparisons": 51380,
+            "jumps": 10459,
+            "skipped_postings": 18056
+          },
+          {
+            "query": "года && (в && компания)",
+            "hits": 7996,
+            "mean_ms": 0.25823710476190476,
+            "document_comparisons": 56540,
+            "checkpoint_comparisons": 69708,
+            "jumps": 14752,
+            "skipped_postings": 72237
+          }
+        ]
+      },
+      "training_speedup": 0.9067505890609987
+    },
+    {
+      "stride": 4,
+      "checkpoints": 3842270,
+      "section_bytes": 30738176,
+      "index_bytes": 146216864,
+      "prepare_ms": 58.146041,
+      "training": {
+        "mean_ms": 0.1473855224702381,
+        "queries": [
+          {
+            "query": "и && экономики",
+            "hits": 4256,
+            "mean_ms": 0.05933055238095238,
+            "document_comparisons": 13907,
+            "checkpoint_comparisons": 25390,
+            "jumps": 3730,
+            "skipped_postings": 62997
+          },
+          {
+            "query": "в && банк",
+            "hits": 3499,
+            "mean_ms": 0.04950466190476191,
+            "document_comparisons": 11600,
+            "checkpoint_comparisons": 23586,
+            "jumps": 3186,
+            "skipped_postings": 70948
+          },
+          {
+            "query": "на && выборы",
+            "hits": 6636,
+            "mean_ms": 0.08263284047619048,
+            "document_comparisons": 21011,
+            "checkpoint_comparisons": 31779,
+            "jumps": 5470,
+            "skipped_postings": 55991
+          },
+          {
+            "query": "что && суд",
+            "hits": 9064,
+            "mean_ms": 0.11356884047619048,
+            "document_comparisons": 30235,
+            "checkpoint_comparisons": 35292,
+            "jumps": 6813,
+            "skipped_postings": 34425
+          },
+          {
+            "query": "россии && президент",
+            "hits": 12076,
+            "mean_ms": 0.15468244285714283,
+            "document_comparisons": 38577,
+            "checkpoint_comparisons": 32211,
+            "jumps": 5286,
+            "skipped_postings": 5142
+          },
+          {
+            "query": "москва && области",
+            "hits": 4365,
+            "mean_ms": 0.09060635,
+            "document_comparisons": 28981,
+            "checkpoint_comparisons": 29895,
+            "jumps": 4376,
+            "skipped_postings": 7032
+          },
+          {
+            "query": "страны && власти",
+            "hits": 6912,
+            "mean_ms": 0.10007648571428569,
+            "document_comparisons": 27194,
+            "checkpoint_comparisons": 24682,
+            "jumps": 3918,
+            "skipped_postings": 4841
+          },
+          {
+            "query": "года && компания",
+            "hits": 8000,
+            "mean_ms": 0.09209553571428572,
+            "document_comparisons": 29459,
+            "checkpoint_comparisons": 30156,
+            "jumps": 5684,
+            "skipped_postings": 16793
+          },
+          {
+            "query": "и && в",
+            "hits": 76560,
+            "mean_ms": 0.15935228095238096,
+            "document_comparisons": 82665,
+            "checkpoint_comparisons": 7682,
+            "jumps": 1577,
+            "skipped_postings": 139
+          },
+          {
+            "query": "на && по",
+            "hits": 63915,
+            "mean_ms": 0.1845972238095238,
+            "document_comparisons": 80274,
+            "checkpoint_comparisons": 20416,
+            "jumps": 4056,
+            "skipped_postings": 658
+          },
+          {
+            "query": "и && россия",
+            "hits": 33689,
+            "mean_ms": 0.27743105,
+            "document_comparisons": 66577,
+            "checkpoint_comparisons": 43679,
+            "jumps": 9736,
+            "skipped_postings": 11860
+          },
+          {
+            "query": "в && рублей",
+            "hits": 9876,
+            "mean_ms": 0.1124139880952381,
+            "document_comparisons": 29219,
+            "checkpoint_comparisons": 38252,
+            "jumps": 7240,
+            "skipped_postings": 53349
+          },
+          {
+            "query": "и && (в && экономики)",
+            "hits": 4248,
+            "mean_ms": 0.12874920952380953,
+            "document_comparisons": 27873,
+            "checkpoint_comparisons": 51534,
+            "jumps": 7486,
+            "skipped_postings": 131567
+          },
+          {
+            "query": "на && (что && суд)",
+            "hits": 8734,
+            "mean_ms": 0.24185427142857144,
+            "document_comparisons": 57350,
+            "checkpoint_comparisons": 70991,
+            "jumps": 13465,
+            "skipped_postings": 84458
+          },
+          {
+            "query": "россии && (страны && президент)",
+            "hits": 6378,
+            "mean_ms": 0.25723462619047616,
+            "document_comparisons": 59289,
+            "checkpoint_comparisons": 50009,
+            "jumps": 8714,
+            "skipped_postings": 15606
+          },
+          {
+            "query": "года && (в && компания)",
+            "hits": 7996,
+            "mean_ms": 0.254038,
+            "document_comparisons": 62138,
+            "checkpoint_comparisons": 66741,
+            "jumps": 13498,
+            "skipped_postings": 66639
+          }
+        ]
+      },
+      "training_speedup": 0.8830405169049732
+    },
+    {
+      "stride": 6,
+      "checkpoints": 2527998,
+      "section_bytes": 20224000,
+      "index_bytes": 135702688,
+      "prepare_ms": 54.616959,
+      "training": {
+        "mean_ms": 0.14789381755952383,
+        "queries": [
+          {
+            "query": "и && экономики",
+            "hits": 4256,
+            "mean_ms": 0.051957740476190485,
+            "document_comparisons": 17270,
+            "checkpoint_comparisons": 24870,
+            "jumps": 3538,
+            "skipped_postings": 59634
+          },
+          {
+            "query": "в && банк",
+            "hits": 3499,
+            "mean_ms": 0.04781716428571428,
+            "document_comparisons": 14645,
+            "checkpoint_comparisons": 23064,
+            "jumps": 3052,
+            "skipped_postings": 67903
+          },
+          {
+            "query": "на && выборы",
+            "hits": 6636,
+            "mean_ms": 0.07705277142857143,
+            "document_comparisons": 25660,
+            "checkpoint_comparisons": 31369,
+            "jumps": 4990,
+            "skipped_postings": 51342
+          },
+          {
+            "query": "что && суд",
+            "hits": 9064,
+            "mean_ms": 0.1060976238095238,
+            "document_comparisons": 35227,
+            "checkpoint_comparisons": 35447,
+            "jumps": 5868,
+            "skipped_postings": 29433
+          },
+          {
+            "query": "россии && президент",
+            "hits": 12076,
+            "mean_ms": 0.15494394285714283,
+            "document_comparisons": 40115,
+            "checkpoint_comparisons": 31798,
+            "jumps": 3691,
+            "skipped_postings": 3604
+          },
+          {
+            "query": "москва && области",
+            "hits": 4365,
+            "mean_ms": 0.10363997857142855,
+            "document_comparisons": 30812,
+            "checkpoint_comparisons": 29920,
+            "jumps": 3245,
+            "skipped_postings": 5201
+          },
+          {
+            "query": "страны && власти",
+            "hits": 6912,
+            "mean_ms": 0.10061755714285714,
+            "document_comparisons": 28713,
+            "checkpoint_comparisons": 24706,
+            "jumps": 2808,
+            "skipped_postings": 3322
+          },
+          {
+            "query": "года && компания",
+            "hits": 8000,
+            "mean_ms": 0.10438680714285715,
+            "document_comparisons": 32832,
+            "checkpoint_comparisons": 30445,
+            "jumps": 4518,
+            "skipped_postings": 13420
+          },
+          {
+            "query": "и && в",
+            "hits": 76560,
+            "mean_ms": 0.15135605,
+            "document_comparisons": 82717,
+            "checkpoint_comparisons": 7214,
+            "jumps": 1057,
+            "skipped_postings": 87
+          },
+          {
+            "query": "на && по",
+            "hits": 63915,
+            "mean_ms": 0.18909910714285708,
+            "document_comparisons": 80500,
+            "checkpoint_comparisons": 19273,
+            "jumps": 2688,
+            "skipped_postings": 432
+          },
+          {
+            "query": "и && россия",
+            "hits": 33689,
+            "mean_ms": 0.2640673595238095,
+            "document_comparisons": 69975,
+            "checkpoint_comparisons": 43495,
+            "jumps": 7004,
+            "skipped_postings": 8462
+          },
+          {
+            "query": "в && рублей",
+            "hits": 9876,
+            "mean_ms": 0.09813779999999997,
+            "document_comparisons": 35034,
+            "checkpoint_comparisons": 38037,
+            "jumps": 6455,
+            "skipped_postings": 47534
+          },
+          {
+            "query": "и && (в && экономики)",
+            "hits": 4248,
+            "mean_ms": 0.13966537380952382,
+            "document_comparisons": 34717,
+            "checkpoint_comparisons": 50407,
+            "jumps": 7095,
+            "skipped_postings": 124723
+          },
+          {
+            "query": "на && (что && суд)",
+            "hits": 8734,
+            "mean_ms": 0.24564434523809534,
+            "document_comparisons": 67444,
+            "checkpoint_comparisons": 70666,
+            "jumps": 11827,
+            "skipped_postings": 74364
+          },
+          {
+            "query": "россии && (страны && президент)",
+            "hits": 6378,
+            "mean_ms": 0.27221894523809526,
+            "document_comparisons": 62696,
+            "checkpoint_comparisons": 49580,
+            "jumps": 6478,
+            "skipped_postings": 12199
+          },
+          {
+            "query": "года && (в && компания)",
+            "hits": 7996,
+            "mean_ms": 0.2595985142857143,
+            "document_comparisons": 71700,
+            "checkpoint_comparisons": 67066,
+            "jumps": 11423,
+            "skipped_postings": 57077
+          }
+        ]
+      },
+      "training_speedup": 0.8800056019518685
+    },
+    {
+      "stride": 8,
+      "checkpoints": 1874693,
+      "section_bytes": 14997560,
+      "index_bytes": 130476248,
+      "prepare_ms": 55.302208,
+      "training": {
+        "mean_ms": 0.15494043348214287,
+        "queries": [
+          {
+            "query": "и && экономики",
+            "hits": 4256,
+            "mean_ms": 0.059950790476190466,
+            "document_comparisons": 20280,
+            "checkpoint_comparisons": 25395,
+            "jumps": 3372,
+            "skipped_postings": 56624
+          },
+          {
+            "query": "в && банк",
+            "hits": 3499,
+            "mean_ms": 0.05511954523809524,
+            "document_comparisons": 17287,
+            "checkpoint_comparisons": 23515,
+            "jumps": 2937,
+            "skipped_postings": 65261
+          },
+          {
+            "query": "на && выборы",
+            "hits": 6636,
+            "mean_ms": 0.0861638880952381,
+            "document_comparisons": 29549,
+            "checkpoint_comparisons": 32314,
+            "jumps": 4613,
+            "skipped_postings": 47453
+          },
+          {
+            "query": "что && суд",
+            "hits": 9064,
+            "mean_ms": 0.11577599047619047,
+            "document_comparisons": 39110,
+            "checkpoint_comparisons": 36856,
+            "jumps": 5049,
+            "skipped_postings": 25550
+          },
+          {
+            "query": "россии && президент",
+            "hits": 12076,
+            "mean_ms": 0.17170308095238093,
+            "document_comparisons": 40914,
+            "checkpoint_comparisons": 31696,
+            "jumps": 2843,
+            "skipped_postings": 2805
+          },
+          {
+            "query": "москва && области",
+            "hits": 4365,
+            "mean_ms": 0.09356518095238096,
+            "document_comparisons": 31731,
+            "checkpoint_comparisons": 29974,
+            "jumps": 2542,
+            "skipped_postings": 4282
+          },
+          {
+            "query": "страны && власти",
+            "hits": 6912,
+            "mean_ms": 0.10572181904761907,
+            "document_comparisons": 29333,
+            "checkpoint_comparisons": 24574,
+            "jumps": 2133,
+            "skipped_postings": 2702
+          },
+          {
+            "query": "года && компания",
+            "hits": 8000,
+            "mean_ms": 0.09738532142857141,
+            "document_comparisons": 35248,
+            "checkpoint_comparisons": 31456,
+            "jumps": 3759,
+            "skipped_postings": 11004
+          },
+          {
+            "query": "и && в",
+            "hits": 76560,
+            "mean_ms": 0.15913968809523804,
+            "document_comparisons": 82739,
+            "checkpoint_comparisons": 6944,
+            "jumps": 765,
+            "skipped_postings": 65
+          },
+          {
+            "query": "на && по",
+            "hits": 63915,
+            "mean_ms": 0.18401200476190477,
+            "document_comparisons": 80605,
+            "checkpoint_comparisons": 18712,
+            "jumps": 2022,
+            "skipped_postings": 327
+          },
+          {
+            "query": "и && россия",
+            "hits": 33689,
+            "mean_ms": 0.29401220476190476,
+            "document_comparisons": 71963,
+            "checkpoint_comparisons": 43607,
+            "jumps": 5289,
+            "skipped_postings": 6474
+          },
+          {
+            "query": "в && рублей",
+            "hits": 9876,
+            "mean_ms": 0.11648720714285718,
+            "document_comparisons": 39902,
+            "checkpoint_comparisons": 39588,
+            "jumps": 5808,
+            "skipped_postings": 42666
+          },
+          {
+            "query": "и && (в && экономики)",
+            "hits": 4248,
+            "mean_ms": 0.1363479095238095,
+            "document_comparisons": 40853,
+            "checkpoint_comparisons": 51561,
+            "jumps": 6756,
+            "skipped_postings": 118587
+          },
+          {
+            "query": "на && (что && суд)",
+            "hits": 8734,
+            "mean_ms": 0.24303184761904761,
+            "document_comparisons": 75776,
+            "checkpoint_comparisons": 73408,
+            "jumps": 10427,
+            "skipped_postings": 66032
+          },
+          {
+            "query": "россии && (страны && президент)",
+            "hits": 6378,
+            "mean_ms": 0.29208958333333335,
+            "document_comparisons": 65053,
+            "checkpoint_comparisons": 50040,
+            "jumps": 5055,
+            "skipped_postings": 9842
+          },
+          {
+            "query": "года && (в && компания)",
+            "hits": 7996,
+            "mean_ms": 0.26854087380952385,
+            "document_comparisons": 78725,
+            "checkpoint_comparisons": 69446,
+            "jumps": 9903,
+            "skipped_postings": 50052
+          }
+        ]
+      },
+      "training_speedup": 0.8399833731033692
+    },
+    {
+      "stride": 12,
+      "checkpoints": 1225945,
+      "section_bytes": 9807576,
+      "index_bytes": 125286264,
+      "prepare_ms": 42.767958,
+      "training": {
+        "mean_ms": 0.16036987157738097,
+        "queries": [
+          {
+            "query": "и && экономики",
+            "hits": 4256,
+            "mean_ms": 0.06961745476190476,
+            "document_comparisons": 25981,
+            "checkpoint_comparisons": 28196,
+            "jumps": 3001,
+            "skipped_postings": 50923
+          },
+          {
+            "query": "в && банк",
+            "hits": 3499,
+            "mean_ms": 0.06076001666666667,
+            "document_comparisons": 22767,
+            "checkpoint_comparisons": 26137,
+            "jumps": 2704,
+            "skipped_postings": 59781
+          },
+          {
+            "query": "на && выборы",
+            "hits": 6636,
+            "mean_ms": 0.0933151738095238,
+            "document_comparisons": 36351,
+            "checkpoint_comparisons": 35913,
+            "jumps": 3910,
+            "skipped_postings": 40651
+          },
+          {
+            "query": "что && суд",
+            "hits": 9064,
+            "mean_ms": 0.12416190238095237,
+            "document_comparisons": 45203,
+            "checkpoint_comparisons": 40581,
+            "jumps": 3920,
+            "skipped_postings": 19457
+          },
+          {
+            "query": "россии && президент",
+            "hits": 12076,
+            "mean_ms": 0.17913908571428572,
+            "document_comparisons": 41944,
+            "checkpoint_comparisons": 31729,
+            "jumps": 1862,
+            "skipped_postings": 1775
+          },
+          {
+            "query": "москва && области",
+            "hits": 4365,
+            "mean_ms": 0.10638978333333333,
+            "document_comparisons": 33280,
+            "checkpoint_comparisons": 30609,
+            "jumps": 1690,
+            "skipped_postings": 2733
+          },
+          {
+            "query": "страны && власти",
+            "hits": 6912,
+            "mean_ms": 0.11199186904761901,
+            "document_comparisons": 30314,
+            "checkpoint_comparisons": 24853,
+            "jumps": 1457,
+            "skipped_postings": 1721
+          },
+          {
+            "query": "года && компания",
+            "hits": 8000,
+            "mean_ms": 0.10419781666666669,
+            "document_comparisons": 38239,
+            "checkpoint_comparisons": 32981,
+            "jumps": 2669,
+            "skipped_postings": 8013
+          },
+          {
+            "query": "и && в",
+            "hits": 76560,
+            "mean_ms": 0.16147569523809524,
+            "document_comparisons": 82749,
+            "checkpoint_comparisons": 6734,
+            "jumps": 545,
+            "skipped_postings": 55
+          },
+          {
+            "query": "на && по",
+            "hits": 63915,
+            "mean_ms": 0.18638898571428567,
+            "document_comparisons": 80724,
+            "checkpoint_comparisons": 18143,
+            "jumps": 1335,
+            "skipped_postings": 208
+          },
+          {
+            "query": "и && россия",
+            "hits": 33689,
+            "mean_ms": 0.30358382380952387,
+            "document_comparisons": 74231,
+            "checkpoint_comparisons": 44096,
+            "jumps": 3557,
+            "skipped_postings": 4206
+          },
+          {
+            "query": "в && рублей",
+            "hits": 9876,
+            "mean_ms": 0.11033065238095235,
+            "document_comparisons": 47889,
+            "checkpoint_comparisons": 44191,
+            "jumps": 4691,
+            "skipped_postings": 34679
+          },
+          {
+            "query": "и && (в && экономики)",
+            "hits": 4248,
+            "mean_ms": 0.14446032142857143,
+            "document_comparisons": 52675,
+            "checkpoint_comparisons": 57444,
+            "jumps": 6073,
+            "skipped_postings": 106765
+          },
+          {
+            "query": "на && (что && суд)",
+            "hits": 8734,
+            "mean_ms": 0.26096428809523814,
+            "document_comparisons": 89196,
+            "checkpoint_comparisons": 81335,
+            "jumps": 8320,
+            "skipped_postings": 52612
+          },
+          {
+            "query": "россии && (страны && президент)",
+            "hits": 6378,
+            "mean_ms": 0.2810980166666667,
+            "document_comparisons": 68003,
+            "checkpoint_comparisons": 51196,
+            "jumps": 3518,
+            "skipped_postings": 6892
+          },
+          {
+            "query": "года && (в && компания)",
+            "hits": 7996,
+            "mean_ms": 0.2680430595238095,
+            "document_comparisons": 89770,
+            "checkpoint_comparisons": 75757,
+            "jumps": 7554,
+            "skipped_postings": 39007
+          }
+        ]
+      },
+      "training_speedup": 0.8115451279365178
+    },
+    {
+      "stride": 16,
+      "checkpoints": 904453,
+      "section_bytes": 7235640,
+      "index_bytes": 122714328,
+      "prepare_ms": 42.14925,
+      "training": {
+        "mean_ms": 0.17257074136904763,
+        "queries": [
+          {
+            "query": "и && экономики",
+            "hits": 4256,
+            "mean_ms": 0.07909514047619048,
+            "document_comparisons": 30840,
+            "checkpoint_comparisons": 31427,
+            "jumps": 2747,
+            "skipped_postings": 46064
+          },
+          {
+            "query": "в && банк",
+            "hits": 3499,
+            "mean_ms": 0.06782172619047619,
+            "document_comparisons": 27189,
+            "checkpoint_comparisons": 28992,
+            "jumps": 2512,
+            "skipped_postings": 55359
+          },
+          {
+            "query": "на && выборы",
+            "hits": 6636,
+            "mean_ms": 0.09837777380952381,
+            "document_comparisons": 41784,
+            "checkpoint_comparisons": 39681,
+            "jumps": 3402,
+            "skipped_postings": 35218
+          },
+          {
+            "query": "что && суд",
+            "hits": 9064,
+            "mean_ms": 0.13317539761904765,
+            "document_comparisons": 49056,
+            "checkpoint_comparisons": 43296,
+            "jumps": 3126,
+            "skipped_postings": 15604
+          },
+          {
+            "query": "россии && президент",
+            "hits": 12076,
+            "mean_ms": 0.18624970476190475,
+            "document_comparisons": 42325,
+            "checkpoint_comparisons": 31631,
+            "jumps": 1392,
+            "skipped_postings": 1394
+          },
+          {
+            "query": "москва && области",
+            "hits": 4365,
+            "mean_ms": 0.09071071428571428,
+            "document_comparisons": 33810,
+            "checkpoint_comparisons": 30741,
+            "jumps": 1300,
+            "skipped_postings": 2203
+          },
+          {
+            "query": "страны && власти",
+            "hits": 6912,
+            "mean_ms": 0.11754077619047619,
+            "document_comparisons": 30588,
+            "checkpoint_comparisons": 24761,
+            "jumps": 1101,
+            "skipped_postings": 1447
+          },
+          {
+            "query": "года && компания",
+            "hits": 8000,
+            "mean_ms": 0.12052818095238095,
+            "document_comparisons": 40178,
+            "checkpoint_comparisons": 34271,
+            "jumps": 2079,
+            "skipped_postings": 6074
+          },
+          {
+            "query": "и && в",
+            "hits": 76560,
+            "mean_ms": 0.16207649047619047,
+            "document_comparisons": 82772,
+            "checkpoint_comparisons": 6585,
+            "jumps": 373,
+            "skipped_postings": 32
+          },
+          {
+            "query": "на && по",
+            "hits": 63915,
+            "mean_ms": 0.19507767857142855,
+            "document_comparisons": 80782,
+            "checkpoint_comparisons": 17877,
+            "jumps": 1012,
+            "skipped_postings": 150
+          },
+          {
+            "query": "и && россия",
+            "hits": 33689,
+            "mean_ms": 0.32059136666666666,
+            "document_comparisons": 75163,
+            "checkpoint_comparisons": 44133,
+            "jumps": 2667,
+            "skipped_postings": 3274
+          },
+          {
+            "query": "в && рублей",
+            "hits": 9876,
+            "mean_ms": 0.14260417142857143,
+            "document_comparisons": 53838,
+            "checkpoint_comparisons": 48522,
+            "jumps": 3936,
+            "skipped_postings": 28730
+          },
+          {
+            "query": "и && (в && экономики)",
+            "hits": 4248,
+            "mean_ms": 0.16924186428571428,
+            "document_comparisons": 62287,
+            "checkpoint_comparisons": 63702,
+            "jumps": 5549,
+            "skipped_postings": 97153
+          },
+          {
+            "query": "на && (что && суд)",
+            "hits": 8734,
+            "mean_ms": 0.2943824404761905,
+            "document_comparisons": 98838,
+            "checkpoint_comparisons": 88273,
+            "jumps": 6771,
+            "skipped_postings": 42970
+          },
+          {
+            "query": "россии && (страны && президент)",
+            "hits": 6378,
+            "mean_ms": 0.2993150857142857,
+            "document_comparisons": 69589,
+            "checkpoint_comparisons": 51858,
+            "jumps": 2649,
+            "skipped_postings": 5306
+          },
+          {
+            "query": "года && (в && компания)",
+            "hits": 7996,
+            "mean_ms": 0.28434334999999994,
+            "document_comparisons": 97199,
+            "checkpoint_comparisons": 80989,
+            "jumps": 6074,
+            "skipped_postings": 31578
+          }
+        ]
+      },
+      "training_speedup": 0.754168330702738
+    },
+    {
+      "stride": 24,
+      "checkpoints": 586781,
+      "section_bytes": 4694264,
+      "index_bytes": 120172952,
+      "prepare_ms": 41.121042,
+      "training": {
+        "mean_ms": 0.18168868422619047,
+        "queries": [
+          {
+            "query": "и && экономики",
+            "hits": 4256,
+            "mean_ms": 0.08738779523809523,
+            "document_comparisons": 38636,
+            "checkpoint_comparisons": 37508,
+            "jumps": 2267,
+            "skipped_postings": 38268
+          },
+          {
+            "query": "в && банк",
+            "hits": 3499,
+            "mean_ms": 0.07926349285714286,
+            "document_comparisons": 35339,
+            "checkpoint_comparisons": 35293,
+            "jumps": 2132,
+            "skipped_postings": 47209
+          },
+          {
+            "query": "на && выборы",
+            "hits": 6636,
+            "mean_ms": 0.12461398333333334,
+            "document_comparisons": 49696,
+            "checkpoint_comparisons": 46032,
+            "jumps": 2605,
+            "skipped_postings": 27306
+          },
+          {
+            "query": "что && суд",
+            "hits": 9064,
+            "mean_ms": 0.14469553095238094,
+            "document_comparisons": 53678,
+            "checkpoint_comparisons": 46795,
+            "jumps": 2162,
+            "skipped_postings": 10982
+          },
+          {
+            "query": "россии && президент",
+            "hits": 12076,
+            "mean_ms": 0.1883454333333333,
+            "document_comparisons": 42833,
+            "checkpoint_comparisons": 31674,
+            "jumps": 927,
+            "skipped_postings": 886
+          },
+          {
+            "query": "москва && области",
+            "hits": 4365,
+            "mean_ms": 0.12042856904761903,
+            "document_comparisons": 34639,
+            "checkpoint_comparisons": 31100,
+            "jumps": 831,
+            "skipped_postings": 1374
+          },
+          {
+            "query": "страны && власти",
+            "hits": 6912,
+            "mean_ms": 0.12107400714285713,
+            "document_comparisons": 31162,
+            "checkpoint_comparisons": 24943,
+            "jumps": 709,
+            "skipped_postings": 873
+          },
+          {
+            "query": "года && компания",
+            "hits": 8000,
+            "mean_ms": 0.11526974285714285,
+            "document_comparisons": 42251,
+            "checkpoint_comparisons": 35618,
+            "jumps": 1371,
+            "skipped_postings": 4001
+          },
+          {
+            "query": "и && в",
+            "hits": 76560,
+            "mean_ms": 0.16298025714285722,
+            "document_comparisons": 82782,
+            "checkpoint_comparisons": 6478,
+            "jumps": 256,
+            "skipped_postings": 22
+          },
+          {
+            "query": "на && по",
+            "hits": 63915,
+            "mean_ms": 0.18573015714285712,
+            "document_comparisons": 80829,
+            "checkpoint_comparisons": 17550,
+            "jumps": 644,
+            "skipped_postings": 103
+          },
+          {
+            "query": "и && россия",
+            "hits": 33689,
+            "mean_ms": 0.31753632142857147,
+            "document_comparisons": 76355,
+            "checkpoint_comparisons": 44429,
+            "jumps": 1767,
+            "skipped_postings": 2082
+          },
+          {
+            "query": "в && рублей",
+            "hits": 9876,
+            "mean_ms": 0.1564519833333333,
+            "document_comparisons": 61578,
+            "checkpoint_comparisons": 54703,
+            "jumps": 2857,
+            "skipped_postings": 20990
+          },
+          {
+            "query": "и && (в && экономики)",
+            "hits": 4248,
+            "mean_ms": 0.19505416904761905,
+            "document_comparisons": 78686,
+            "checkpoint_comparisons": 76553,
+            "jumps": 4626,
+            "skipped_postings": 80754
+          },
+          {
+            "query": "на && (что && суд)",
+            "hits": 8734,
+            "mean_ms": 0.30744365714285715,
+            "document_comparisons": 110604,
+            "checkpoint_comparisons": 97467,
+            "jumps": 4824,
+            "skipped_postings": 31204
+          },
+          {
+            "query": "россии && (страны && президент)",
+            "hits": 6378,
+            "mean_ms": 0.29850605238095235,
+            "document_comparisons": 71337,
+            "checkpoint_comparisons": 52711,
+            "jumps": 1775,
+            "skipped_postings": 3558
+          },
+          {
+            "query": "года && (в && компания)",
+            "hits": 7996,
+            "mean_ms": 0.3022377952380952,
+            "document_comparisons": 106552,
+            "checkpoint_comparisons": 88117,
+            "jumps": 4227,
+            "skipped_postings": 22225
+          }
+        ]
+      },
+      "training_speedup": 0.7163208237250682
+    },
+    {
+      "stride": 32,
+      "checkpoints": 429922,
+      "section_bytes": 3439392,
+      "index_bytes": 118918080,
+      "prepare_ms": 40.287834,
+      "training": {
+        "mean_ms": 0.17834642306547616,
+        "queries": [
+          {
+            "query": "и && экономики",
+            "hits": 4256,
+            "mean_ms": 0.10300873095238094,
+            "document_comparisons": 44834,
+            "checkpoint_comparisons": 42868,
+            "jumps": 1946,
+            "skipped_postings": 32070
+          },
+          {
+            "query": "в && банк",
+            "hits": 3499,
+            "mean_ms": 0.09389890714285715,
+            "document_comparisons": 41526,
+            "checkpoint_comparisons": 40601,
+            "jumps": 1864,
+            "skipped_postings": 41022
+          },
+          {
+            "query": "на && выборы",
+            "hits": 6636,
+            "mean_ms": 0.1304768857142857,
+            "document_comparisons": 55290,
+            "checkpoint_comparisons": 50834,
+            "jumps": 2071,
+            "skipped_postings": 21712
+          },
+          {
+            "query": "что && суд",
+            "hits": 9064,
+            "mean_ms": 0.12858482857142856,
+            "document_comparisons": 56430,
+            "checkpoint_comparisons": 48997,
+            "jumps": 1653,
+            "skipped_postings": 8230
+          },
+          {
+            "query": "россии && президент",
+            "hits": 12076,
+            "mean_ms": 0.181678869047619,
+            "document_comparisons": 43041,
+            "checkpoint_comparisons": 31624,
+            "jumps": 683,
+            "skipped_postings": 678
+          },
+          {
+            "query": "москва && области",
+            "hits": 4365,
+            "mean_ms": 0.09252728571428571,
+            "document_comparisons": 34884,
+            "checkpoint_comparisons": 31157,
+            "jumps": 654,
+            "skipped_postings": 1129
+          },
+          {
+            "query": "страны && власти",
+            "hits": 6912,
+            "mean_ms": 0.10053769761904763,
+            "document_comparisons": 31336,
+            "checkpoint_comparisons": 24929,
+            "jumps": 529,
+            "skipped_postings": 699
+          },
+          {
+            "query": "года && компания",
+            "hits": 8000,
+            "mean_ms": 0.11244305714285713,
+            "document_comparisons": 43307,
+            "checkpoint_comparisons": 36335,
+            "jumps": 1046,
+            "skipped_postings": 2945
+          },
+          {
+            "query": "и && в",
+            "hits": 76560,
+            "mean_ms": 0.15789424285714285,
+            "document_comparisons": 82785,
+            "checkpoint_comparisons": 6405,
+            "jumps": 180,
+            "skipped_postings": 19
+          },
+          {
+            "query": "на && по",
+            "hits": 63915,
+            "mean_ms": 0.1894482142857143,
+            "document_comparisons": 80851,
+            "checkpoint_comparisons": 17437,
+            "jumps": 510,
+            "skipped_postings": 81
+          },
+          {
+            "query": "и && россия",
+            "hits": 33689,
+            "mean_ms": 0.3246219166666667,
+            "document_comparisons": 76841,
+            "checkpoint_comparisons": 44472,
+            "jumps": 1336,
+            "skipped_postings": 1596
+          },
+          {
+            "query": "в && рублей",
+            "hits": 9876,
+            "mean_ms": 0.16524424999999998,
+            "document_comparisons": 66838,
+            "checkpoint_comparisons": 59185,
+            "jumps": 2180,
+            "skipped_postings": 15730
+          },
+          {
+            "query": "и && (в && экономики)",
+            "hits": 4248,
+            "mean_ms": 0.20729195476190482,
+            "document_comparisons": 90877,
+            "checkpoint_comparisons": 87040,
+            "jumps": 3954,
+            "skipped_postings": 68563
+          },
+          {
+            "query": "на && (что && суд)",
+            "hits": 8734,
+            "mean_ms": 0.2968834404761904,
+            "document_comparisons": 118156,
+            "checkpoint_comparisons": 103742,
+            "jumps": 3717,
+            "skipped_postings": 23652
+          },
+          {
+            "query": "россии && (страны && президент)",
+            "hits": 6378,
+            "mean_ms": 0.2860213357142857,
+            "document_comparisons": 72224,
+            "checkpoint_comparisons": 53160,
+            "jumps": 1355,
+            "skipped_postings": 2671
+          },
+          {
+            "query": "года && (в && компания)",
+            "hits": 7996,
+            "mean_ms": 0.28298115238095234,
+            "document_comparisons": 111790,
+            "checkpoint_comparisons": 92278,
+            "jumps": 3222,
+            "skipped_postings": 16987
+          }
+        ]
+      },
+      "training_speedup": 0.7297448735411289
+    },
+    {
+      "stride": 48,
+      "checkpoints": 276058,
+      "section_bytes": 2208480,
+      "index_bytes": 117687168,
+      "prepare_ms": 40.504292,
+      "training": {
+        "mean_ms": 0.18729549925595237,
+        "queries": [
+          {
+            "query": "и && экономики",
+            "hits": 4256,
+            "mean_ms": 0.11023591190476191,
+            "document_comparisons": 53561,
+            "checkpoint_comparisons": 50789,
+            "jumps": 1429,
+            "skipped_postings": 23343
+          },
+          {
+            "query": "в && банк",
+            "hits": 3499,
+            "mean_ms": 0.10567629523809523,
+            "document_comparisons": 51394,
+            "checkpoint_comparisons": 49542,
+            "jumps": 1459,
+            "skipped_postings": 31154
+          },
+          {
+            "query": "на && выборы",
+            "hits": 6636,
+            "mean_ms": 0.1376131976190476,
+            "document_comparisons": 61784,
+            "checkpoint_comparisons": 56604,
+            "jumps": 1440,
+            "skipped_postings": 15218
+          },
+          {
+            "query": "что && суд",
+            "hits": 9064,
+            "mean_ms": 0.14810763333333335,
+            "document_comparisons": 59139,
+            "checkpoint_comparisons": 51171,
+            "jumps": 1110,
+            "skipped_postings": 5521
+          },
+          {
+            "query": "россии && президент",
+            "hits": 12076,
+            "mean_ms": 0.18071517857142858,
+            "document_comparisons": 43294,
+            "checkpoint_comparisons": 31678,
+            "jumps": 470,
+            "skipped_postings": 425
+          },
+          {
+            "query": "москва && области",
+            "hits": 4365,
+            "mean_ms": 0.10873710476190478,
+            "document_comparisons": 35368,
+            "checkpoint_comparisons": 31400,
+            "jumps": 403,
+            "skipped_postings": 645
+          },
+          {
+            "query": "страны && власти",
+            "hits": 6912,
+            "mean_ms": 0.11751517619047616,
+            "document_comparisons": 31592,
+            "checkpoint_comparisons": 24997,
+            "jumps": 363,
+            "skipped_postings": 443
+          },
+          {
+            "query": "года && компания",
+            "hits": 8000,
+            "mean_ms": 0.12176954285714288,
+            "document_comparisons": 44355,
+            "checkpoint_comparisons": 37025,
+            "jumps": 674,
+            "skipped_postings": 1897
+          },
+          {
+            "query": "и && в",
+            "hits": 76560,
+            "mean_ms": 0.1547678595238095,
+            "document_comparisons": 82791,
+            "checkpoint_comparisons": 6352,
+            "jumps": 121,
+            "skipped_postings": 13
+          },
+          {
+            "query": "на && по",
+            "hits": 63915,
+            "mean_ms": 0.19003789999999995,
+            "document_comparisons": 80882,
+            "checkpoint_comparisons": 17285,
+            "jumps": 326,
+            "skipped_postings": 50
+          },
+          {
+            "query": "и && россия",
+            "hits": 33689,
+            "mean_ms": 0.3115916666666667,
+            "document_comparisons": 77395,
+            "checkpoint_comparisons": 44566,
+            "jumps": 876,
+            "skipped_postings": 1042
+          },
+          {
+            "query": "в && рублей",
+            "hits": 9876,
+            "mean_ms": 0.1556901761904762,
+            "document_comparisons": 71592,
+            "checkpoint_comparisons": 63195,
+            "jumps": 1487,
+            "skipped_postings": 10976
+          },
+          {
+            "query": "и && (в && экономики)",
+            "hits": 4248,
+            "mean_ms": 0.2199852166666667,
+            "document_comparisons": 109384,
+            "checkpoint_comparisons": 103836,
+            "jumps": 2932,
+            "skipped_postings": 50056
+          },
+          {
+            "query": "на && (что && суд)",
+            "hits": 8734,
+            "mean_ms": 0.31975774761904757,
+            "document_comparisons": 125422,
+            "checkpoint_comparisons": 109768,
+            "jumps": 2499,
+            "skipped_postings": 16386
+          },
+          {
+            "query": "россии && (страны && президент)",
+            "hits": 6378,
+            "mean_ms": 0.3072309523809524,
+            "document_comparisons": 73067,
+            "checkpoint_comparisons": 53546,
+            "jumps": 896,
+            "skipped_postings": 1828
+          },
+          {
+            "query": "года && (в && компания)",
+            "hits": 7996,
+            "mean_ms": 0.3072964285714285,
+            "document_comparisons": 117318,
+            "checkpoint_comparisons": 96699,
+            "jumps": 2131,
+            "skipped_postings": 11459
+          }
+        ]
+      },
+      "training_speedup": 0.694877284630172
+    },
+    {
+      "stride": 64,
+      "checkpoints": 200609,
+      "section_bytes": 1604888,
+      "index_bytes": 117083576,
+      "prepare_ms": 42.983375,
+      "training": {
+        "mean_ms": 0.18599089791666668,
+        "queries": [
+          {
+            "query": "и && экономики",
+            "hits": 4256,
+            "mean_ms": 0.11465079523809524,
+            "document_comparisons": 58197,
+            "checkpoint_comparisons": 55053,
+            "jumps": 1115,
+            "skipped_postings": 18707
+          },
+          {
+            "query": "в && банк",
+            "hits": 3499,
+            "mean_ms": 0.10998452380952382,
+            "document_comparisons": 57233,
+            "checkpoint_comparisons": 54935,
+            "jumps": 1154,
+            "skipped_postings": 25315
+          },
+          {
+            "query": "на && выборы",
+            "hits": 6636,
+            "mean_ms": 0.13562975714285716,
+            "document_comparisons": 65413,
+            "checkpoint_comparisons": 59861,
+            "jumps": 1089,
+            "skipped_postings": 11589
+          },
+          {
+            "query": "что && суд",
+            "hits": 9064,
+            "mean_ms": 0.13283779523809525,
+            "document_comparisons": 60441,
+            "checkpoint_comparisons": 52180,
+            "jumps": 830,
+            "skipped_postings": 4219
+          },
+          {
+            "query": "россии && президент",
+            "hits": 12076,
+            "mean_ms": 0.16074136904761907,
+            "document_comparisons": 43360,
+            "checkpoint_comparisons": 31599,
+            "jumps": 339,
+            "skipped_postings": 359
+          },
+          {
+            "query": "москва && области",
+            "hits": 4365,
+            "mean_ms": 0.12412499761904762,
+            "document_comparisons": 35456,
+            "checkpoint_comparisons": 31386,
+            "jumps": 336,
+            "skipped_postings": 557
+          },
+          {
+            "query": "страны && власти",
+            "hits": 6912,
+            "mean_ms": 0.1142945476190476,
+            "document_comparisons": 31645,
+            "checkpoint_comparisons": 24986,
+            "jumps": 277,
+            "skipped_postings": 390
+          },
+          {
+            "query": "года && компания",
+            "hits": 8000,
+            "mean_ms": 0.11599702857142857,
+            "document_comparisons": 44739,
+            "checkpoint_comparisons": 37200,
+            "jumps": 516,
+            "skipped_postings": 1513
+          },
+          {
+            "query": "и && в",
+            "hits": 76560,
+            "mean_ms": 0.1674843309523809,
+            "document_comparisons": 82792,
+            "checkpoint_comparisons": 6326,
+            "jumps": 94,
+            "skipped_postings": 12
+          },
+          {
+            "query": "на && по",
+            "hits": 63915,
+            "mean_ms": 0.17116825952380954,
+            "document_comparisons": 80892,
+            "checkpoint_comparisons": 17214,
+            "jumps": 248,
+            "skipped_postings": 40
+          },
+          {
+            "query": "и && россия",
+            "hits": 33689,
+            "mean_ms": 0.31760336904761904,
+            "document_comparisons": 77680,
+            "checkpoint_comparisons": 44650,
+            "jumps": 675,
+            "skipped_postings": 757
+          },
+          {
+            "query": "в && рублей",
+            "hits": 9876,
+            "mean_ms": 0.1653508976190476,
+            "document_comparisons": 74423,
+            "checkpoint_comparisons": 65633,
+            "jumps": 1114,
+            "skipped_postings": 8145
+          },
+          {
+            "query": "и && (в && экономики)",
+            "hits": 4248,
+            "mean_ms": 0.24383432619047618,
+            "document_comparisons": 119141,
+            "checkpoint_comparisons": 112806,
+            "jumps": 2298,
+            "skipped_postings": 40299
+          },
+          {
+            "query": "на && (что && суд)",
+            "hits": 8734,
+            "mean_ms": 0.3079883928571428,
+            "document_comparisons": 129811,
+            "checkpoint_comparisons": 113518,
+            "jumps": 1878,
+            "skipped_postings": 11997
+          },
+          {
+            "query": "россии && (страны && президент)",
+            "hits": 6378,
+            "mean_ms": 0.28926983095238096,
+            "document_comparisons": 73552,
+            "checkpoint_comparisons": 53809,
+            "jumps": 677,
+            "skipped_postings": 1343
+          },
+          {
+            "query": "года && (в && компания)",
+            "hits": 7996,
+            "mean_ms": 0.30489414523809527,
+            "document_comparisons": 119940,
+            "checkpoint_comparisons": 98764,
+            "jumps": 1624,
+            "skipped_postings": 8837
+          }
+        ]
+      },
+      "training_speedup": 0.6997513824829277
+    },
+    {
+      "stride": 128,
+      "checkpoints": 91262,
+      "section_bytes": 730112,
+      "index_bytes": 116208800,
+      "prepare_ms": 39.752708,
+      "training": {
+        "mean_ms": 0.19149347068452383,
+        "queries": [
+          {
+            "query": "и && экономики",
+            "hits": 4256,
+            "mean_ms": 0.12837172380952383,
+            "document_comparisons": 67384,
+            "checkpoint_comparisons": 63674,
+            "jumps": 575,
+            "skipped_postings": 9520
+          },
+          {
+            "query": "в && банк",
+            "hits": 3499,
+            "mean_ms": 0.12759285476190474,
+            "document_comparisons": 69463,
+            "checkpoint_comparisons": 66482,
+            "jumps": 609,
+            "skipped_postings": 13085
+          },
+          {
+            "query": "на && выборы",
+            "hits": 6636,
+            "mean_ms": 0.14539126666666669,
+            "document_comparisons": 71071,
+            "checkpoint_comparisons": 64978,
+            "jumps": 550,
+            "skipped_postings": 5931
+          },
+          {
+            "query": "что && суд",
+            "hits": 9064,
+            "mean_ms": 0.14404305952380952,
+            "document_comparisons": 62479,
+            "checkpoint_comparisons": 53784,
+            "jumps": 410,
+            "skipped_postings": 2181
+          },
+          {
+            "query": "россии && президент",
+            "hits": 12076,
+            "mean_ms": 0.17961934523809522,
+            "document_comparisons": 43541,
+            "checkpoint_comparisons": 31564,
+            "jumps": 163,
+            "skipped_postings": 178
+          },
+          {
+            "query": "москва && области",
+            "hits": 4365,
+            "mean_ms": 0.10998085238095236,
+            "document_comparisons": 35766,
+            "checkpoint_comparisons": 31422,
+            "jumps": 158,
+            "skipped_postings": 247
+          },
+          {
+            "query": "страны && власти",
+            "hits": 6912,
+            "mean_ms": 0.11641964761904763,
+            "document_comparisons": 31854,
+            "checkpoint_comparisons": 25055,
+            "jumps": 137,
+            "skipped_postings": 181
+          },
+          {
+            "query": "года && компания",
+            "hits": 8000,
+            "mean_ms": 0.1193523761904762,
+            "document_comparisons": 45531,
+            "checkpoint_comparisons": 37655,
+            "jumps": 248,
+            "skipped_postings": 721
+          },
+          {
+            "query": "и && в",
+            "hits": 76560,
+            "mean_ms": 0.15840803095238096,
+            "document_comparisons": 82798,
+            "checkpoint_comparisons": 6282,
+            "jumps": 47,
+            "skipped_postings": 6
+          },
+          {
+            "query": "на && по",
+            "hits": 63915,
+            "mean_ms": 0.18688541666666664,
+            "document_comparisons": 80908,
+            "checkpoint_comparisons": 17104,
+            "jumps": 122,
+            "skipped_postings": 24
+          },
+          {
+            "query": "и && россия",
+            "hits": 33689,
+            "mean_ms": 0.32172658809523813,
+            "document_comparisons": 78062,
+            "checkpoint_comparisons": 44693,
+            "jumps": 340,
+            "skipped_postings": 375
+          },
+          {
+            "query": "в && рублей",
+            "hits": 9876,
+            "mean_ms": 0.16661775476190474,
+            "document_comparisons": 78499,
+            "checkpoint_comparisons": 69095,
+            "jumps": 556,
+            "skipped_postings": 4069
+          },
+          {
+            "query": "и && (в && экономики)",
+            "hits": 4248,
+            "mean_ms": 0.2543687619047619,
+            "document_comparisons": 138881,
+            "checkpoint_comparisons": 131302,
+            "jumps": 1182,
+            "skipped_postings": 20559
+          },
+          {
+            "query": "на && (что && суд)",
+            "hits": 8734,
+            "mean_ms": 0.30408085238095245,
+            "document_comparisons": 135604,
+            "checkpoint_comparisons": 118350,
+            "jumps": 931,
+            "skipped_postings": 6204
+          },
+          {
+            "query": "россии && (страны && президент)",
+            "hits": 6378,
+            "mean_ms": 0.2957322428571429,
+            "document_comparisons": 74226,
+            "checkpoint_comparisons": 54093,
+            "jumps": 339,
+            "skipped_postings": 669
+          },
+          {
+            "query": "года && (в && компания)",
+            "hits": 7996,
+            "mean_ms": 0.3053047571428571,
+            "document_comparisons": 124428,
+            "checkpoint_comparisons": 102326,
+            "jumps": 800,
+            "skipped_postings": 4349
+          }
+        ]
+      },
+      "training_speedup": 0.679643997684078
+    },
+    {
+      "stride": 256,
+      "checkpoints": 40155,
+      "section_bytes": 321256,
+      "index_bytes": 115799944,
+      "prepare_ms": 38.331709,
+      "training": {
+        "mean_ms": 0.19444141964285713,
+        "queries": [
+          {
+            "query": "и && экономики",
+            "hits": 4256,
+            "mean_ms": 0.1354631,
+            "document_comparisons": 72508,
+            "checkpoint_comparisons": 68508,
+            "jumps": 289,
+            "skipped_postings": 4396
+          },
+          {
+            "query": "в && банк",
+            "hits": 3499,
+            "mean_ms": 0.1379390857142857,
+            "document_comparisons": 76358,
+            "checkpoint_comparisons": 73069,
+            "jumps": 303,
+            "skipped_postings": 6190
+          },
+          {
+            "query": "на && выборы",
+            "hits": 6636,
+            "mean_ms": 0.15170337619047616,
+            "document_comparisons": 74021,
+            "checkpoint_comparisons": 67645,
+            "jumps": 274,
+            "skipped_postings": 2981
+          },
+          {
+            "query": "что && суд",
+            "hits": 9064,
+            "mean_ms": 0.14955794047619045,
+            "document_comparisons": 63536,
+            "checkpoint_comparisons": 54537,
+            "jumps": 214,
+            "skipped_postings": 1124
+          },
+          {
+            "query": "россии && президент",
+            "hits": 12076,
+            "mean_ms": 0.19154583571428577,
+            "document_comparisons": 43618,
+            "checkpoint_comparisons": 31473,
+            "jumps": 83,
+            "skipped_postings": 101
+          },
+          {
+            "query": "москва && области",
+            "hits": 4365,
+            "mean_ms": 0.11660069761904762,
+            "document_comparisons": 35875,
+            "checkpoint_comparisons": 31449,
+            "jumps": 76,
+            "skipped_postings": 138
+          },
+          {
+            "query": "страны && власти",
+            "hits": 6912,
+            "mean_ms": 0.11923015476190478,
+            "document_comparisons": 31939,
+            "checkpoint_comparisons": 24897,
+            "jumps": 71,
+            "skipped_postings": 96
+          },
+          {
+            "query": "года && компания",
+            "hits": 8000,
+            "mean_ms": 0.11602499761904761,
+            "document_comparisons": 45877,
+            "checkpoint_comparisons": 37882,
+            "jumps": 129,
+            "skipped_postings": 375
+          },
+          {
+            "query": "и && в",
+            "hits": 76560,
+            "mean_ms": 0.16125545714285713,
+            "document_comparisons": 82802,
+            "checkpoint_comparisons": 6263,
+            "jumps": 24,
+            "skipped_postings": 2
+          },
+          {
+            "query": "на && по",
+            "hits": 63915,
+            "mean_ms": 0.19156825238095243,
+            "document_comparisons": 80917,
+            "checkpoint_comparisons": 17049,
+            "jumps": 65,
+            "skipped_postings": 15
+          },
+          {
+            "query": "и && россия",
+            "hits": 33689,
+            "mean_ms": 0.30892202619047615,
+            "document_comparisons": 78260,
+            "checkpoint_comparisons": 44718,
+            "jumps": 173,
+            "skipped_postings": 177
+          },
+          {
+            "query": "в && рублей",
+            "hits": 9876,
+            "mean_ms": 0.16182837142857145,
+            "document_comparisons": 80631,
+            "checkpoint_comparisons": 70947,
+            "jumps": 277,
+            "skipped_postings": 1937
+          },
+          {
+            "query": "и && (в && экономики)",
+            "hits": 4248,
+            "mean_ms": 0.2670806547619048,
+            "document_comparisons": 149355,
+            "checkpoint_comparisons": 141183,
+            "jumps": 589,
+            "skipped_postings": 10085
+          },
+          {
+            "query": "на && (что && суд)",
+            "hits": 8734,
+            "mean_ms": 0.3038969309523809,
+            "document_comparisons": 138520,
+            "checkpoint_comparisons": 120699,
+            "jumps": 472,
+            "skipped_postings": 3288
+          },
+          {
+            "query": "россии && (страны && президент)",
+            "hits": 6378,
+            "mean_ms": 0.29726259285714285,
+            "document_comparisons": 74530,
+            "checkpoint_comparisons": 54026,
+            "jumps": 165,
+            "skipped_postings": 365
+          },
+          {
+            "query": "года && (в && компания)",
+            "hits": 7996,
+            "mean_ms": 0.3011832404761905,
+            "document_comparisons": 126496,
+            "checkpoint_comparisons": 104000,
+            "jumps": 406,
+            "skipped_postings": 2281
+          }
+        ]
+      },
+      "training_speedup": 0.6693398360569396
+    },
+    {
+      "stride": 512,
+      "checkpoints": 16972,
+      "section_bytes": 135792,
+      "index_bytes": 115614480,
+      "prepare_ms": 38.606208,
+      "training": {
+        "mean_ms": 0.19587953764880953,
+        "queries": [
+          {
+            "query": "и && экономики",
+            "hits": 4256,
+            "mean_ms": 0.13086468333333337,
+            "document_comparisons": 74731,
+            "checkpoint_comparisons": 70588,
+            "jumps": 146,
+            "skipped_postings": 2173
+          },
+          {
+            "query": "в && банк",
+            "hits": 3499,
+            "mean_ms": 0.13937916904761904,
+            "document_comparisons": 79217,
+            "checkpoint_comparisons": 75777,
+            "jumps": 154,
+            "skipped_postings": 3331
+          },
+          {
+            "query": "на && выборы",
+            "hits": 6636,
+            "mean_ms": 0.14371825714285716,
+            "document_comparisons": 75664,
+            "checkpoint_comparisons": 69150,
+            "jumps": 136,
+            "skipped_postings": 1338
+          },
+          {
+            "query": "что && суд",
+            "hits": 9064,
+            "mean_ms": 0.14974414285714285,
+            "document_comparisons": 64043,
+            "checkpoint_comparisons": 54900,
+            "jumps": 109,
+            "skipped_postings": 617
+          },
+          {
+            "query": "россии && президент",
+            "hits": 12076,
+            "mean_ms": 0.1826424571428571,
+            "document_comparisons": 43680,
+            "checkpoint_comparisons": 31326,
+            "jumps": 43,
+            "skipped_postings": 39
+          },
+          {
+            "query": "москва && области",
+            "hits": 4365,
+            "mean_ms": 0.10168115238095239,
+            "document_comparisons": 35942,
+            "checkpoint_comparisons": 31301,
+            "jumps": 37,
+            "skipped_postings": 71
+          },
+          {
+            "query": "страны && власти",
+            "hits": 6912,
+            "mean_ms": 0.11612629047619048,
+            "document_comparisons": 31983,
+            "checkpoint_comparisons": 24714,
+            "jumps": 39,
+            "skipped_postings": 52
+          },
+          {
+            "query": "года && компания",
+            "hits": 8000,
+            "mean_ms": 0.12391765714285713,
+            "document_comparisons": 46095,
+            "checkpoint_comparisons": 37818,
+            "jumps": 64,
+            "skipped_postings": 157
+          },
+          {
+            "query": "и && в",
+            "hits": 76560,
+            "mean_ms": 0.16068660952380953,
+            "document_comparisons": 82803,
+            "checkpoint_comparisons": 6252,
+            "jumps": 12,
+            "skipped_postings": 1
+          },
+          {
+            "query": "на && по",
+            "hits": 63915,
+            "mean_ms": 0.18742559285714283,
+            "document_comparisons": 80925,
+            "checkpoint_comparisons": 17000,
+            "jumps": 29,
+            "skipped_postings": 7
+          },
+          {
+            "query": "и && россия",
+            "hits": 33689,
+            "mean_ms": 0.3191474214285714,
+            "document_comparisons": 78331,
+            "checkpoint_comparisons": 44688,
+            "jumps": 86,
+            "skipped_postings": 106
+          },
+          {
+            "query": "в && рублей",
+            "hits": 9876,
+            "mean_ms": 0.17106815,
+            "document_comparisons": 81594,
+            "checkpoint_comparisons": 71773,
+            "jumps": 140,
+            "skipped_postings": 974
+          },
+          {
+            "query": "и && (в && экономики)",
+            "hits": 4248,
+            "mean_ms": 0.27762123333333333,
+            "document_comparisons": 154205,
+            "checkpoint_comparisons": 145743,
+            "jumps": 299,
+            "skipped_postings": 5235
+          },
+          {
+            "query": "на && (что && суд)",
+            "hits": 8734,
+            "mean_ms": 0.3188701333333333,
+            "document_comparisons": 140186,
+            "checkpoint_comparisons": 122086,
+            "jumps": 232,
+            "skipped_postings": 1622
+          },
+          {
+            "query": "россии && (страны && президент)",
+            "hits": 6378,
+            "mean_ms": 0.3067007904761904,
+            "document_comparisons": 74733,
+            "checkpoint_comparisons": 53776,
+            "jumps": 80,
+            "skipped_postings": 162
+          },
+          {
+            "query": "года && (в && компания)",
+            "hits": 7996,
+            "mean_ms": 0.3044788619047619,
+            "document_comparisons": 127634,
+            "checkpoint_comparisons": 104716,
+            "jumps": 201,
+            "skipped_postings": 1143
+          }
+        ]
+      },
+      "training_speedup": 0.664425643988238
+    },
+    {
+      "stride": 1024,
+      "checkpoints": 6852,
+      "section_bytes": 54832,
+      "index_bytes": 115533520,
+      "prepare_ms": 50.679542,
+      "training": {
+        "mean_ms": 0.18979353169642857,
+        "queries": [
+          {
+            "query": "и && экономики",
+            "hits": 4256,
+            "mean_ms": 0.1362011880952381,
+            "document_comparisons": 75555,
+            "checkpoint_comparisons": 71339,
+            "jumps": 73,
+            "skipped_postings": 1349
+          },
+          {
+            "query": "в && банк",
+            "hits": 3499,
+            "mean_ms": 0.1399645880952381,
+            "document_comparisons": 80663,
+            "checkpoint_comparisons": 76646,
+            "jumps": 78,
+            "skipped_postings": 1885
+          },
+          {
+            "query": "на && выборы",
+            "hits": 6636,
+            "mean_ms": 0.1517326380952381,
+            "document_comparisons": 76288,
+            "checkpoint_comparisons": 69687,
+            "jumps": 67,
+            "skipped_postings": 714
+          },
+          {
+            "query": "что && суд",
+            "hits": 9064,
+            "mean_ms": 0.14496944285714286,
+            "document_comparisons": 64387,
+            "checkpoint_comparisons": 54741,
+            "jumps": 53,
+            "skipped_postings": 273
+          },
+          {
+            "query": "россии && президент",
+            "hits": 12076,
+            "mean_ms": 0.1614652738095238,
+            "document_comparisons": 43695,
+            "checkpoint_comparisons": 31320,
+            "jumps": 22,
+            "skipped_postings": 24
+          },
+          {
+            "query": "москва && области",
+            "hits": 4365,
+            "mean_ms": 0.10478352380952378,
+            "document_comparisons": 35983,
+            "checkpoint_comparisons": 31322,
+            "jumps": 17,
+            "skipped_postings": 30
+          },
+          {
+            "query": "страны && власти",
+            "hits": 6912,
+            "mean_ms": 0.10317123333333335,
+            "document_comparisons": 32004,
+            "checkpoint_comparisons": 24367,
+            "jumps": 21,
+            "skipped_postings": 31
+          },
+          {
+            "query": "года && компания",
+            "hits": 8000,
+            "mean_ms": 0.11354096666666669,
+            "document_comparisons": 46161,
+            "checkpoint_comparisons": 37413,
+            "jumps": 30,
+            "skipped_postings": 91
+          },
+          {
+            "query": "и && в",
+            "hits": 76560,
+            "mean_ms": 0.1536030738095238,
+            "document_comparisons": 82804,
+            "checkpoint_comparisons": 6206,
+            "jumps": 4,
+            "skipped_postings": 0
+          },
+          {
+            "query": "на && по",
+            "hits": 63915,
+            "mean_ms": 0.17778392619047617,
+            "document_comparisons": 80930,
+            "checkpoint_comparisons": 16988,
+            "jumps": 12,
+            "skipped_postings": 2
+          },
+          {
+            "query": "и && россия",
+            "hits": 33689,
+            "mean_ms": 0.3088751928571429,
+            "document_comparisons": 78383,
+            "checkpoint_comparisons": 44700,
+            "jumps": 46,
+            "skipped_postings": 54
+          },
+          {
+            "query": "в && рублей",
+            "hits": 9876,
+            "mean_ms": 0.169616069047619,
+            "document_comparisons": 82009,
+            "checkpoint_comparisons": 71655,
+            "jumps": 73,
+            "skipped_postings": 559
+          },
+          {
+            "query": "и && (в && экономики)",
+            "hits": 4248,
+            "mean_ms": 0.2776536761904762,
+            "document_comparisons": 156642,
+            "checkpoint_comparisons": 147542,
+            "jumps": 148,
+            "skipped_postings": 2798
+          },
+          {
+            "query": "на && (что && суд)",
+            "hits": 8734,
+            "mean_ms": 0.30504672380952386,
+            "document_comparisons": 141041,
+            "checkpoint_comparisons": 122376,
+            "jumps": 114,
+            "skipped_postings": 767
+          },
+          {
+            "query": "россии && (страны && президент)",
+            "hits": 6378,
+            "mean_ms": 0.2876255952380952,
+            "document_comparisons": 74813,
+            "checkpoint_comparisons": 53498,
+            "jumps": 40,
+            "skipped_postings": 82
+          },
+          {
+            "query": "года && (в && компания)",
+            "hits": 7996,
+            "mean_ms": 0.30066339523809527,
+            "document_comparisons": 128223,
+            "checkpoint_comparisons": 104308,
+            "jumps": 100,
+            "skipped_postings": 554
+          }
+        ]
+      },
+      "training_speedup": 0.6857314197335084
+    }
+  ],
+  "warmup_per_query": 1,
+  "timing_scope": "boolean_query_parse_lookup_intersection_and_result_materialization",
+  "selected_by_training_only": true
+}

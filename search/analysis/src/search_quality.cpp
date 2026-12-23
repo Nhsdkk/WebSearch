@@ -7,27 +7,31 @@
 #include <string>
 #include <vector>
 
+#include "russian_lemmatizer.hpp"
+
 namespace analysis {
 
-std::vector<SearchQualityBenchmark::Comparison> SearchQualityBenchmark::Run(const indexing::Index& index,
-                                                                            const boolsearch::BooleanSearch& search,
-                                                                            const Dataset& dataset,
-                                                                            const std::string& sha256,
-                                                                            std::uint32_t repetitions) const {
+std::vector<SearchQualityBenchmark::Comparison> SearchQualityBenchmark::Run(
+    const indexing::Index& index, const boolsearch::BooleanSearch& search, const Dataset& dataset,
+    const std::string& sha256, std::uint32_t repetitions, boolsearch::MatchMode form_mode) const {
     if (repetitions == 0 || repetitions > 100) {
         throw std::invalid_argument("Repetitions must be between 1 and 100");
+    }
+    if (form_mode != boolsearch::MatchMode::kStem && form_mode != boolsearch::MatchMode::kLemma) {
+        throw std::invalid_argument("Quality comparison mode must be stem or lemma");
     }
     dataset.Validate(index, sha256);
 
     std::vector<Comparison> results;
     for (const auto& sample : dataset.cases) {
-        results.push_back(Compare(search, sample, repetitions));
+        results.push_back(Compare(search, sample, repetitions, form_mode));
     }
     return results;
 }
 
 SearchQualityBenchmark::Comparison SearchQualityBenchmark::Compare(const boolsearch::BooleanSearch& search,
-                                                                   const Case& sample, std::uint32_t repetitions) {
+                                                                   const Case& sample, std::uint32_t repetitions,
+                                                                   boolsearch::MatchMode form_mode) {
     Comparison comparison;
     comparison.id = sample.id;
     comparison.query = sample.query;
@@ -35,7 +39,7 @@ SearchQualityBenchmark::Comparison SearchQualityBenchmark::Compare(const boolsea
     comparison.category = sample.category;
 
     comparison.exact = Measure(search, sample.query, boolsearch::MatchMode::kExact, repetitions);
-    comparison.stem = Measure(search, sample.query, boolsearch::MatchMode::kStem, repetitions);
+    comparison.stem = Measure(search, sample.query, form_mode, repetitions);
 
     comparison.pool_relevant = CountPoolRelevant(sample, comparison);
     Score(comparison.exact, sample, comparison.pool_relevant);
@@ -115,6 +119,10 @@ void SearchQualityBenchmark::Score(Result& result, const Case& sample, std::size
 void SearchQualityBenchmark::Dataset::Validate(const indexing::Index& index, const std::string& sha256) const {
     if (index_sha256 != sha256) {
         throw std::invalid_argument("Quality dataset belongs to a different index");
+    }
+    if (!dictionary_fingerprint.empty() &&
+        dictionary_fingerprint != lemmatization::RussianLemmatizer::DictionaryFingerprint()) {
+        throw std::invalid_argument("Quality dataset belongs to a different lemma dictionary");
     }
     if (cases.empty()) {
         throw std::invalid_argument("Quality dataset has no queries");

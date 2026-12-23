@@ -1,0 +1,28 @@
+{
+  "corpus_sha256": "130b67f96bafc29aeb7118fcae90d32654e70ed5a56f8cff35fce5c0ed12d5f7",
+  "measured_at": "2026-12-22T20:09:15.751940+00:00",
+  "latest_matched_upload_utc": "2026-12-22T20:08:36.325000+00:00",
+  "missing_page_ids": 0,
+  "missing_files": 20,
+  "measurement": "GridFS length after BeautifulSoup.prettify(), joined by URL and UUID. No HTTP body lengths.",
+  "sources": {
+    "iz.ru": {
+      "documents": 138864,
+      "matched": 138855,
+      "stored_html_bytes": 22057011753,
+      "mean_stored_html_bytes": 158849.24383709626
+    },
+    "ria.ru": {
+      "documents": 402192,
+      "matched": 402181,
+      "stored_html_bytes": 81276926395,
+      "mean_stored_html_bytes": 202090.41798344525
+    }
+  },
+  "overall": {
+    "documents": 541056,
+    "matched": 541036,
+    "stored_html_bytes": 103333938148,
+    "mean_stored_html_bytes": 190992.72164514006
+  }
+}

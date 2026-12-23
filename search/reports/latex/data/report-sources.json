@@ -1,0 +1,45 @@
+{
+  "index_sha256": "c5cffe7e26b467f96c1057359a261e5a52dbc99651973ff4efe65d836fddf5c3",
+  "corpus_measurement_date": "2026-12-16",
+  "reproduction_date": "2026-12-22",
+  "student": "Никитцев А.В.",
+  "group": "М8О-403Б-23",
+  "instructor": "Кухтичев А. А.",
+  "native_tests": 153,
+  "core_tests": 98,
+  "latest_verification": "results/lemmatization",
+  "lemma_dictionary_fingerprint": "d78add34555b41c85ae6c6380cd1bf786dbda717cb61846d706207b82ff042ab",
+  "corpus_preparation": {
+    "data": [
+      "data/source-analysis.json",
+      "data/source-distribution.json",
+      "data/corpus-recount.json",
+      "data/stored-html-metrics.json"
+    ],
+    "verification": "results/source-preparation",
+    "notebook": "1.ipynb",
+    "robot": "main.py"
+  },
+  "unit_tests": {
+    "native": 104,
+    "core": 98,
+    "verification": "results/unit-tests"
+  },
+  "document": "all-reports.tex",
+  "chapters": [
+    "lr1-source-analysis",
+    "lr1-crawler",
+    "lr1-tokenizer",
+    "lr3-indexer",
+    "lr4-boolean-search",
+    "zipf",
+    "lr3-morphology",
+    "lr3-lemmatization",
+    "lr5-positional",
+    "lr6-compression",
+    "lr7-jumps",
+    "lr8-tfidf",
+    "unit-tests",
+    "integration-tests"
+  ]
+}

@@ -1,6 +1,8 @@
 #include <gtest/gtest.h>
 
+#include <algorithm>
 #include <chrono>
+#include <sstream>
 #include <string>
 #include <userver/formats/json.hpp>
 #include <vector>
@@ -16,11 +18,18 @@ namespace json = userver::formats::json;
 class CliWorkflowTest : public ::testing::Test {
    protected:
     void SetUp() override { index_ = corpus_.Build(workspace_); }
-    ProcessResult Run(const std::string& input, const std::vector<std::string>& options = {}) {
-        std::vector<std::string> arguments{SEARCH_CLI_EXECUTABLE, index_.string()};
-        arguments.insert(arguments.end(), options.begin(), options.end());
+
+    ProcessResult Command(std::vector<std::string> arguments, const std::string& input = {}) {
+        arguments.insert(arguments.begin(), SEARCH_CLI_EXECUTABLE);
         return ProcessRunner::Execute(workspace_, "cli-" + std::to_string(++sequence_), std::move(arguments), input);
     }
+
+    ProcessResult Run(const std::string& input, const std::vector<std::string>& options = {}) {
+        std::vector<std::string> arguments{"search", index_.string()};
+        arguments.insert(arguments.end(), options.begin(), options.end());
+        return Command(std::move(arguments), input);
+    }
+
     Workspace workspace_;
     CorpusFixture corpus_;
     std::filesystem::path index_;
@@ -86,6 +95,10 @@ TEST_F(CliWorkflowTest, ValidatesRealArgumentsAndStartupDiagnostics) {
                                                         {"--mode", "other"},
                                                         {"--jumps", "maybe"},
                                                         {"--jumps"},
+                                                        {"--syntax", "other"},
+                                                        {"--syntax", "auto", "--syntax", "boolean"},
+                                                        {"--output"},
+                                                        {"--output", "a", "--output", "b"},
                                                         {"--unknown", "x"},
                                                         {"--mode", "stem", "--mode", "exact"},
                                                         {"--jumps", "on", "--jumps", "off"}};
@@ -105,19 +118,124 @@ TEST_F(CliWorkflowTest, ValidatesRealArgumentsAndStartupDiagnostics) {
         if (std::string(name) == "broken.bin") {
             workspace_.Write(name, "broken");
         }
-        const auto result = ProcessRunner::Execute(workspace_, name,
-                                                   {SEARCH_CLI_EXECUTABLE, workspace_.Path(name).string()}, "машина\n");
+        const auto result = ProcessRunner::Execute(
+            workspace_, name, {SEARCH_CLI_EXECUTABLE, "search", workspace_.Path(name).string()}, "машина\n");
         EXPECT_EQ(result.exit_code, 1);
         EXPECT_TRUE(result.output.empty());
         EXPECT_FALSE(result.errors.empty());
     }
     const auto help = ProcessRunner::Execute(workspace_, "help", {SEARCH_CLI_EXECUTABLE, "--help"});
     EXPECT_EQ(help.exit_code, 0);
-    EXPECT_NE(help.output.find("Usage:"), std::string::npos);
+    for (const auto* command : {"index", "search", "study", "tokenize", "zipf", "compression", "jumps"}) {
+        EXPECT_NE(help.output.find(std::string("cli ") + command), std::string::npos);
+        const auto usage = ProcessRunner::Execute(workspace_, std::string("help-") + command,
+                                                  {SEARCH_CLI_EXECUTABLE, command, "--help"});
+        EXPECT_EQ(usage.exit_code, 0);
+        EXPECT_NE(usage.output.find("Usage:"), std::string::npos);
+    }
+    const auto unknown = ProcessRunner::Execute(workspace_, "unknown", {SEARCH_CLI_EXECUTABLE, "unknown"});
+    EXPECT_EQ(unknown.exit_code, 1);
+    EXPECT_TRUE(unknown.output.empty());
+    EXPECT_FALSE(unknown.errors.empty());
     const auto no_arguments = ProcessRunner::Execute(workspace_, "no-arguments", {SEARCH_CLI_EXECUTABLE});
     EXPECT_EQ(no_arguments.exit_code, 1);
     EXPECT_TRUE(no_arguments.output.empty());
     EXPECT_FALSE(no_arguments.errors.empty());
+}
+
+TEST_F(CliWorkflowTest, SeparatesBooleanAndRankedSyntaxAndWritesTheCompleteDump) {
+    const auto automatic = Run("красная машина\n", {"--syntax", "auto", "--mode", "exact"});
+    ASSERT_EQ(automatic.exit_code, 0) << automatic.errors;
+    EXPECT_EQ(Assertions::JsonLines(automatic.output).at(0)["total"].As<int>(), 3);
+
+    const auto dump = workspace_.Path("strict results.jsonl");
+    const auto result = Run("красная машина\nмашина &&\nкрасная && машина\n",
+                            {"--mode", "exact", "--syntax", "boolean", "--output", dump.string()});
+    ASSERT_EQ(result.exit_code, 2) << result.errors;
+    EXPECT_TRUE(result.output.empty());
+    const auto rows = Assertions::JsonLines(Workspace::ReadFile(dump));
+    ASSERT_EQ(rows.size(), 3);
+    EXPECT_EQ(rows[0]["total"].As<int>(), 2);
+    EXPECT_EQ(rows[0]["query_type"].As<std::string>(), "boolean");
+    EXPECT_TRUE(rows[1].HasMember("error"));
+    EXPECT_EQ(rows[0]["results"], rows[2]["results"]);
+    const auto original = Workspace::ReadFile(dump);
+    const auto invalid = workspace_.Write("invalid-index.bin", "truncated");
+    EXPECT_EQ(Command({"search", invalid.string(), "--output", dump.string()}).exit_code, 1);
+    EXPECT_EQ(Workspace::ReadFile(dump), original);
+    EXPECT_EQ(Run("машина\n", {"--output", index_.string()}).exit_code, 1);
+    EXPECT_EQ(Run("машина\n").exit_code, 0);
+}
+
+TEST_F(CliWorkflowTest, TokenizationMeasuresDecodedCorpusPrefixes) {
+    const auto source = corpus_.CopyTo(workspace_).string();
+    const auto result = Command({"tokenize", source, "--repetitions", "1"});
+    ASSERT_EQ(result.exit_code, 0) << result.errors;
+    EXPECT_NE(result.output.find("\n1\t1\t"), std::string::npos);
+    EXPECT_NE(result.output.find("\n10\t1\t"), std::string::npos);
+    const auto full =
+        "\n100\t8\t" + std::to_string(corpus_.TextBytes()) + "\t" + std::to_string(corpus_.TokenCount()) + "\t";
+    EXPECT_NE(result.output.find(full), std::string::npos) << result.output;
+    EXPECT_EQ(Command({"tokenize", source, "--repetitions", "0"}).exit_code, 1);
+    EXPECT_EQ(Command({"tokenize"}).exit_code, 1);
+}
+
+TEST_F(CliWorkflowTest, ZipfExportsAllRanksAndRejectsMissingFrequencies) {
+    const auto table = workspace_.Path("ranks.tsv");
+    const auto result = Command({"zipf", index_.string(), "--table", table.string()});
+    ASSERT_EQ(result.exit_code, 0) << result.errors;
+    const auto summary = json::FromString(result.output);
+    EXPECT_EQ(summary["terms"].As<std::size_t>(), corpus_.Terms().size());
+    EXPECT_EQ(summary["tokens"].As<std::size_t>(), corpus_.TokenCount());
+    const auto ranks = Workspace::ReadFile(table);
+    EXPECT_TRUE(ranks.starts_with("rank\tterm\tfrequency\tzipf\tmandelbrot\n1\tдокумент\t6\t"));
+    EXPECT_EQ(std::count(ranks.begin(), ranks.end(), '\n'), corpus_.Terms().size() + 1);
+    EXPECT_EQ(Command({"zipf", index_.string(), "--table", index_.string()}).exit_code, 1);
+    const auto legacy = std::filesystem::path(SEARCH_IT_FIXTURES) / "legacy-1.0.bin";
+    EXPECT_EQ(Command({"zipf", legacy.string()}).exit_code, 1);
+}
+
+TEST_F(CliWorkflowTest, CompressionReportsAllFrequencyGroups) {
+    const auto result = Command({"compression", index_.string(), "--repetitions", "1"});
+    ASSERT_EQ(result.exit_code, 0) << result.errors;
+    const auto full = "\nall\t" + std::to_string(corpus_.Terms().size()) + "\t" +
+                      std::to_string(corpus_.PostingCount()) + "\t" + std::to_string(corpus_.TokenCount()) + "\t";
+    EXPECT_NE(result.output.find(full), std::string::npos) << result.output;
+    for (const std::string name : {"rare", "medium", "frequent"}) {
+        EXPECT_NE(result.output.find("\n" + name + "\t"), std::string::npos);
+    }
+    EXPECT_EQ(Command({"compression", index_.string(), "--repetitions", "2x"}).exit_code, 1);
+}
+
+TEST_F(CliWorkflowTest, JumpsComparesTrainingAndHeldOutPoolsWithTheirBaselines) {
+    const auto train = workspace_.Write("train.txt", "красная && машина\r\n").string();
+    const auto test = workspace_.Write("test.txt", "машина && едет").string();
+    const auto result = Command({"jumps", index_.string(), train, test, "--repetitions", "1"});
+    ASSERT_EQ(result.exit_code, 0) << result.errors;
+    EXPECT_NE(result.output.find("\ntraining\t0\t"), std::string::npos);
+    EXPECT_NE(result.output.find("\ntraining\t24\t"), std::string::npos);
+    EXPECT_NE(result.output.find("\ntest\t0\t"), std::string::npos);
+    EXPECT_NE(result.output.rfind("\ntest\t"), result.output.find("\ntest\t"));
+    EXPECT_EQ(Command({"jumps", index_.string(), train, train}).exit_code, 1);
+    EXPECT_EQ(Command({"jumps", index_.string(), train}).exit_code, 1);
+}
+
+TEST_F(CliWorkflowTest, StudyComparesAllThreeModesOnTheBuiltIndex) {
+    const auto queries = workspace_.Write("forms.tsv", "a\tмашинами\n");
+    const auto study =
+        ProcessRunner::Execute(workspace_, "study", {SEARCH_CLI_EXECUTABLE, "study", index_.string(), queries.string()});
+    ASSERT_EQ(study.exit_code, 0) << study.errors;
+    std::istringstream rows(study.output);
+    std::string line;
+    ASSERT_TRUE(std::getline(rows, line));
+    EXPECT_EQ(line, "id\tmode\ttotal\tmean_ms\ttop_ids");
+    for (const std::string mode : {"exact", "stem", "lemma"}) {
+        ASSERT_TRUE(std::getline(rows, line));
+        const bool exact = mode == "exact";
+        EXPECT_TRUE(line.starts_with("a\t" + mode + (exact ? "\t0\t" : "\t3\t"))) << line;
+        EXPECT_TRUE(line.ends_with(exact ? "\t" : "\t0,1,2")) << line;
+    }
+    EXPECT_FALSE(std::getline(rows, line));
 }
 
 TEST_F(CliWorkflowTest, MatchesIndependentTfIdfIncludingUnequalDfRepeatedQueriesAndTies) {
@@ -154,7 +272,7 @@ TEST_F(CliWorkflowTest, WritesAllResultsBeyondOneWebPage) {
 TEST_F(CliWorkflowTest, ReportsRealInputReadFailuresOnStderrWithExitCodeOne) {
     const auto directory = workspace_.Path("input-directory");
     std::filesystem::create_directory(directory);
-    ProcessRunner process({SEARCH_CLI_EXECUTABLE, index_.string()}, directory, workspace_.Path("io.stdout"),
+    ProcessRunner process({SEARCH_CLI_EXECUTABLE, "search", index_.string()}, directory, workspace_.Path("io.stdout"),
                           workspace_.Path("io.stderr"));
     ASSERT_EQ(process.WaitFor(std::chrono::seconds(5)), 1);
     EXPECT_TRUE(workspace_.Read("io.stdout").empty());
@@ -168,7 +286,7 @@ TEST_F(CliWorkflowTest, IndexerRejectsInvalidSourceBeforeReplacingAnExistingInde
     for (const auto& bytes : invalid) {
         const auto source = workspace_.Write("invalid.tsv", bytes);
         const auto result = ProcessRunner::Execute(workspace_, "bad-indexer-" + std::to_string(++sequence_),
-                                                   {SEARCH_INDEXER_EXECUTABLE, source.string(), index_.string()});
+                                                   {SEARCH_CLI_EXECUTABLE, "index", source.string(), index_.string()});
         EXPECT_EQ(result.exit_code, 1);
         EXPECT_TRUE(result.output.empty());
         EXPECT_FALSE(result.errors.empty());

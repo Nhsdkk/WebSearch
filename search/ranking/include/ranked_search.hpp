@@ -60,6 +60,7 @@ class RankedSearch {
     const boolsearch::BooleanSearch& boolean_;
     std::vector<double> exact_norms_;
     std::vector<double> stem_norms_;
+    std::vector<double> lemma_norms_;
 };
 
 }  // namespace ranking

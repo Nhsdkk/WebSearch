@@ -94,11 +94,12 @@ class JsonWriter {
 }  // namespace
 
 int SearchCli::Run(const std::string& index_path, std::istream& input, std::ostream& output, std::ostream& errors,
-                   MatchMode mode, bool use_jumps) const {
+                   MatchMode mode, bool use_jumps, bool force_boolean) const {
     try {
         const auto index = indexing::IndexLoader{}.Load(index_path);
         const BooleanSearch search(index);
         const ranking::RankedSearch ranker(index, search);
+        const SearchOptions options{.use_jumps = use_jumps, .force_boolean = force_boolean};
         bool query_errors = false;
         std::string query;
         while (std::getline(input, query)) {
@@ -110,7 +111,7 @@ int SearchCli::Run(const std::string& index_path, std::istream& input, std::ostr
             JsonWriter writer(record);
             try {
                 const auto start = std::chrono::steady_clock::now();
-                const auto matches = ranker.Search(query, mode, {.use_jumps = use_jumps});
+                const auto matches = ranker.Search(query, mode, options);
                 const auto elapsed =
                     std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count();
                 writer.Result(index, query, matches, elapsed, mode, use_jumps);
@@ -132,7 +133,7 @@ int SearchCli::Run(const std::string& index_path, std::istream& input, std::ostr
         }
         return query_errors ? 2 : 0;
     } catch (const std::exception& error) {
-        errors << "boolean_search: " << error.what() << '\n';
+        errors << "cli search: " << error.what() << '\n';
         return 1;
     }
 }

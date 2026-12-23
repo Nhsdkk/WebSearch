@@ -1,9 +1,13 @@
 /build/
 /build-*/
+/cmake-build-*/
 /CMakeUserPresets.json
+/reports/test-results/
+/reports/latex/results/
+# Local submission bundles include test logs.
+/reports/output/*.zip
 /data/*.bin
 /data/corpus.tsv
 /data/zipf-frequencies.tsv
 /data/*.tmp
 /data/results*.jsonl
-__pycache__/

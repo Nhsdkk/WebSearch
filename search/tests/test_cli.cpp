@@ -119,6 +119,16 @@ TEST_F(SearchCliTest, ExportsTfIdfScoresAndDistinguishesPartialAndStrictQueries)
     EXPECT_NE(output_.str().find("\"score\":"), std::string::npos);
 }
 
+TEST_F(SearchCliTest, BooleanSyntaxRequiresAllPlainTermsAndKeepsExplicitOperators) {
+    std::istringstream input("cat dog\ncat || dog\n");
+    const auto status = boolsearch::SearchCli{}.Run(files_.Path("index.bin").string(), input, output_, errors_,
+                                                    boolsearch::MatchMode::kExact, true, true);
+    ASSERT_EQ(status, 0) << errors_.str();
+    EXPECT_NE(output_.str().find("\"query\":\"cat dog\",\"total\":0"), std::string::npos);
+    EXPECT_NE(output_.str().find("\"query\":\"cat || dog\",\"total\":2"), std::string::npos);
+    EXPECT_EQ(output_.str().find("\"query_type\":\"fuzzy\""), std::string::npos);
+}
+
 TEST_F(SearchCliTest, StreamsPhrasesAndContinuesAfterInvalidDistances) {
     std::istringstream input("«Кот А»\n\"cat\"/0\n\"cat\"/-1\ncat\n");
     const auto result = boolsearch::SearchCli{}.Run(files_.Path("index.bin").string(), input, output_, errors_,

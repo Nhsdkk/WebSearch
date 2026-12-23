@@ -16,10 +16,10 @@ namespace boolsearch {
 
 class BooleanSearch::Parser {
    public:
-    Parser(const indexing::Index& index, const StemIndex& stems, const JumpCatalog& catalog, const std::string& query,
-           MatchMode mode, bool allow_partial, SearchOptions options)
+    Parser(const indexing::Index& index, const WordFormIndex& forms, const JumpCatalog& catalog,
+           const std::string& query, MatchMode mode, bool allow_partial, SearchOptions options)
         : index_(index),
-          stems_(stems),
+          forms_(forms),
           catalog_(catalog),
           mode_(mode),
           options_(options),
@@ -76,7 +76,7 @@ class BooleanSearch::Parser {
     skipping::PostingView Lookup(const std::string& word) const;
 
     const indexing::Index& index_;
-    const StemIndex& stems_;
+    const WordFormIndex& forms_;
     const JumpCatalog& catalog_;
     MatchMode mode_;
     SearchOptions options_;

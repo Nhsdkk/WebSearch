@@ -1,0 +1,72 @@
+{
+  "updated_at": "2026-12-16T09:40:57.734824+00:00",
+  "corpus": "data/corpus.tsv",
+  "corpus_bytes": 1781261849,
+  "corpus_sha256": "130b67f96bafc29aeb7118fcae90d32654e70ed5a56f8cff35fce5c0ed12d5f7",
+  "statistics": {
+    "index_name": "corpus.bin",
+    "index_sha256": "c5cffe7e26b467f96c1057359a261e5a52dbc99651973ff4efe65d836fddf5c3",
+    "stem_terms": 437138,
+    "has_frequencies": true,
+    "has_coordinates": true,
+    "ranking": "tf-idf",
+    "compression": "vbyte",
+    "documents": 541056,
+    "terms": 1022110,
+    "index_bytes": 576482859,
+    "text_bytes": 1754988943,
+    "tokens": 132170381,
+    "postings": 91101407,
+    "positions": 132170381,
+    "average_positions_per_term": 129.31130798055003,
+    "average_positions_per_posting": 1.450805046293083,
+    "jump_stride": 24,
+    "has_saved_jumps": true,
+    "jump_section_bytes": 28760448,
+    "average_term_characters": 9.219546819813914,
+    "average_token_characters": 6.040856718117503,
+    "load_ms": 10838.721249999999,
+    "build_ms": 74326.364792,
+    "write_ms": 2238.220583,
+    "total_seconds": 76.564585375,
+    "ms_per_document": 0.1415095394469334,
+    "ms_per_kib": 0.04467386289624048,
+    "documents_per_second": 7066.661399000622,
+    "kib_per_second": 22384.453350779186
+  },
+  "indexes": [
+    {
+      "path": "data/corpus.bin",
+      "bytes": 576482859,
+      "sha256": "c5cffe7e26b467f96c1057359a261e5a52dbc99651973ff4efe65d836fddf5c3",
+      "metrics": "index-metrics.json"
+    },
+    {
+      "path": "data/corpus-v2-raw.bin",
+      "bytes": 1432650151,
+      "sha256": "9a36081b571e27bf9b190f33bb95c1f4f8b972f3e1a2977ee6e70d09e5988a5b",
+      "metrics": "compression-index-raw.json"
+    },
+    {
+      "path": "data/corpus-v2-vbyte.bin",
+      "bytes": 547722379,
+      "sha256": "1afbd60f0675d26fa7d6d5dc9312a0699d743668e3fee27148fc8a7b3e664294",
+      "metrics": "positional-index-metrics.json"
+    }
+  ],
+  "historical_data": "data/history/2026-11-29",
+  "historical_documents": 82889,
+  "quality_evaluation": {
+    "dataset": "data/relevance-judgments-v2.1.json",
+    "index_sha256": "c5cffe7e26b467f96c1057359a261e5a52dbc99651973ff4efe65d836fddf5c3",
+    "queries": 16,
+    "judged_pairs": 512,
+    "newly_reviewed": 401,
+    "carried_by_url_and_title": 111,
+    "metrics": "data/quality-metrics.json",
+    "order": "boolean_document_id",
+    "ground_truth": "assistant_diagnostic_judgments"
+  },
+  "verification": "reports/test-results/corpus-refresh/summary.json",
+  "notebook": "1.ipynb"
+}

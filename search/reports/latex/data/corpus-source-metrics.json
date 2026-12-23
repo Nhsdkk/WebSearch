@@ -1,0 +1,36 @@
+{
+  "documents": 541056,
+  "unique_urls": 541056,
+  "duplicate_url_records": 0,
+  "raw_html_sizes_available": false,
+  "sources": [
+    {
+      "documents": 138864,
+      "text_bytes": 574962092,
+      "text_characters": 315263685,
+      "tokens": 43489795,
+      "token_characters": 261373184,
+      "token_bytes": 518633738,
+      "host": "iz.ru",
+      "average_text_bytes": 4140.469034450974,
+      "average_text_characters": 2270.3053707224335,
+      "average_tokens_per_document": 313.1826463302224,
+      "average_token_characters": 6.009988872102064,
+      "raw_html_bytes": null
+    },
+    {
+      "documents": 402192,
+      "text_bytes": 1180026851,
+      "text_characters": 646766427,
+      "tokens": 88680586,
+      "token_characters": 537049150,
+      "token_bytes": 1063593011,
+      "host": "ria.ru",
+      "average_text_bytes": 2933.9888685006167,
+      "average_text_characters": 1608.1036594462346,
+      "average_tokens_per_document": 220.49316246966623,
+      "average_token_characters": 6.055994600667163,
+      "raw_html_bytes": null
+    }
+  ]
+}

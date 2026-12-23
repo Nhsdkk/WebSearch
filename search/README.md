@@ -1,5 +1,11 @@
 # Поисковая система: TF-IDF, цитаты, булевы запросы, прыжки и стемминг
 
+**[Руководство по запуску и устройству WebSearch](../docs/README.md)** · [Руководство в Word](../docs/WebSearch-guide.docx) · [Единый отчёт в PDF](reports/output/pdf/all-reports.pdf)
+
+Для первого запуска откройте [настройки CLion](../docs/README.md#part-03) или
+[сборку из исходников](../docs/README.md#part-04). В [примере с двумя статьями](../docs/README.md#part-07)
+можно проследить, как поисковик строит индекс и [вычисляет TF-IDF](../docs/README.md#part-18).
+
 Поисковый движок и HTTP-сервис написаны на C++20 с userver. Сервер загружает
 индекс BIDX при старте и обслуживает API и небольшой интерфейс на HTML/JavaScript.
 В форме «Индекс BIDX» можно выбрать файл и загрузить его для текущего запуска сервиса.
@@ -13,10 +19,119 @@
 В BIDX 2.1 сохраняются координаты, tf и контрольные точки для прыжков по спискам.
 По умолчанию используется gap + Variable Byte и шаг 24; для сравнения доступны
 `--compression raw32` и `--skip-stride N` (`0` сохраняет 2.0 без секции прыжков).
-Веб-поиск и CLI ранжируют выдачу по косинусному TF-IDF: слова через пробел
+По умолчанию веб-поиск и CLI ранжируют выдачу по косинусному TF-IDF. Слова через пробел
 означают частичное совпадение, явные булевы операторы — строгое условие.
 Старые BIDX 1.x загружаются с прежним булевым поиском и сообщением о необходимости
 перестроения для TF-IDF. После распаковки поиск работает с обычными массивами.
+
+## Исполняемые файлы
+
+В полной сборке каталог `bin/` содержит три программы.
+
+| Цель CMake | Назначение | Пример из каталога `search/` |
+|---|---|---|
+| `app` | Веб-сервис userver | `build/bin/app -c service/static_config.yaml` |
+| `cli` | Построение индекса, поиск и эксперименты по лабораторным работам | `build/bin/cli --help` |
+| `tests` | Все проверки GoogleTest | `build/bin/tests --gtest_filter='PhraseOracleTest.*'` |
+
+В старых журналах `boolean_index` соответствует `cli index`, `boolean_search` — `cli search`,
+`lemmatization_study` — `cli study`, а `search_service` — `app`.
+
+## Запуск лабораторных в CLion
+
+1. Откройте каталог `search/` как проект CLion. Включите локальный профиль CMake
+   `macos-userver` с каталогом сборки `build-clion-userver` и выполните **Reload CMake Project**.
+   [Настройка с нуля](../docs/README.md#part-04) нужна, если локального профиля ещё нет.
+2. Откройте **Run → Edit Configurations**. В [общих конфигурациях запуска](.run/)
+   уже указаны цель CMake, рабочий каталог `$PROJECT_DIR$`, аргументы и файл stdin для пакетного поиска.
+   Перед запуском CLion собирает выбранную цель.
+3. В группе **Labs - Demo** запустите **01 Demo index**, затем **02 Demo search**.
+   Первый профиль строит индекс по 541 056 статьям РИА Новости и «Известий» из `data/corpus.tsv`.
+   Он использует тот же выходной файл `build-clion-userver/lab-vbyte.bin`, что и IR 3.
+   Если этот индекс уже построен, можно сразу запускать **02 Demo search**.
+4. Для веб-демонстрации выберите **Search service**. Профиль открывает готовый `data/corpus.bin`,
+   измеряет токенизацию на `data/corpus.tsv` и подставляет в форму замеров запросы из `data/demo-queries.txt`.
+   Исходный индекс сохраняет контрольную сумму, с которой связаны оценки качества.
+
+### Демонстрация на новостях
+
+Запустите **02 Demo search** и введите в консоли **Run** запрос `«ледокол Якутия»` вместе с кавычками.
+Нажмите **Enter**. После строки JSON с результатами можно сразу ввести следующий запрос, например
+`«выставка Айвазовского» / 4`. Индекс загружается один раз. Чтобы завершить сеанс, нажмите **Stop**.
+В профиле включены лемматизация и прыжки. Слова через пробел допускают частичное совпадение,
+а кавычки и булевы операторы задают строгие условия.
+
+На корпусе из 541 056 статей эти запросы с лемматизацией дали 3 и 10 совпадений соответственно.
+Для запуска из терминала выполните команду в каталоге `search/`. Для выхода нажмите **Ctrl+D** на пустой строке.
+
+```sh
+./build-clion-userver/bin/cli search build-clion-userver/lab-vbyte.bin --syntax auto --mode lemma --jumps on
+```
+
+Если CLion отправляет запросы автоматически, откройте **Run → Edit Configurations → 02 Demo search**,
+снимите флажок **Redirect input from** и нажмите **Apply**.
+
+### Пакетная проверка
+
+Шесть запросов из [demo-queries.txt](data/demo-queries.txt) можно выполнить одной командой из `search/`.
+
+```sh
+./build-clion-userver/bin/cli search build-clion-userver/lab-vbyte.bin \
+    --syntax boolean --mode exact < data/demo-queries.txt
+```
+
+Числа ниже получены для строгого булева поиска без расширения словоформ (`--syntax boolean --mode exact`).
+В веб-интерфейсе по умолчанию включён стемминг, а запрос без операторов допускает частичные совпадения.
+
+| Запрос | Совпадений |
+|---|---:|
+| `уровень воды в Байкале` | 10 |
+| `«ледокол Якутия»` | 1 |
+| `«Луна-25» && «Чандраян-3»` | 4 |
+| `«северное сияние» && («на Камчатке» \|\| «в Мурманске»)` | 2 |
+| `«выставка Айвазовского» / 4` | 9 |
+| `«Кубок Гагарина» && Металлург && финал !СКА` | 6 |
+
+### Какие команды нужны по ТЗ
+
+Для ввода запросов и выдачи нужны веб-интерфейс и утилита с UTF-8, stdin и stdout.
+Один вызов `cli search` обрабатывает весь поток по одному запросу на строку.
+Отдельный исполняемый файл на каждую ЛР в задании не требуется. Другие команды позволяют
+повторить построение индекса и измерения без HTTP. Номера IR относятся к «Информационному поиску»,
+NLP — к ОТЕЯ. Добыча корпуса и робот (IR 1–2) выполняются в [ноутбуке](../1.ipynb) и
+[приложении Python](../main.py). Для них не нужна цель CMake.
+
+В группе **Labs - Corpus** исходные файлы читаются из `data/`, результаты `lab-*` пишутся
+в `build-clion-userver/`. Для экспериментов с готовым индексом нужен `data/corpus.bin`.
+Для токенизации и построения нужен `data/corpus.tsv`. Оба файла локальные.
+Если есть только TSV, создайте основной индекс один раз из каталога `search/`
+командой `build-clion-userver/bin/cli index data/corpus.tsv data/corpus.bin --compression vbyte --skip-stride 24`.
+Профили экспериментов сохраняют этот файл без изменений.
+
+| Конфигурация запуска | Команда и входные данные | Результат |
+|---|---|---|
+| IR 3 - Boolean and positional index | `index` по TSV, VByte, шаг 24 | `lab-vbyte.bin` с позициями и статистика JSON |
+| IR 4 - Boolean search | `search --syntax boolean --mode exact`, stdin из `queries.txt` | `lab-boolean.jsonl` |
+| IR 5 - Phrase search | `search --syntax boolean --mode lemma`, stdin из `positional-queries.txt` | `lab-phrases.jsonl` |
+| IR 6 - Raw32 index | `index` по тому же TSV, Raw32, шаг 24 | `lab-raw32.bin` и статистика JSON |
+| IR 6 - Compression benchmark | `compression`, 3 повтора по готовому индексу | Размеры и время обхода в четырёх группах частот |
+| IR 6 - Search Raw32 / IR 6 - Search VByte | Два запуска `search` на индексах из IR 3 и IR 6, stdin из `tfidf-queries.txt` | `lab-search-raw32.jsonl` и `lab-search-vbyte.jsonl` |
+| IR 7 - Jump benchmark | `jumps`, файлы `jump-train-queries.txt` и `jump-test-queries.txt`, 7 повторов | Подбор шага на первом пуле, контроль на втором, базовые замеры без прыжков |
+| IR 8 - TF-IDF search | `search --syntax auto --mode stem`, stdin из `tfidf-queries.txt` | `lab-tfidf.jsonl` с оценками и временем |
+| NLP 1 - Tokenization | `tokenize` по TSV, 3 повтора | Таблица для 1%, 10% и 100% корпуса |
+| NLP 2 - Zipf | `zipf` по готовому индексу | Модели в JSON и полная таблица `lab-zipf.tsv` |
+| NLP 3 - Exact, stem and lemma | `study` по `lemma-quality-queries.tsv` | Число совпадений, время и первые 20 DocId для каждого режима |
+| Interactive search | `search --syntax auto --mode lemma`, ввод с клавиатуры | JSON в консоли после каждой строки |
+
+Для сравнения сжатия **сначала** запустите обе сборки индекса, затем оба профиля поиска IR 6.
+Сравнивайте `total`, `results` и отдельно `elapsed_ms`. К моменту выполнения запроса
+координаты уже распакованы. Время декодирования и обхода блоков измеряет **Compression benchmark**.
+JSONL на полном корпусе может занимать сотни мегабайт. В консоли CLion будет путь к файлу.
+
+В **Labs - Tests** конфигурации **Unit tests** и **Integration tests** запускают `tests` с фильтрами
+GoogleTest. Для интеграционных проверок нужны включённые `SEARCH_BUILD_WEB`, `BUILD_TESTING` и
+`SEARCH_BUILD_INTEGRATION_TESTS`. [Скрипт воспроизведения](scripts/reproduce.sh) дополнительно
+сохраняет дампы всех семи команд на демонстрационном корпусе.
 
 ## Модули и классы
 
@@ -26,7 +141,7 @@
 search/
 ├── index/
 │   ├── include/             # индекс, токенизатор, читатель корпуса и замер токенизации
-│   ├── src/                 # реализация и CLI индексатора
+│   ├── src/                 # построение, загрузка и запись индекса
 │   └── CMakeLists.txt
 ├── boolean_search/
 │   ├── include/boolean_search/
@@ -39,6 +154,7 @@ search/
 ├── ranking/                 # include/src: TF-IDF, нормы векторов и упорядочение выдачи
 ├── analysis/                # include/src: частоты, оценка словоформ и замеры сжатия
 ├── common/                  # общий класс собственной сортировки слиянием
+├── cli/                     # команды index, search, study, tokenize, zipf, compression, jumps
 ├── service/
 │   ├── src/                 # компоненты userver и HTTP-обработчики
 │   ├── frontend/            # поиск, статистика и замеры
@@ -51,7 +167,7 @@ search/
 Индекс и булев поиск — отдельные библиотеки с разными пространствами имён.
 `search_index` (namespace `indexing`) работает с корпусом и двоичным индексом;
 `boolean_search_core` (namespace `boolsearch`) использует готовый `Index`.
-Индексатор связывается только с `search_index`: булев парсер ему не нужен.
+Команда `cli index` использует `search_index`. Библиотека индекса не зависит от парсера запросов.
 
 | Класс | Заголовок | Назначение |
 |---|---|---|
@@ -157,8 +273,38 @@ rg --files search/index search/boolean_search search/service search/tests \
 
 ## Быстрый запуск
 
-Из корня репозитория соберите сервис с демонстрационным индексом. Dockerfile
-использует официальный образ userver 3.2 для Linux x86-64.
+### Docker Compose
+
+Из корня репозитория запустите [сервис поиска](../compose.yaml). Робот и базы данных для поиска не нужны.
+
+```sh
+docker compose up --build --wait
+curl -fsS http://127.0.0.1:8081/api/stats | python3 -m json.tool
+```
+
+Откройте [страницу поиска](http://127.0.0.1:8081/). Флаг `--wait` дожидается ответа `/api/stats`.
+Для текущего полного корпуса проверьте `index_name = corpus.bin` и `documents = 541056`.
+
+- Compose подключает `search/data` к `/inputs` только для чтения. При старте сервис загружает
+  `/inputs/corpus.bin`. Для замера токенизации используется `/inputs/corpus.tsv`.
+- Если `corpus.bin` отсутствует, сервис открывает встроенные `data/demo.bin` и `data/demo.tsv` с пятью статьями.
+  Повреждённый или явно указанный отсутствующий индекс приводит к ошибке запуска.
+- Загруженный через форму индекс действует до перезапуска. После замены файла на диске выполните
+  `docker compose restart search`. Для изменения настроек повторите `docker compose up --wait`.
+
+Другой каталог данных задаётся на хосте через `SEARCH_DATA_DIR`. Пути `SEARCH_INDEX` и
+`TOKENIZER_CORPUS` указываются внутри контейнера. Например, для запуска демо на другом порту
+выполните следующую команду.
+
+```sh
+SEARCH_PORT=8082 SEARCH_INDEX=data/demo.bin docker compose up --wait
+```
+
+Журнал запуска доступен через `docker compose logs search`. Для остановки выполните `docker compose down`.
+
+### Docker без Compose
+
+Dockerfile использует официальный образ userver 3.2 для Linux x86-64.
 
 ```sh
 docker build --platform linux/amd64 -t websearch-userver search
@@ -186,21 +332,21 @@ cmake -S search -B search/build -DCMAKE_BUILD_TYPE=Release \
   -DSEARCH_BUILD_WEB=ON -DUSERVER_FEATURE_TESTSUITE=OFF
 cmake --build search/build --parallel
 cd search
-build/boolean_index data/demo.tsv data/demo.bin
-build/search_service -c service/static_config.yaml
+build/bin/cli index data/demo.tsv data/demo.bin
+build/bin/app -c service/static_config.yaml
 ```
 
 `SEARCH_ADDRESS`, `SEARCH_PORT` и `SEARCH_INDEX` задают адрес, порт и файл
 индекса. По умолчанию используются `127.0.0.1`, `8081` и `data/demo.bin`.
 `TOKENIZER_CORPUS` задаёт TSV для замера токенизации, по умолчанию `data/demo.tsv`.
-`boolean_index` сохраняет длительности, частоты и позиции в BIDX 2.0.
-`boolean_index CORPUS.tsv INDEX.bin --compression raw32|vbyte` выбирает формат блоков;
+`cli index` по умолчанию сохраняет длительности, частоты, позиции и прыжки в BIDX 2.1.
+`cli index CORPUS.tsv INDEX.bin --compression raw32|vbyte` выбирает формат блоков;
 по умолчанию используется `vbyte`.
 Статистика показывает число термов, среднюю длину терма, общее время индексации,
 мс/документ, мс/КиБ, документов/с и КиБ/с. КиБ равен 1024 байтам заголовков и
 статей. Для старого индекса время появляется после повторной индексации.
 По умолчанию `SEARCH_BUILD_WEB=AUTO`: при наличии userver CMake добавляет
-веб-сервис, иначе собирает индексатор и тесты ядра. Режим `ON` требует
+веб-сервис, иначе собирает CLI и тесты ядра. Режим `ON` требует
 установленный userver, а режим `OFF` всегда собирает только ядро.
 Если старый профиль CLion сохранил `SEARCH_BUILD_WEB=ON` в кэше, задайте
 `-DSEARCH_BUILD_WEB=AUTO` в настройках профиля CMake и перезагрузите проект.
@@ -230,7 +376,7 @@ TSV — только входной корпус; поисковый индек�
 .venv/bin/python search/tools/export_corpus.py \
   --env .env --host tbm-qa.digital --postgres-port 7432 \
   --output search/data/corpus.tsv
-search/build/boolean_index search/data/corpus.tsv search/data/corpus.bin \
+search/build/bin/cli index search/data/corpus.tsv search/data/corpus.bin \
   > search/data/index-metrics.json
 ```
 
@@ -259,7 +405,7 @@ search/build/boolean_index search/data/corpus.tsv search/data/corpus.bin \
 с заменой ё на е. В режиме `mode=exact` **ё и е различаются**, словоформы сохраняются.
 Незакрытые скобки, одинокие `&`/`|` и пропущенные операнды дают ошибку.
 Ограничения: 65 536 байтов запроса, 4096 лексем, 128 уровней скобок.
-Веб-поиск и CLI: без операторов кандидаты объединяются по ИЛИ, с операторами или кавычками
+В веб-поиске и в CLI с `--syntax auto` без операторов кандидаты объединяются по ИЛИ, с операторами или кавычками
 сохраняется строгая булева семантика. Сортировка — по убыванию косинусного TF-IDF,
 при равных оценках по DocId. `BooleanSearch::Search()` остаётся чистым булевым
 интерфейсом с упорядочением по DocId; ранжирование реализует `RankedSearch`.
@@ -300,7 +446,7 @@ search/build/boolean_index search/data/corpus.tsv search/data/corpus.bin \
 Ошибка загрузки сохраняет предыдущий индекс. Временный файл удаляется при
 успехе и при ошибке. После перезапуска используется `SEARCH_INDEX`.
 
-Лимит загрузки по умолчанию — 256 МиБ. Он задаётся полем `max_request_size`
+Лимит загрузки по умолчанию — 2 ГиБ. Он задаётся полем `max_request_size`
 для `handler-load-index` в `service/static_config.yaml`. Имя файла служит
 подписью в интерфейсе. Одновременно обрабатывается одна загрузка.
 Неверный BIDX возвращает HTTP 400, неподходящий тип содержимого — 415,
@@ -316,6 +462,11 @@ curl -H 'Content-Type: application/octet-stream' \
 ## Поиск из командной строки
 
 Утилита загружает индекс один раз и выполняет каждый запрос из stdin.
+Для IR 4 передайте `--syntax boolean`, чтобы пробел между словами означал И.
+Для IR 8 используется `--syntax auto` по умолчанию. Запрос `красный автомобиль` на демо
+вернёт один документ в строгом режиме и три в автоматическом. Явное `&&` строго в обоих режимах.
+Оба режима сохраняют ранжирование TF-IDF, если оно доступно.
+Флаг `--output FILE.jsonl` перенаправляет выдачу в файл. При ошибке запуска предыдущий дамп сохраняется.
 Каждая строка stdout — самостоятельный JSON-объект с `query`, `total`,
 `elapsed_ms`, `results` и `mode`. Список содержит все совпадения в порядке TF-IDF;
 каждый результат содержит `score`, ответ — `ranking` и `query_type` (`fuzzy`/`boolean`).
@@ -324,13 +475,14 @@ curl -H 'Content-Type: application/octet-stream' \
 строка без перевода строки.
 
 ```sh
-search/build-clion-userver/boolean_search search/data/corpus.bin \
+search/build-clion-userver/bin/cli search search/data/corpus.bin \
   < search/data/queries.txt > search/build-clion-userver/results.jsonl
 ```
 
 Дополнительный аргумент `--mode exact` включает поиск по исходной форме,
-`--mode stem` явно выбирает режим по умолчанию. HTTP принимает такой же
-параметр `mode=stem|exact`, а POST замера поиска — поле `"mode":"exact"`.
+`--mode stem` явно выбирает прежний режим по умолчанию.
+`--mode lemma` включает отдельный словарный лемматизатор, возвращающий начальные формы. HTTP принимает такой же
+параметр `mode=stem|lemma|exact`, а POST замера поиска — поле `"mode":"exact"`.
 Режим сохраняется в ссылках страниц и истории; размер страницы остаётся 50.
 `--jumps off` отключает переходы для проверки выдачи; `--jumps on` — значение по умолчанию.
 Успешная строка JSON содержит `jumps_enabled`. Этот параметр не меняет семантику запроса и TF-IDF.
@@ -347,8 +499,9 @@ search/build-clion-userver/boolean_search search/data/corpus.bin \
 ## Замеры
 
 Для замера поиска в теле POST `/api/benchmark` передайте JSON, например
-`{"queries":["руки !ноги","и"],"repetitions":10}`.
-Без `queries` используются строки файла `data/benchmark-queries.txt`. Допускается
+`{"queries":["«ледокол Якутия»","«выставка Айвазовского» / 4"],"repetitions":10}`.
+Без `queries` используется файл из `SEARCH_BENCHMARK_QUERIES`. В профиле CLion **Search service**
+выбран `data/demo-queries.txt`, при запуске без переменной — `data/benchmark-queries.txt`. Допускается
 до 20 запросов и от 1 до 100 повторений каждого. Перед замером каждый запрос
 выполняется один раз для прогрева. Ответ содержит число совпадений, минимум,
 среднее и максимум в миллисекундах. Измеряется вычисление результата, отдельно
@@ -362,7 +515,7 @@ search/build-clion-userver/boolean_search search/data/corpus.bin \
 ```sh
 cd search
 SEARCH_INDEX=data/corpus.bin TOKENIZER_CORPUS=data/corpus.tsv \
-  build-clion-userver/search_service -c service/static_config.yaml
+  build-clion-userver/bin/app -c service/static_config.yaml
 ```
 
 ```sh
@@ -394,11 +547,11 @@ curl -H 'Content-Type: application/json' -d '{"repetitions":3}' \
 
 Вариант «Словоформы: булева выборка» сравнивает exact/stem по фиксированной разметке
 из `SEARCH_QUALITY_DATASET` или `data/relevance-judgments-v2.1.json`. Файл содержит
-16 запросов, их намерения и 486 оценок top-20 пулов. Это диагностические оценки
+16 запросов, их намерения и 512 оценок текущих top-20 пулов. Это диагностические оценки
 ассистента; методика и ограничения указаны в отчёте. Возвращаются число
 совпадений, P@20, полнота в размеченном пуле и время каждого режима.
 Этот исторический набор оценивает булевы выборки в порядке DocId; примеры
-ранжирования TF-IDF и их отдельные оценки приведены в `reports/tfidf.md`.
+ранжирования TF-IDF и их отдельные оценки приведены в [главе о TF-IDF](reports/output/pdf/all-reports.pdf#page=45).
 По умолчанию — один прогрев и три измерения, допускается 1–100 повторений.
 
 ```sh
@@ -406,17 +559,30 @@ curl -H 'Content-Type: application/json' -d '{"repetitions":3}' \
   http://127.0.0.1:8081/api/benchmark/quality
 ```
 
-Разметка привязана к SHA-256 полного файла `data/corpus-v2.1.bin` (`corpus.bin` — его копия).
-Перенос исходных оценок проверен по неизменности данных и повторному совпадению top-20;
-протокол находится в отчёте о лемматизации. Для демоиндекса
-и других файлов GET возвращает `available:false`, POST — JSON-ошибку HTTP 400.
+Текущая разметка привязана к SHA-256 нового `data/corpus.bin` из 541 056 документов.
+401 новая пара запрос–документ оценена по текущим заголовкам и фрагментам, 111 прежних
+оценок перенесены по совпадению URL/заголовка; тела старых статей побайтово не сравнивались.
+Пулы находятся в `data/quality-pools.json`, фрагменты — в `data/quality-review-evidence.json`.
+Это диагностический набор с ограничениями, а не человеческий ground truth.
+Старую разметку нельзя переносить простой заменой SHA-256. Для демоиндекса
+и других файлов без подходящей разметки GET возвращает `available:false`, POST — JSON-ошибку HTTP 400.
 После нового построения меняется и время в BIDX, поэтому разметку нужно
 проверить и связать с новым файлом. Сервис не считает неразмеченные результаты
 нерелевантными. Исходный индекс 1.1 сохранён как `data/corpus-v1.1.bin`.
 
-Полные данные и команды построения SVG/PNG находятся в
-[отчёте по Ципфу](reports/zipf.md); Matplotlib нужен только для самостоятельной
-генерации этих фигур. Сам сервис и основной анализ написаны на C++.
+Таблицу частот из **NLP 2 - Zipf** и JSON из консоли можно использовать для построения
+графиков без веб-сервиса. Для повторения из каталога `search/` сохраните оба файла
+за один запуск CLI. Вторую команду выполните в окружении с `tools/requirements-analysis.txt`.
+
+```sh
+B=build-clion-userver
+"$B/bin/cli" zipf data/corpus.bin --table "$B/lab-zipf.tsv" > "$B/lab-zipf.json"
+python3 tools/plot_zipf.py "$B/lab-zipf.tsv" "$B/lab-zipf.json" "$B/lab-zipf"
+```
+
+Частоты и коэффициенты моделей рассчитывает C++. Matplotlib строит
+`lab-zipf.svg` и `lab-zipf.png`. Интерпретация приведена в
+[главе о законе Ципфа](reports/output/pdf/all-reports.pdf#page=21).
 
 ## Цитаты и прыжки: воспроизведение
 
@@ -426,13 +592,14 @@ curl -H 'Content-Type: application/json' -d '{"repetitions":3}' \
 В «Замерах» выберите «Прыжки по индексу»: таблица и график показывают зависимость
 времени и размера от шага. Результат замера не меняет загруженный файл.
 
+Запустите сервис с готовым индексом из каталога `search/`.
+
 ```sh
-cd search
-build-clion-userver/boolean_index data/corpus.tsv data/corpus-v2.1.bin --skip-stride 24
+SEARCH_INDEX=data/corpus.bin TOKENIZER_CORPUS=data/corpus.tsv build-clion-userver/bin/app -c service/static_config.yaml
 ```
 
-Затем запустите сервис с `SEARCH_INDEX=data/corpus-v2.1.bin` или загрузите именно этот
-файл через форму. Скрипт цитат проверяет совпадение SHA-256 CLI-файла и активного индекса API.
+Скрипт цитат по умолчанию использует `data/corpus.bin` и проверяет совпадение SHA-256
+с активным индексом API. Для другого файла передайте его путь через `--index`.
 В другом окне терминала из `search/`:
 
 ```sh
@@ -444,9 +611,17 @@ build-analysis/bin/python tools/plot_jumps.py
 Для построения графиков нужна Matplotlib из `tools/requirements-analysis.txt`.
 Python сохраняет ответы C++ и рисует графики; поиск и выбор шага выполняет C++.
 Скрипт цитат дополнительно сверяет восемь запросов независимым проходом исходного TSV.
-Старые двоичные индексы `corpus-v1.2.bin` и `corpus-v2-vbyte.bin` сохранены для совместимости.
+Старый корпус сохранён в `corpus-82889*.bin`, а также в `corpus-v1.1.bin` и `corpus-v1.2.bin`.
+Вариант нового корпуса без секции прыжков хранится в `corpus-v2-vbyte.bin`.
 
-## Проверки и отчёты
+## Проверки и отчёт
+
+Подготовлены [единый отчёт в PDF](reports/output/pdf/all-reports.pdf) и
+[исходники LaTeX с инструкциями](reports/latex/README.md).
+Полный воспроизводимый прогон в чистых каталогах запускает `bash search/scripts/reproduce.sh`
+из корня проекта. Платформенные зависимости и проверенная команда для macOS описаны в приложении.
+Скрипт сохраняет журналы, JUnit XML, `test-cases.tsv` и `summary.json` локально
+в `search/build-submission/<запуск>/results/`. Git игнорирует эти файлы.
 
 Пользовательские сценарии выделены в [модуль интеграционных тестов](integration_tests/README.md).
 Он запускает настоящие индексатор, поисковый CLI и userver, проверяет независимые
@@ -460,8 +635,8 @@ ctest --test-dir search/build-clion-userver -LE integration --output-on-failure
 ```
 
 Параметр `SEARCH_BUILD_INTEGRATION_TESTS` включён по умолчанию при сборке сервиса
-и выключен в core-only профиле. Новый набор доступен в CLion как обычные GoogleTest-цели.
-Описание покрытия, эталоны и свежие журналы: [отчёт интеграционного тестирования](reports/integration-tests.md).
+и выключен в core-only профиле. Все проверки доступны в CLion через одну цель `tests`.
+Описание покрытия, эталоны и свежие журналы: [глава об интеграционных тестах](reports/output/pdf/all-reports.pdf#page=53).
 
 Тесты написаны на GoogleTest и автоматически регистрируются в CTest.
 Для локальной сборки тестов нужны установленный GoogleTest (`brew install googletest` на macOS)
@@ -485,14 +660,14 @@ docker run --rm --platform linux/amd64 --entrypoint ctest \
 
 Тесты проверяют формат BIDX, булеву семантику на независимом эталоне,
 пагинацию, статистику, замеры и обработку ошибок. HTTP-тесты запускают
-`boolean_index` и `search_service` на тестовом корпусе и отправляют запросы
+`cli index` и `app` на тестовом корпусе и отправляют запросы
 через временный Unix-сокет. Тесты экспортёра вызывают его Python-функции
 в отдельном процессе без подключения к базе.
 Тесты CLI передают потоки в `SearchCli::Run`. Тесты хранилища проверяют замену
 индекса, сохранение старого снимка у читателя и обработку ошибочных загрузок.
 Тесты `CorpusReader` и `TokenizationBenchmark` проверяют TSV, размеры префиксов,
 счётчики, средние, формулы и пустой или повреждённый вход. Временных порогов нет.
-Планы, обоснование сценариев и приложенные результаты находятся в отчётах.
+Планы, обоснование сценариев и приложенные результаты приведены в [едином отчёте](reports/output/pdf/all-reports.pdf).
 
 - [ЛР1 — Токенизация](reports/tokenizer.md) — правила, состав корпуса, нормализация и измеренная скорость.
 - [ЛР3 — Булев индекс](reports/indexer.md) — представление, сортировка, замеры и рост корпуса.
@@ -501,9 +676,11 @@ docker run --rm --platform linux/amd64 --entrypoint ctest \
 - [Стемминг](reports/stemming.md) — поиск словоформ и оценка улучшений/ухудшений качества.
 - [Спецификация BIDX](FORMAT.md) — побайтовое описание формата.
 
-В `1.ipynb` добавлен раздел ЛР1 со средней длиной токена в символах и байтах
-UTF-8 на том же корпусе. Его можно пересчитать без запуска старых ячеек,
-обращающихся к базе:
+Корневой [1.ipynb](../1.ipynb) содержит выполненный анализ текущего корпуса:
+источники, длины токенов, время, индексы, Ципф, сжатие, прыжки и поиск.
+Он использует локальные JSON и рисунки, без базы данных и интернета.
+Исторический notebook сохранён в `notebooks/history/lr1-2026-11-06.ipynb`.
+Независимые счётчики можно пересчитать:
 
 ```sh
 python3 search/tools/token_statistics.py search/data/corpus.tsv \
@@ -511,10 +688,47 @@ python3 search/tools/token_statistics.py search/data/corpus.tsv \
   --output search/data/lr1-token-metrics.json
 ```
 
-Подготовленный 6 ноября 2026 года индекс содержит 82 889 документов и 512 740
-термов. Исходные измерения приложены к соответствующим отчётам.
+Индекс от 16 декабря 2026 года содержит **541 056 документов, 1 022 110 термов
+и 132 170 381 позицию**. Основной BIDX 2.1 с VByte и шагом 24 занимает
+576 482 859 байтов (549,78 МиБ) и хранится в `data/corpus.bin`.
+SHA-256, варианты хранения и результаты приведены в
+[отчёте об обновлении](reports/corpus-refresh.md) и `data/corpus-manifest.json`.
+Замеры прежнего корпуса сохранены отдельно в `data/history/2026-11-29`.
+
+После запуска сервиса с `SEARCH_INDEX=data/corpus.bin TOKENIZER_CORPUS=data/corpus.tsv`
+из каталога `search/` обновить измерения можно так:
+
+```sh
+python3 tools/token_statistics.py data/corpus.tsv --index-metrics data/index-metrics.json \
+  --output data/lr1-token-metrics.json
+python3 tools/token_statistics.py data/corpus.tsv --profile-alphabet --output data/tokenizer-profile.json
+python3 tools/run_compression_study.py --base-url http://127.0.0.1:8081 \
+  --raw data/corpus-v2-raw.bin --compressed data/corpus.bin --output data/compression-metrics.json
+python3 tools/run_jump_study.py --base-url http://127.0.0.1:8081
+python3 tools/run_positional_study.py --base-url http://127.0.0.1:8081 --index data/corpus.bin
+```
+
+Графики строятся отдельными `plot_zipf.py`, `plot_compression.py`, `plot_jumps.py`.
+Поиск, токенизация, Ципф и качество доступны через описанные выше API и веб-интерфейс.
+После сохранения новых измерений notebook выполняется обычной командой Run All в Jupyter.
+Измеряемые запуски следует выполнять последовательно.
 
 Формат содержит major/minor-версию и каталог секций с 64-битными смещениями;
 добавление позиций или частот возможно отдельными секциями. В текущей реализации
 индекс и промежуточные массивы находятся в памяти. Контрольной суммы нет;
 проверяются структура, границы, сортировка и идентификаторы.
+
+
+## Словарная лемматизация
+
+Модуль [lemmatization](lemmatization/README.md) использует локальные данные UniMorph и собственные
+C++ сортировку и двоичный поиск. Примеры: `машиной → машина`, `людьми → человек`, `шёл → идти`.
+В форме поиска нужно включить словоформы и выбрать «Лемматизация»; значение `mode=lemma`
+сохраняется в URL и пагинации. Цитаты, отрицания, TF-IDF и прыжки используют тот же режим.
+BIDX остаётся совместимым; производные списки лемм готовятся при загрузке снимка.
+
+Для оценки качества лемматизации: `GET /api/benchmark/quality?mode=lemma`,
+`POST /api/benchmark/quality` с `{"mode":"lemma","repetitions":3}`.
+Набор `data/lemma-relevance-judgments.json` привязан к индексу и версии словаря;
+путь настраивается через `SEARCH_LEMMA_QUALITY_DATASET`. Неполная разметка отклоняется.
+Данные, методика, улучшения и регрессии приведены в [главе о лемматизации](reports/output/pdf/all-reports.pdf#page=29).

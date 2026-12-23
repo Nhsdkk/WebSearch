@@ -20,7 +20,7 @@ std::filesystem::path CorpusFixture::Build(Workspace& workspace, const std::stri
     const auto source = CopyTo(workspace, name + ".tsv");
     const auto path = workspace.Path(name);
     const auto result = ProcessRunner::Execute(workspace, name + "-indexer",
-                                               {SEARCH_INDEXER_EXECUTABLE, source.string(), path.string(),
+                                               {SEARCH_CLI_EXECUTABLE, "index", source.string(), path.string(),
                                                 "--compression", encoding, "--skip-stride", std::to_string(stride)});
     if (result.exit_code != 0 || !result.errors.empty()) {
         throw std::runtime_error("Indexer failed: " + result.errors);
@@ -36,8 +36,8 @@ std::filesystem::path CorpusFixture::Pagination(Workspace& workspace, std::size_
     }
     const auto source = workspace.Write("pages.tsv", corpus);
     const auto path = workspace.Path("pages.bin");
-    const auto result =
-        ProcessRunner::Execute(workspace, "pages-indexer", {SEARCH_INDEXER_EXECUTABLE, source.string(), path.string()});
+    const auto result = ProcessRunner::Execute(workspace, "pages-indexer",
+                                               {SEARCH_CLI_EXECUTABLE, "index", source.string(), path.string()});
     if (result.exit_code != 0) {
         throw std::runtime_error(result.errors);
     }

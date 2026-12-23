@@ -1,4 +1,0 @@
-PASS modes persist in search, history and real pagination links
-PASS tokenizer and quality controls load settings and render distinct result tables
-PASS replacement resets results and ignores old responses; failed uploads preserve state
-PASS logarithmic chart refreshes with its snapshot and ignores a stale chart response

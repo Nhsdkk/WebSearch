@@ -1,0 +1,131 @@
+{
+  "corpus_sha256": "130b67f96bafc29aeb7118fcae90d32654e70ed5a56f8cff35fce5c0ed12d5f7",
+  "overall": {
+    "documents": 541056,
+    "unique_urls": 541056,
+    "repeated_title_body_pairs": 373,
+    "text_bytes": 1754988943,
+    "mean_bytes": 3243.6364128666905,
+    "median_bytes": 2348.0,
+    "title_bytes": 60481442,
+    "body_bytes": 1694507501,
+    "text_characters": 962030112,
+    "postings": 91101407,
+    "tokens": 132170381,
+    "token_characters": 798422334,
+    "token_bytes": 1582226749,
+    "terms": 1022110,
+    "term_characters": 9423391,
+    "case_sensitive_terms": 1185911,
+    "terms_without_yo": 1016913
+  },
+  "sources": {
+    "ria.ru": {
+      "documents": 402192,
+      "unique_urls": 402192,
+      "repeated_title_body_pairs": 354,
+      "text_bytes": 1180026851,
+      "mean_bytes": 2933.9888685006167,
+      "median_bytes": 2303.0,
+      "title_bytes": 46993300,
+      "body_bytes": 1133033551,
+      "text_characters": 646766427,
+      "postings": 61330765,
+      "tokens": 88680586,
+      "token_characters": 537049150,
+      "token_bytes": 1063593011
+    },
+    "iz.ru": {
+      "documents": 138864,
+      "unique_urls": 138864,
+      "repeated_title_body_pairs": 19,
+      "text_bytes": 574962092,
+      "mean_bytes": 4140.469034450974,
+      "median_bytes": 2537.0,
+      "title_bytes": 13488142,
+      "body_bytes": 561473950,
+      "text_characters": 315263685,
+      "postings": 29770642,
+      "tokens": 43489795,
+      "token_characters": 261373184,
+      "token_bytes": 518633738
+    }
+  },
+  "tsv_bytes": 1781261849,
+  "variants": {
+    "ascii": {
+      "tokens": 5299711,
+      "code_points": 14617919
+    },
+    "current": {
+      "tokens": 132170381,
+      "code_points": 798422334
+    },
+    "unicode_alnum": {
+      "tokens": 132168465,
+      "code_points": 798428974
+    }
+  },
+  "excluded": [
+    {
+      "character": "ü",
+      "code_point": "U+00FC",
+      "count": 510
+    },
+    {
+      "character": "é",
+      "code_point": "U+00E9",
+      "count": 476
+    },
+    {
+      "character": "і",
+      "code_point": "U+0456",
+      "count": 390
+    },
+    {
+      "character": "ا",
+      "code_point": "U+0627",
+      "count": 234
+    },
+    {
+      "character": "ı",
+      "code_point": "U+0131",
+      "count": 199
+    },
+    {
+      "character": "í",
+      "code_point": "U+00ED",
+      "count": 168
+    },
+    {
+      "character": "ó",
+      "code_point": "U+00F3",
+      "count": 166
+    },
+    {
+      "character": "ي",
+      "code_point": "U+064A",
+      "count": 152
+    },
+    {
+      "character": "ر",
+      "code_point": "U+0631",
+      "count": 129
+    },
+    {
+      "character": "ä",
+      "code_point": "U+00E4",
+      "count": 125
+    },
+    {
+      "character": "م",
+      "code_point": "U+0645",
+      "count": 122
+    },
+    {
+      "character": "ö",
+      "code_point": "U+00F6",
+      "count": 120
+    }
+  ]
+}

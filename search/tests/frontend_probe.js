@@ -29,7 +29,7 @@ const deferred = () => {
   const promise = new Promise((done) => {resolve=done;});
   return {promise, resolve};
 };
-const stats = {index_name:'new.bin', documents:3, terms:4, stem_terms:3, tokens:7, index_bytes:500,
+const stats = {index_name:'new.bin', documents:3, terms:4, stem_terms:3, lemma_terms:4, tokens:7, index_bytes:500,
   text_bytes:100, average_term_characters:4, average_token_characters:3, load_ms:1,
   total_seconds:1, ms_per_document:1, ms_per_kib:1, documents_per_second:1, kib_per_second:1};
 const model = {c:12,q:0,s:1,log10_rmse:0};
@@ -43,6 +43,7 @@ function harness(search, fetcher) {
     return elements.get(id);
   };
   el('word-forms').checked = true;
+  el('morphology-mode').value = 'stem';
   el('benchmark-kind').value = 'search';
   el('benchmark-mode').value = 'stem';
   const location = {search};
@@ -60,7 +61,7 @@ function harness(search, fetcher) {
       if (path === '/api/benchmark/tokenizer' && options.method !== 'POST') {
         return reply({corpus:'demo.tsv',repetitions:3,max_repetitions:10});
       }
-      if (path === '/api/benchmark/quality' && options.method !== 'POST') {
+      if (path.startsWith('/api/benchmark/quality') && options.method !== 'POST') {
         return reply({available:true,index_name:'new.bin',query_count:16,repetitions:3,max_repetitions:100});
       }
       if (path === '/api/benchmark/compression' && options.method !== 'POST') {
@@ -97,6 +98,11 @@ function harness(search, fetcher) {
   await tick();
   assert.equal(new URLSearchParams(search.location.search).get('mode'),'stem');
   assert.equal(new URLSearchParams(search.location.search).get('page'),'1');
+  search.el('morphology-mode').value='lemma';
+  search.el('morphology-mode').listeners.change();
+  await tick();
+  assert.equal(new URLSearchParams(search.location.search).get('mode'),'lemma');
+  assert.equal(new URL(search.el('next').href,'http://localhost').searchParams.get('mode'),'lemma');
   console.log('PASS ranked scores and modes persist in search, history and real pagination links');
 
   const benchmark = harness('?view=benchmark',(path,options)=>{
@@ -109,8 +115,9 @@ function harness(search, fetcher) {
     }
     if (path === '/api/benchmark/quality') {
       const result={total:3,p_at20:0.1,pool_recall_at20:1,mean_ms:1};
-      return reply({index_name:'new.bin',queries:[{query:'машина',intent:'Vehicles',exact:result,stem:result}],
-        macro:{exact_p_at20:0.1,stem_p_at20:0.1}});
+      const mode=JSON.parse(options.body).mode;
+      return reply({index_name:'new.bin',mode,queries:[{query:'машина',intent:'Vehicles',exact:result,[mode]:result}],
+        macro:{exact_p_at20:0.1,[mode+'_p_at20']:0.1}});
     }
     if (path === '/api/benchmark/compression') {
       assert.deepEqual(JSON.parse(options.body),{repetitions:3});
@@ -141,6 +148,12 @@ function harness(search, fetcher) {
   await benchmark.el('benchmark-form').listeners.submit(event);
   assert.equal(benchmark.el('measurements').children.length,1);
   assert.match(benchmark.el('benchmark-status').textContent,/размеченному пулу/);
+  benchmark.el('benchmark-mode').value='lemma';
+  await benchmark.el('benchmark-mode').listeners.change();
+  await benchmark.el('benchmark-form').listeners.submit(event);
+  assert.equal(benchmark.el('measurements').children.length,1);
+  assert.match(benchmark.el('benchmark-status').textContent,/0,1/);
+  benchmark.el('benchmark-mode').value='stem';
   benchmark.el('benchmark-kind').value='compression';
   await benchmark.el('benchmark-kind').listeners.change();
   assert.equal(benchmark.el('benchmark-queries').required,false);
@@ -177,7 +190,7 @@ function harness(search, fetcher) {
   oldSearch.resolve(reply({results:[{title:'old',url:'https://old.test'}]}));
   oldBenchmark.resolve(reply({queries:[]}));
   await running;await tick();
-  assert.equal(upload.el('stats').children.length,19);
+  assert.equal(upload.el('stats').children.length,20);
   assert.equal(upload.el('results').children.length,0);
   assert.equal(upload.el('measurements').children.length,0);
   assert.equal(upload.el('jump-chart').children.length,0);

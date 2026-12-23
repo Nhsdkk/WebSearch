@@ -21,6 +21,7 @@
 #include <vector>
 
 #include "index.hpp"
+#include "russian_lemmatizer.hpp"
 #include "search_index.hpp"
 #include "tokenization_benchmark.hpp"
 
@@ -247,6 +248,9 @@ ValueBuilder IndexHandler::Statistics(const IndexSnapshot& snapshot) {
     body["index_name"] = snapshot.name();
     body["index_sha256"] = snapshot.sha256();
     body["stem_terms"] = snapshot.engine().stem_count();
+    body["lemma_dictionary_fingerprint"] = std::string(lemmatization::RussianLemmatizer::DictionaryFingerprint());
+    body["lemma_dictionary_forms"] = lemmatization::RussianLemmatizer::DictionarySize();
+    body["lemma_terms"] = snapshot.engine().lemma_count();
     body["has_frequencies"] = snapshot.index().frequencies().has_value();
     body["has_coordinates"] = index.has_coordinates();
     body["ranking"] = index.has_coordinates() ? "tf-idf" : "unavailable";

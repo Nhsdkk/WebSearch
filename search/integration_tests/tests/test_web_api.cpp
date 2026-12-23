@@ -52,7 +52,8 @@ class WebApiTest : public ::testing::Test {
         corpus += "Велосипед\thttps://example.test/55\tсиний велосипед\n";
         const auto input = files_.Write("corpus.tsv", corpus);
         const auto index = files_.Path("corpus.bin");
-        TestProcess indexer({SEARCH_INDEXER_EXECUTABLE, input.string(), index.string()}, files_.Path("indexer.log"));
+        TestProcess indexer({SEARCH_CLI_EXECUTABLE, "index", input.string(), index.string()},
+                            files_.Path("indexer.log"));
         ASSERT_EQ(indexer.WaitFor(5s), 0) << files_.Read("indexer.log");
 
         const std::string source = SEARCH_SOURCE_DIR;
@@ -68,6 +69,8 @@ class WebApiTest : public ::testing::Test {
         search_index.Remove("index-path#env");
         search_index.Remove("index-path#fallback");
         search_index["index-path"] = index.string();
+        search_index.Remove("benchmark-queries-path#env");
+        search_index.Remove("benchmark-queries-path#fallback");
         search_index.Remove("tokenizer-corpus-path#env");
         search_index.Remove("tokenizer-corpus-path#fallback");
         search_index["tokenizer-corpus-path"] = input.string();
@@ -316,7 +319,7 @@ TEST_F(WebApiTest, UploadSwitchesSearchStatisticsAndBenchmarks) {
     const auto corpus = files_.Write("replacement.tsv",
                                      "Новая машина\thttps://example.test/new\tмашина\n"
                                      "Новый велосипед\thttps://example.test/bike\tвелосипед\n");
-    TestProcess indexer({SEARCH_INDEXER_EXECUTABLE, corpus.string(), files_.Path("replacement.bin").string()},
+    TestProcess indexer({SEARCH_CLI_EXECUTABLE, "index", corpus.string(), files_.Path("replacement.bin").string()},
                         files_.Path("replacement.log"));
     ASSERT_EQ(indexer.WaitFor(5s), 0) << files_.Read("replacement.log");
     const auto bytes = files_.Read("replacement.bin");
@@ -362,7 +365,7 @@ TEST_F(WebApiTest, AcceptsIndexWithoutTimings) {
     }
     const auto input = files_.Write("untimed.tsv", corpus);
     const auto path = files_.Path("untimed-source.bin");
-    TestProcess indexer({SEARCH_INDEXER_EXECUTABLE, input.string(), path.string()}, files_.Path("untimed.log"));
+    TestProcess indexer({SEARCH_CLI_EXECUTABLE, "index", input.string(), path.string()}, files_.Path("untimed.log"));
     ASSERT_EQ(indexer.WaitFor(5s), 0) << files_.Read("untimed.log");
     const auto source = indexing::IndexLoader{}.Load(path.string());
     auto statistics = source.statistics();
@@ -419,7 +422,7 @@ TEST_F(WebApiTest, SearchesQuotedAndOrderedProximityOperandsWithBooleanFilters) 
                                      "Игра\thttps://test/1\tчто мы где же когда квн\n"
                                      "Игра\thttps://test/2\tчто где когда друзья\n");
     TestProcess indexer(
-        {SEARCH_INDEXER_EXECUTABLE, corpus.string(), files_.Path("phrases.bin").string(), "--skip-stride", "1"},
+        {SEARCH_CLI_EXECUTABLE, "index", corpus.string(), files_.Path("phrases.bin").string(), "--skip-stride", "1"},
         files_.Path("phrases.log"));
     ASSERT_EQ(indexer.WaitFor(5s), 0);
     ASSERT_EQ(http_.Upload(files_.Read("phrases.bin"), "phrases.bin").status, 200);
@@ -479,7 +482,7 @@ TEST_F(WebApiTest, ExposesRankedCollectionFrequenciesAndDownloads) {
 
 TEST_F(WebApiTest, SearchesAndBenchmarksSelectedWordFormMode) {
     const auto path = files_.Write("forms.tsv", "Forms\thttps://example.test/forms\tмашины\n");
-    TestProcess indexer({SEARCH_INDEXER_EXECUTABLE, path.string(), files_.Path("forms.bin").string()},
+    TestProcess indexer({SEARCH_CLI_EXECUTABLE, "index", path.string(), files_.Path("forms.bin").string()},
                         files_.Path("forms.log"));
     ASSERT_EQ(indexer.WaitFor(5s), 0);
     ASSERT_EQ(http_.Upload(files_.Read("forms.bin")).status, 200);

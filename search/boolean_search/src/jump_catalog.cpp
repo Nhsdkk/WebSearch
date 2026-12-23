@@ -5,7 +5,8 @@
 
 namespace boolsearch {
 
-JumpCatalog::JumpCatalog(const indexing::Index& index, const StemIndex& stems, std::uint32_t stride)
+JumpCatalog::JumpCatalog(const indexing::Index& index, const StemIndex& stems, std::uint32_t stride,
+                         const WordFormIndex* lemmas)
     : index_(index),
       stride_(stride == 0 ? (index.skips() ? index.skips()->stride : skipping::SkipTable::kDefaultStride) : stride) {
     borrowed_ = index.skips() && index.skips()->stride == stride_;
@@ -13,6 +14,12 @@ JumpCatalog::JumpCatalog(const indexing::Index& index, const StemIndex& stems, s
         terms_.reserve(index.terms().size());
         for (const auto& term : index.terms()) {
             terms_.emplace_back(term.postings, term.coordinates.frequencies, stride_);
+        }
+    }
+    if (lemmas) {
+        lemmas_.reserve(lemmas->size());
+        for (const auto& lemma : lemmas->entries()) {
+            lemmas_.emplace_back(lemma.postings, lemma.frequencies, stride_);
         }
     }
     stems_.reserve(stems.size());

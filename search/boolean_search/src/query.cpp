@@ -12,7 +12,8 @@ using indexing::DocId;
 using indexing::DocList;
 using indexing::Index;
 
-BooleanSearch::BooleanSearch(const Index& index) : index_(index), stems_(index), jumps_(index, stems_) {}
+BooleanSearch::BooleanSearch(const Index& index)
+    : index_(index), stems_(index), lemmas_(index, MatchMode::kLemma), jumps_(index, stems_, 0, &lemmas_) {}
 
 DocList BooleanSearch::Search(const std::string& query, MatchMode mode, SearchOptions options) const {
     return Evaluate(query, mode, false, options).documents;
@@ -21,7 +22,7 @@ DocList BooleanSearch::Search(const std::string& query, MatchMode mode, SearchOp
 BooleanSearch::Evaluation BooleanSearch::Evaluate(const std::string& query, MatchMode mode, bool allow_partial,
                                                   SearchOptions options) const {
     const auto& catalog = options.catalog ? *options.catalog : jumps_;
-    return Parser(index_, stems_, catalog, query, mode, allow_partial, options).Run();
+    return Parser(index_, forms(mode), catalog, query, mode, allow_partial, options).Run();
 }
 
 DocList BooleanSearch::Unite(const DocList& a, const DocList& b) {

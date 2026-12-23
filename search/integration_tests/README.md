@@ -1,6 +1,6 @@
 # Интеграционные тесты поисковика
 
-Модуль запускает настоящие `boolean_index`, `boolean_search` и `search_service`.
+Модуль запускает команды `cli index`, `cli search`, `cli study` и веб-сервис `app`.
 Новые бизнес-сценарии проверяют продукт через stdin/stdout и HTTP. Ожидаемые ответы
 не вычисляются вызовами классов поискового движка.
 Перенесённые `WebApiTest.*` сохраняют прежние 19 проверок HTTP-контракта.
@@ -32,8 +32,9 @@ ctest --test-dir search/build-clion-userver -L integration --parallel 4 --output
 ```
 
 Сохраняйте установленный в CLion `CMAKE_PREFIX_PATH` для userver. В существующем
-нативном профиле достаточно перезагрузить CMake: новые GoogleTest-цели появятся автоматически.
-Цели: `test_cli_workflows`, `test_http_workflows`, `test_web_api`.
+нативном профиле перезагрузите CMake и выберите общую цель `tests`. Она также собирает `cli` и `app`.
+Для запуска одной группы напрямую используйте
+`search/build-clion-userver/bin/tests --gtest_filter='CliWorkflowTest.*'`.
 Все пути к программам и фикстурам передаются из CMake; рабочий каталог теста не влияет на запуск.
 
 Выбор отдельных групп:
@@ -45,7 +46,7 @@ ctest --test-dir search/build-clion-userver -LE integration --output-on-failure
 ```
 
 Для core-only сборки интеграционные тесты по умолчанию отключены. Явное включение
-без `search_service` вызывает ошибку CMake. Их можно отключить и в нативном профиле:
+без `app` вызывает ошибку CMake. Их можно отключить и в нативном профиле:
 `-DSEARCH_BUILD_INTEGRATION_TESTS=OFF`. Общий `BUILD_TESTING=OFF` отключает все тестовые цели.
 
 ## Независимые эталоны
@@ -99,4 +100,4 @@ stdout/stderr и журнал HTTP. Unix-сокеты не копируются.
 HTTP-запросы используют обычный лимит URL userver; ограничение строки CLI в 64 КиБ
 проверяется через stdin. Для HTTP также проверяется предел вложенности выражения.
 
-[Отчёт лабораторной работы](../reports/integration-tests.md).
+[Интеграционные тесты в отчёте](../reports/output/pdf/all-reports.pdf#page=53).

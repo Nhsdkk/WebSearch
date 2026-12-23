@@ -30,7 +30,7 @@ class PositionalStudy:
             return json.load(response)
 
     def Dump(self, queries: list[str], mode: str, jumps: bool):
-        completed = subprocess.run([str(self.cli), str(self.index), "--mode", mode,
+        completed = subprocess.run([str(self.cli), "search", str(self.index), "--mode", mode,
                                     "--jumps", "on" if jumps else "off"],
                                    input=("\n".join(queries) + "\n").encode(), capture_output=True, check=True)
         records = [json.loads(line) for line in completed.stdout.split(b"\n") if line]
@@ -130,12 +130,12 @@ class PositionalStudy:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url", default="http://127.0.0.1:8081")
-    parser.add_argument("--cli", type=Path, default=Path("build-clion-userver/boolean_search"))
-    parser.add_argument("--index", type=Path, default=Path("data/corpus-v2.1.bin"))
+    parser.add_argument("--cli", type=Path, default=Path("build-clion-userver/bin/cli"))
+    parser.add_argument("--index", type=Path, default=Path("data/corpus.bin"))
     parser.add_argument("--queries", type=Path, default=Path("data/positional-queries.txt"))
     parser.add_argument("--corpus", type=Path, default=Path("data/corpus.tsv"))
     parser.add_argument("--output", type=Path, default=Path("data/positional-search-metrics.json"))
-    parser.add_argument("--dumps", type=Path, default=Path("reports/test-results"))
+    parser.add_argument("--dumps", type=Path, default=Path("reports/test-results/corpus-refresh"))
     args = parser.parse_args()
     PositionalStudy(args.base_url, args.cli, args.index).Run(args.queries, args.corpus, args.output, args.dumps)
 

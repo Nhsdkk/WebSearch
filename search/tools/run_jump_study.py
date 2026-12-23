@@ -14,11 +14,19 @@ class JumpStudy:
         self.base_url = base_url.rstrip("/")
 
     def Run(self, output: Path, repetitions: int, batch_size: int, mode: str) -> None:
+        with urlopen(self.base_url + "/api/stats", timeout=60) as response:
+            statistics = json.load(response)
         options = {"repetitions": repetitions, "batch_size": batch_size, "mode": mode}
         request = Request(self.base_url + "/api/benchmark/jumps", data=json.dumps(options).encode(),
                           headers={"Content-Type": "application/json"})
         with urlopen(request, timeout=600) as response:
             report = json.load(response)
+        if report["index_sha256"] != statistics["index_sha256"]:
+            raise ValueError("The active index changed during the jump study")
+        report["documents"] = statistics["documents"]
+        report["terms"] = statistics["terms"]
+        report["tokens"] = statistics["tokens"]
+        report["active_stride"] = statistics["jump_stride"]
         report["environment"] = {"platform": platform.platform(), "machine": platform.machine(),
                                   "build": "RelWithDebInfo", "measured_at": datetime.now(timezone.utc).isoformat()}
         report["methodology"] = (

@@ -8,89 +8,96 @@
       "encoding": "raw32",
       "statistics": {
         "index_name": "corpus-v2-raw.bin",
-        "index_sha256": "23cde747a825249e1d1084a7f124444724a857c6d46b46dc619a33f079e730fd",
-        "stem_terms": 199448,
+        "index_sha256": "9a36081b571e27bf9b190f33bb95c1f4f8b972f3e1a2977ee6e70d09e5988a5b",
+        "stem_terms": 437138,
         "has_frequencies": true,
         "has_coordinates": true,
         "ranking": "tf-idf",
         "compression": "raw32",
-        "documents": 82889,
-        "terms": 512740,
-        "index_bytes": 267809748,
-        "text_bytes": 314686487,
-        "tokens": 23755935,
-        "average_term_characters": 9.209164488824745,
-        "average_token_characters": 6.021506246754758,
-        "load_ms": 2970.4805,
-        "build_ms": 10729.218334,
-        "write_ms": 714.44,
-        "total_seconds": 11.443658334,
-        "ms_per_document": 0.138060036120595,
-        "ms_per_kib": 0.03723803410095585,
-        "documents_per_second": 7243.225687167741,
-        "kib_per_second": 26854.264037916313
+        "documents": 541056,
+        "terms": 1022110,
+        "index_bytes": 1432650151,
+        "text_bytes": 1754988943,
+        "tokens": 132170381,
+        "postings": 91101407,
+        "positions": 132170381,
+        "average_positions_per_term": 129.31130798055003,
+        "average_positions_per_posting": 1.450805046293083,
+        "jump_stride": 24,
+        "has_saved_jumps": true,
+        "jump_section_bytes": 28760448,
+        "average_term_characters": 9.219546819813914,
+        "average_token_characters": 6.040856718117503,
+        "load_ms": 16008.526041000001,
+        "build_ms": 96423.118916,
+        "write_ms": 3600.737416,
+        "total_seconds": 100.023856332,
+        "ms_per_document": 0.1848678442379347,
+        "ms_per_kib": 0.058361865635963725,
+        "documents_per_second": 5409.269546698165,
+        "kib_per_second": 17134.47623894635
       },
       "search": {
-        "documents": 82889,
-        "terms": 512740,
-        "load_ms": 2970.4805,
+        "documents": 541056,
+        "terms": 1022110,
+        "load_ms": 16008.526041000001,
         "index_name": "corpus-v2-raw.bin",
         "mode": "stem",
         "repetitions": 3,
         "warmup_per_query": 1,
         "query_count": 7,
         "timed_executions": 21,
-        "total_search_ms": 9.607002,
-        "overall_mean_ms": 0.45747628571428567,
+        "total_search_ms": 65.09070700000001,
+        "overall_mean_ms": 3.0995574761904767,
         "queries": [
           {
             "query": "ключевая ставка",
-            "hits": 3572,
-            "min_ms": 0.141834,
-            "mean_ms": 0.18500033333333332,
-            "max_ms": 0.234584
+            "hits": 20373,
+            "min_ms": 1.312875,
+            "mean_ms": 1.3601113333333332,
+            "max_ms": 1.415042
           },
           {
             "query": "ключевая && ставка",
-            "hits": 231,
-            "min_ms": 0.02875,
-            "mean_ms": 0.03333366666666667,
-            "max_ms": 0.041792
+            "hits": 1352,
+            "min_ms": 0.176458,
+            "mean_ms": 0.20163866666666666,
+            "max_ms": 0.23675
           },
           {
             "query": "запуск спутника",
-            "hits": 1864,
-            "min_ms": 0.096959,
-            "mean_ms": 0.12494466666666666,
-            "max_ms": 0.15125
+            "hits": 11242,
+            "min_ms": 0.720083,
+            "mean_ms": 0.7513053333333334,
+            "max_ms": 0.787083
           },
           {
             "query": "московский авиационный институт",
-            "hits": 13033,
-            "min_ms": 0.767542,
-            "mean_ms": 0.8439583333333335,
-            "max_ms": 0.887583
+            "hits": 73836,
+            "min_ms": 5.864459,
+            "mean_ms": 5.932847666666667,
+            "max_ms": 5.994042
           },
           {
             "query": "московский && авиационный && институт",
-            "hits": 50,
-            "min_ms": 0.060417,
-            "mean_ms": 0.07133333333333335,
-            "max_ms": 0.084292
+            "hits": 295,
+            "min_ms": 0.461458,
+            "mean_ms": 0.49013866666666667,
+            "max_ms": 0.523375
           },
           {
             "query": "!несуществующийтерм",
-            "hits": 82889,
-            "min_ms": 1.138625,
-            "mean_ms": 1.378722,
-            "max_ms": 1.729958
+            "hits": 541056,
+            "min_ms": 8.555208,
+            "mean_ms": 8.887236,
+            "max_ms": 9.1705
           },
           {
             "query": "(банк || экономика) !спорт",
-            "hits": 6867,
-            "min_ms": 0.5125,
-            "mean_ms": 0.5650416666666666,
-            "max_ms": 0.62125
+            "hits": 37254,
+            "min_ms": 4.021958,
+            "mean_ms": 4.073624666666667,
+            "max_ms": 4.109416
           }
         ]
       }
@@ -99,90 +106,97 @@
       "round": 1,
       "encoding": "vbyte",
       "statistics": {
-        "index_name": "corpus-v2-vbyte.bin",
-        "index_sha256": "b377fec1f600ee8757ba7b6a7bd58657d31cf8664303a0254130433b8f3bb3e8",
-        "stem_terms": 199448,
+        "index_name": "corpus.bin",
+        "index_sha256": "c5cffe7e26b467f96c1057359a261e5a52dbc99651973ff4efe65d836fddf5c3",
+        "stem_terms": 437138,
         "has_frequencies": true,
         "has_coordinates": true,
         "ranking": "tf-idf",
         "compression": "vbyte",
-        "documents": 82889,
-        "terms": 512740,
-        "index_bytes": 115478656,
-        "text_bytes": 314686487,
-        "tokens": 23755935,
-        "average_term_characters": 9.209164488824745,
-        "average_token_characters": 6.021506246754758,
-        "load_ms": 2334.439875,
-        "build_ms": 11244.7695,
-        "write_ms": 643.3005,
-        "total_seconds": 11.88807,
-        "ms_per_document": 0.14342156377806467,
-        "ms_per_kib": 0.038684164026401305,
-        "documents_per_second": 6972.452214699274,
-        "kib_per_second": 25850.37120919859
+        "documents": 541056,
+        "terms": 1022110,
+        "index_bytes": 576482859,
+        "text_bytes": 1754988943,
+        "tokens": 132170381,
+        "postings": 91101407,
+        "positions": 132170381,
+        "average_positions_per_term": 129.31130798055003,
+        "average_positions_per_posting": 1.450805046293083,
+        "jump_stride": 24,
+        "has_saved_jumps": true,
+        "jump_section_bytes": 28760448,
+        "average_term_characters": 9.219546819813914,
+        "average_token_characters": 6.040856718117503,
+        "load_ms": 12668.638042,
+        "build_ms": 74326.364792,
+        "write_ms": 2238.220583,
+        "total_seconds": 76.564585375,
+        "ms_per_document": 0.1415095394469334,
+        "ms_per_kib": 0.04467386289624048,
+        "documents_per_second": 7066.661399000622,
+        "kib_per_second": 22384.453350779186
       },
       "search": {
-        "documents": 82889,
-        "terms": 512740,
-        "load_ms": 2334.439875,
-        "index_name": "corpus-v2-vbyte.bin",
+        "documents": 541056,
+        "terms": 1022110,
+        "load_ms": 12668.638042,
+        "index_name": "corpus.bin",
         "mode": "stem",
         "repetitions": 3,
         "warmup_per_query": 1,
         "query_count": 7,
         "timed_executions": 21,
-        "total_search_ms": 9.468584,
-        "overall_mean_ms": 0.4508849523809524,
+        "total_search_ms": 66.30512200000001,
+        "overall_mean_ms": 3.1573867619047626,
         "queries": [
           {
             "query": "ключевая ставка",
-            "hits": 3572,
-            "min_ms": 0.128584,
-            "mean_ms": 0.16616666666666668,
-            "max_ms": 0.213458
+            "hits": 20373,
+            "min_ms": 1.31825,
+            "mean_ms": 1.3732773333333332,
+            "max_ms": 1.424041
           },
           {
             "query": "ключевая && ставка",
-            "hits": 231,
-            "min_ms": 0.021834,
-            "mean_ms": 0.027333999999999997,
-            "max_ms": 0.035584
+            "hits": 1352,
+            "min_ms": 0.182125,
+            "mean_ms": 0.21552800000000003,
+            "max_ms": 0.23275
           },
           {
             "query": "запуск спутника",
-            "hits": 1864,
-            "min_ms": 0.070709,
-            "mean_ms": 0.09061133333333334,
-            "max_ms": 0.117083
+            "hits": 11242,
+            "min_ms": 0.758833,
+            "mean_ms": 0.816736,
+            "max_ms": 0.907708
           },
           {
             "query": "московский авиационный институт",
-            "hits": 13033,
-            "min_ms": 0.759958,
-            "mean_ms": 0.8240133333333334,
-            "max_ms": 0.909416
+            "hits": 73836,
+            "min_ms": 5.856667,
+            "mean_ms": 5.919611000000001,
+            "max_ms": 6.021166
           },
           {
             "query": "московский && авиационный && институт",
-            "hits": 50,
-            "min_ms": 0.058666,
-            "mean_ms": 0.06915233333333333,
-            "max_ms": 0.081958
+            "hits": 295,
+            "min_ms": 0.477583,
+            "mean_ms": 0.49924966666666676,
+            "max_ms": 0.524958
           },
           {
             "query": "!несуществующийтерм",
-            "hits": 82889,
-            "min_ms": 1.27375,
-            "mean_ms": 1.4178336666666667,
-            "max_ms": 1.681292
+            "hits": 541056,
+            "min_ms": 8.798667,
+            "mean_ms": 9.242069333333333,
+            "max_ms": 9.908208
           },
           {
             "query": "(банк || экономика) !спорт",
-            "hits": 6867,
-            "min_ms": 0.509292,
-            "mean_ms": 0.5610833333333334,
-            "max_ms": 0.621291
+            "hits": 37254,
+            "min_ms": 4.02,
+            "mean_ms": 4.035236,
+            "max_ms": 4.049833
           }
         ]
       }
@@ -192,89 +206,96 @@
       "encoding": "raw32",
       "statistics": {
         "index_name": "corpus-v2-raw.bin",
-        "index_sha256": "23cde747a825249e1d1084a7f124444724a857c6d46b46dc619a33f079e730fd",
-        "stem_terms": 199448,
+        "index_sha256": "9a36081b571e27bf9b190f33bb95c1f4f8b972f3e1a2977ee6e70d09e5988a5b",
+        "stem_terms": 437138,
         "has_frequencies": true,
         "has_coordinates": true,
         "ranking": "tf-idf",
         "compression": "raw32",
-        "documents": 82889,
-        "terms": 512740,
-        "index_bytes": 267809748,
-        "text_bytes": 314686487,
-        "tokens": 23755935,
-        "average_term_characters": 9.209164488824745,
-        "average_token_characters": 6.021506246754758,
-        "load_ms": 2888.797208,
-        "build_ms": 10729.218334,
-        "write_ms": 714.44,
-        "total_seconds": 11.443658334,
-        "ms_per_document": 0.138060036120595,
-        "ms_per_kib": 0.03723803410095585,
-        "documents_per_second": 7243.225687167741,
-        "kib_per_second": 26854.264037916313
+        "documents": 541056,
+        "terms": 1022110,
+        "index_bytes": 1432650151,
+        "text_bytes": 1754988943,
+        "tokens": 132170381,
+        "postings": 91101407,
+        "positions": 132170381,
+        "average_positions_per_term": 129.31130798055003,
+        "average_positions_per_posting": 1.450805046293083,
+        "jump_stride": 24,
+        "has_saved_jumps": true,
+        "jump_section_bytes": 28760448,
+        "average_term_characters": 9.219546819813914,
+        "average_token_characters": 6.040856718117503,
+        "load_ms": 17668.621791999998,
+        "build_ms": 96423.118916,
+        "write_ms": 3600.737416,
+        "total_seconds": 100.023856332,
+        "ms_per_document": 0.1848678442379347,
+        "ms_per_kib": 0.058361865635963725,
+        "documents_per_second": 5409.269546698165,
+        "kib_per_second": 17134.47623894635
       },
       "search": {
-        "documents": 82889,
-        "terms": 512740,
-        "load_ms": 2888.797208,
+        "documents": 541056,
+        "terms": 1022110,
+        "load_ms": 17668.621791999998,
         "index_name": "corpus-v2-raw.bin",
         "mode": "stem",
         "repetitions": 3,
         "warmup_per_query": 1,
         "query_count": 7,
         "timed_executions": 21,
-        "total_search_ms": 9.716662999999999,
-        "overall_mean_ms": 0.462698238095238,
+        "total_search_ms": 65.967292,
+        "overall_mean_ms": 3.141299619047619,
         "queries": [
           {
             "query": "ключевая ставка",
-            "hits": 3572,
-            "min_ms": 0.145208,
-            "mean_ms": 0.178194,
-            "max_ms": 0.219541
+            "hits": 20373,
+            "min_ms": 1.309208,
+            "mean_ms": 1.3633606666666667,
+            "max_ms": 1.417458
           },
           {
             "query": "ключевая && ставка",
-            "hits": 231,
-            "min_ms": 0.024459,
-            "mean_ms": 0.029194333333333333,
-            "max_ms": 0.037083
+            "hits": 1352,
+            "min_ms": 0.175833,
+            "mean_ms": 0.20168066666666665,
+            "max_ms": 0.240042
           },
           {
             "query": "запуск спутника",
-            "hits": 1864,
-            "min_ms": 0.069458,
-            "mean_ms": 0.08891633333333333,
-            "max_ms": 0.114083
+            "hits": 11242,
+            "min_ms": 0.719083,
+            "mean_ms": 0.7620693333333333,
+            "max_ms": 0.818875
           },
           {
             "query": "московский авиационный институт",
-            "hits": 13033,
-            "min_ms": 0.76275,
-            "mean_ms": 0.8057776666666667,
-            "max_ms": 0.855667
+            "hits": 73836,
+            "min_ms": 5.51075,
+            "mean_ms": 5.634347333333333,
+            "max_ms": 5.74725
           },
           {
             "query": "московский && авиационный && институт",
-            "hits": 50,
-            "min_ms": 0.05825,
-            "mean_ms": 0.068542,
-            "max_ms": 0.080709
+            "hits": 295,
+            "min_ms": 0.486625,
+            "mean_ms": 0.5197643333333333,
+            "max_ms": 0.563834
           },
           {
             "query": "!несуществующийтерм",
-            "hits": 82889,
-            "min_ms": 1.256333,
-            "mean_ms": 1.483569,
-            "max_ms": 1.790083
+            "hits": 541056,
+            "min_ms": 9.33375,
+            "mean_ms": 9.381388666666666,
+            "max_ms": 9.412833
           },
           {
             "query": "(банк || экономика) !спорт",
-            "hits": 6867,
-            "min_ms": 0.533375,
-            "mean_ms": 0.5846943333333333,
-            "max_ms": 0.650125
+            "hits": 37254,
+            "min_ms": 4.038875,
+            "mean_ms": 4.126486333333333,
+            "max_ms": 4.244375
           }
         ]
       }
@@ -283,90 +304,97 @@
       "round": 2,
       "encoding": "vbyte",
       "statistics": {
-        "index_name": "corpus-v2-vbyte.bin",
-        "index_sha256": "b377fec1f600ee8757ba7b6a7bd58657d31cf8664303a0254130433b8f3bb3e8",
-        "stem_terms": 199448,
+        "index_name": "corpus.bin",
+        "index_sha256": "c5cffe7e26b467f96c1057359a261e5a52dbc99651973ff4efe65d836fddf5c3",
+        "stem_terms": 437138,
         "has_frequencies": true,
         "has_coordinates": true,
         "ranking": "tf-idf",
         "compression": "vbyte",
-        "documents": 82889,
-        "terms": 512740,
-        "index_bytes": 115478656,
-        "text_bytes": 314686487,
-        "tokens": 23755935,
-        "average_term_characters": 9.209164488824745,
-        "average_token_characters": 6.021506246754758,
-        "load_ms": 2321.439167,
-        "build_ms": 11244.7695,
-        "write_ms": 643.3005,
-        "total_seconds": 11.88807,
-        "ms_per_document": 0.14342156377806467,
-        "ms_per_kib": 0.038684164026401305,
-        "documents_per_second": 6972.452214699274,
-        "kib_per_second": 25850.37120919859
+        "documents": 541056,
+        "terms": 1022110,
+        "index_bytes": 576482859,
+        "text_bytes": 1754988943,
+        "tokens": 132170381,
+        "postings": 91101407,
+        "positions": 132170381,
+        "average_positions_per_term": 129.31130798055003,
+        "average_positions_per_posting": 1.450805046293083,
+        "jump_stride": 24,
+        "has_saved_jumps": true,
+        "jump_section_bytes": 28760448,
+        "average_term_characters": 9.219546819813914,
+        "average_token_characters": 6.040856718117503,
+        "load_ms": 11248.571748999999,
+        "build_ms": 74326.364792,
+        "write_ms": 2238.220583,
+        "total_seconds": 76.564585375,
+        "ms_per_document": 0.1415095394469334,
+        "ms_per_kib": 0.04467386289624048,
+        "documents_per_second": 7066.661399000622,
+        "kib_per_second": 22384.453350779186
       },
       "search": {
-        "documents": 82889,
-        "terms": 512740,
-        "load_ms": 2321.439167,
-        "index_name": "corpus-v2-vbyte.bin",
+        "documents": 541056,
+        "terms": 1022110,
+        "load_ms": 11248.571748999999,
+        "index_name": "corpus.bin",
         "mode": "stem",
         "repetitions": 3,
         "warmup_per_query": 1,
         "query_count": 7,
         "timed_executions": 21,
-        "total_search_ms": 9.570457999999999,
-        "overall_mean_ms": 0.45573609523809516,
+        "total_search_ms": 66.41045799999999,
+        "overall_mean_ms": 3.1624027619047617,
         "queries": [
           {
             "query": "ключевая ставка",
-            "hits": 3572,
-            "min_ms": 0.164125,
-            "mean_ms": 0.19143033333333334,
-            "max_ms": 0.226708
+            "hits": 20373,
+            "min_ms": 1.413041,
+            "mean_ms": 1.4788746666666668,
+            "max_ms": 1.532041
           },
           {
             "query": "ключевая && ставка",
-            "hits": 231,
-            "min_ms": 0.02625,
-            "mean_ms": 0.03680566666666666,
-            "max_ms": 0.053125
+            "hits": 1352,
+            "min_ms": 0.161542,
+            "mean_ms": 0.19631966666666667,
+            "max_ms": 0.235042
           },
           {
             "query": "запуск спутника",
-            "hits": 1864,
-            "min_ms": 0.072208,
-            "mean_ms": 0.09908299999999999,
-            "max_ms": 0.135541
+            "hits": 11242,
+            "min_ms": 0.702542,
+            "mean_ms": 0.7460413333333333,
+            "max_ms": 0.804541
           },
           {
             "query": "московский авиационный институт",
-            "hits": 13033,
-            "min_ms": 0.813209,
-            "mean_ms": 0.8838889999999999,
-            "max_ms": 0.985875
+            "hits": 73836,
+            "min_ms": 5.753084,
+            "mean_ms": 5.768125333333334,
+            "max_ms": 5.785792
           },
           {
             "query": "московский && авиационный && институт",
-            "hits": 50,
-            "min_ms": 0.061292,
-            "mean_ms": 0.07272233333333333,
-            "max_ms": 0.089125
+            "hits": 295,
+            "min_ms": 0.529542,
+            "mean_ms": 0.551778,
+            "max_ms": 0.5655
           },
           {
             "query": "!несуществующийтерм",
-            "hits": 82889,
-            "min_ms": 1.256459,
-            "mean_ms": 1.2779166666666666,
-            "max_ms": 1.290625
+            "hits": 541056,
+            "min_ms": 8.806917,
+            "mean_ms": 9.339166666666666,
+            "max_ms": 9.67875
           },
           {
             "query": "(банк || экономика) !спорт",
-            "hits": 6867,
-            "min_ms": 0.605875,
-            "mean_ms": 0.6283056666666668,
-            "max_ms": 0.642125
+            "hits": 37254,
+            "min_ms": 4.045583,
+            "mean_ms": 4.056513666666667,
+            "max_ms": 4.077291
           }
         ]
       }
@@ -376,89 +404,96 @@
       "encoding": "raw32",
       "statistics": {
         "index_name": "corpus-v2-raw.bin",
-        "index_sha256": "23cde747a825249e1d1084a7f124444724a857c6d46b46dc619a33f079e730fd",
-        "stem_terms": 199448,
+        "index_sha256": "9a36081b571e27bf9b190f33bb95c1f4f8b972f3e1a2977ee6e70d09e5988a5b",
+        "stem_terms": 437138,
         "has_frequencies": true,
         "has_coordinates": true,
         "ranking": "tf-idf",
         "compression": "raw32",
-        "documents": 82889,
-        "terms": 512740,
-        "index_bytes": 267809748,
-        "text_bytes": 314686487,
-        "tokens": 23755935,
-        "average_term_characters": 9.209164488824745,
-        "average_token_characters": 6.021506246754758,
-        "load_ms": 2877.533583,
-        "build_ms": 10729.218334,
-        "write_ms": 714.44,
-        "total_seconds": 11.443658334,
-        "ms_per_document": 0.138060036120595,
-        "ms_per_kib": 0.03723803410095585,
-        "documents_per_second": 7243.225687167741,
-        "kib_per_second": 26854.264037916313
+        "documents": 541056,
+        "terms": 1022110,
+        "index_bytes": 1432650151,
+        "text_bytes": 1754988943,
+        "tokens": 132170381,
+        "postings": 91101407,
+        "positions": 132170381,
+        "average_positions_per_term": 129.31130798055003,
+        "average_positions_per_posting": 1.450805046293083,
+        "jump_stride": 24,
+        "has_saved_jumps": true,
+        "jump_section_bytes": 28760448,
+        "average_term_characters": 9.219546819813914,
+        "average_token_characters": 6.040856718117503,
+        "load_ms": 16763.031625,
+        "build_ms": 96423.118916,
+        "write_ms": 3600.737416,
+        "total_seconds": 100.023856332,
+        "ms_per_document": 0.1848678442379347,
+        "ms_per_kib": 0.058361865635963725,
+        "documents_per_second": 5409.269546698165,
+        "kib_per_second": 17134.47623894635
       },
       "search": {
-        "documents": 82889,
-        "terms": 512740,
-        "load_ms": 2877.533583,
+        "documents": 541056,
+        "terms": 1022110,
+        "load_ms": 16763.031625,
         "index_name": "corpus-v2-raw.bin",
         "mode": "stem",
         "repetitions": 3,
         "warmup_per_query": 1,
         "query_count": 7,
         "timed_executions": 21,
-        "total_search_ms": 9.19346,
-        "overall_mean_ms": 0.4377838095238095,
+        "total_search_ms": 68.436498,
+        "overall_mean_ms": 3.258880857142857,
         "queries": [
           {
             "query": "ключевая ставка",
-            "hits": 3572,
-            "min_ms": 0.152917,
-            "mean_ms": 0.18327799999999997,
-            "max_ms": 0.234917
+            "hits": 20373,
+            "min_ms": 1.383167,
+            "mean_ms": 1.46025,
+            "max_ms": 1.532625
           },
           {
             "query": "ключевая && ставка",
-            "hits": 231,
-            "min_ms": 0.025166,
-            "mean_ms": 0.03138866666666667,
-            "max_ms": 0.0405
+            "hits": 1352,
+            "min_ms": 0.177791,
+            "mean_ms": 0.210236,
+            "max_ms": 0.249125
           },
           {
             "query": "запуск спутника",
-            "hits": 1864,
-            "min_ms": 0.076334,
-            "mean_ms": 0.09329233333333332,
-            "max_ms": 0.121209
+            "hits": 11242,
+            "min_ms": 0.749208,
+            "mean_ms": 0.811222,
+            "max_ms": 0.845417
           },
           {
             "query": "московский авиационный институт",
-            "hits": 13033,
-            "min_ms": 0.765209,
-            "mean_ms": 0.8183613333333333,
-            "max_ms": 0.8895
+            "hits": 73836,
+            "min_ms": 5.723375,
+            "mean_ms": 5.885889,
+            "max_ms": 6.05075
           },
           {
             "query": "московский && авиационный && институт",
-            "hits": 50,
-            "min_ms": 0.05875,
-            "mean_ms": 0.069472,
-            "max_ms": 0.082083
+            "hits": 295,
+            "min_ms": 0.488,
+            "mean_ms": 0.534083,
+            "max_ms": 0.601333
           },
           {
             "query": "!несуществующийтерм",
-            "hits": 82889,
-            "min_ms": 1.27025,
-            "mean_ms": 1.3108886666666668,
-            "max_ms": 1.35825
+            "hits": 541056,
+            "min_ms": 9.54825,
+            "mean_ms": 9.698014,
+            "max_ms": 9.85525
           },
           {
             "query": "(банк || экономика) !спорт",
-            "hits": 6867,
-            "min_ms": 0.504375,
-            "mean_ms": 0.5578056666666666,
-            "max_ms": 0.618292
+            "hits": 37254,
+            "min_ms": 4.200958,
+            "mean_ms": 4.212472000000001,
+            "max_ms": 4.226541
           }
         ]
       }
@@ -467,90 +502,97 @@
       "round": 3,
       "encoding": "vbyte",
       "statistics": {
-        "index_name": "corpus-v2-vbyte.bin",
-        "index_sha256": "b377fec1f600ee8757ba7b6a7bd58657d31cf8664303a0254130433b8f3bb3e8",
-        "stem_terms": 199448,
+        "index_name": "corpus.bin",
+        "index_sha256": "c5cffe7e26b467f96c1057359a261e5a52dbc99651973ff4efe65d836fddf5c3",
+        "stem_terms": 437138,
         "has_frequencies": true,
         "has_coordinates": true,
         "ranking": "tf-idf",
         "compression": "vbyte",
-        "documents": 82889,
-        "terms": 512740,
-        "index_bytes": 115478656,
-        "text_bytes": 314686487,
-        "tokens": 23755935,
-        "average_term_characters": 9.209164488824745,
-        "average_token_characters": 6.021506246754758,
-        "load_ms": 2398.777583,
-        "build_ms": 11244.7695,
-        "write_ms": 643.3005,
-        "total_seconds": 11.88807,
-        "ms_per_document": 0.14342156377806467,
-        "ms_per_kib": 0.038684164026401305,
-        "documents_per_second": 6972.452214699274,
-        "kib_per_second": 25850.37120919859
+        "documents": 541056,
+        "terms": 1022110,
+        "index_bytes": 576482859,
+        "text_bytes": 1754988943,
+        "tokens": 132170381,
+        "postings": 91101407,
+        "positions": 132170381,
+        "average_positions_per_term": 129.31130798055003,
+        "average_positions_per_posting": 1.450805046293083,
+        "jump_stride": 24,
+        "has_saved_jumps": true,
+        "jump_section_bytes": 28760448,
+        "average_term_characters": 9.219546819813914,
+        "average_token_characters": 6.040856718117503,
+        "load_ms": 10838.721249999999,
+        "build_ms": 74326.364792,
+        "write_ms": 2238.220583,
+        "total_seconds": 76.564585375,
+        "ms_per_document": 0.1415095394469334,
+        "ms_per_kib": 0.04467386289624048,
+        "documents_per_second": 7066.661399000622,
+        "kib_per_second": 22384.453350779186
       },
       "search": {
-        "documents": 82889,
-        "terms": 512740,
-        "load_ms": 2398.777583,
-        "index_name": "corpus-v2-vbyte.bin",
+        "documents": 541056,
+        "terms": 1022110,
+        "load_ms": 10838.721249999999,
+        "index_name": "corpus.bin",
         "mode": "stem",
         "repetitions": 3,
         "warmup_per_query": 1,
         "query_count": 7,
         "timed_executions": 21,
-        "total_search_ms": 10.704873,
-        "overall_mean_ms": 0.5097558571428571,
+        "total_search_ms": 66.275667,
+        "overall_mean_ms": 3.1559841428571427,
         "queries": [
           {
             "query": "ключевая ставка",
-            "hits": 3572,
-            "min_ms": 0.132666,
-            "mean_ms": 0.182069,
-            "max_ms": 0.249583
+            "hits": 20373,
+            "min_ms": 1.316333,
+            "mean_ms": 1.387625,
+            "max_ms": 1.479667
           },
           {
             "query": "ключевая && ставка",
-            "hits": 231,
-            "min_ms": 0.025083,
-            "mean_ms": 0.031194333333333334,
-            "max_ms": 0.040292
+            "hits": 1352,
+            "min_ms": 0.16275,
+            "mean_ms": 0.19530566666666668,
+            "max_ms": 0.234667
           },
           {
             "query": "запуск спутника",
-            "hits": 1864,
-            "min_ms": 0.070208,
-            "mean_ms": 0.09254166666666667,
-            "max_ms": 0.123
+            "hits": 11242,
+            "min_ms": 0.731292,
+            "mean_ms": 0.7672913333333332,
+            "max_ms": 0.818166
           },
           {
             "query": "московский авиационный институт",
-            "hits": 13033,
-            "min_ms": 0.770042,
-            "mean_ms": 0.8376946666666667,
-            "max_ms": 0.9265
+            "hits": 73836,
+            "min_ms": 5.591375,
+            "mean_ms": 5.658708333333333,
+            "max_ms": 5.767458
           },
           {
             "query": "московский && авиационный && институт",
-            "hits": 50,
-            "min_ms": 0.0585,
-            "mean_ms": 0.06965266666666667,
-            "max_ms": 0.083042
+            "hits": 295,
+            "min_ms": 0.47225,
+            "mean_ms": 0.5144863333333334,
+            "max_ms": 0.55625
           },
           {
             "query": "!несуществующийтерм",
-            "hits": 82889,
-            "min_ms": 1.338459,
-            "mean_ms": 1.675403,
-            "max_ms": 2.332
+            "hits": 541056,
+            "min_ms": 9.417083,
+            "mean_ms": 9.461069666666667,
+            "max_ms": 9.528542
           },
           {
             "query": "(банк || экономика) !спорт",
-            "hits": 6867,
-            "min_ms": 0.611416,
-            "mean_ms": 0.6797356666666667,
-            "max_ms": 0.716583
+            "hits": 37254,
+            "min_ms": 4.047708,
+            "mean_ms": 4.107402666666666,
+            "max_ms": 4.185292
           }
         ]
       }
@@ -567,67 +609,67 @@
   ],
   "methodology": "Three alternating warm-cache uploads per encoding; each search has one warm-up and three timed repetitions.",
   "compression": {
-    "index_name": "corpus-v2-vbyte.bin",
-    "index_sha256": "b377fec1f600ee8757ba7b6a7bd58657d31cf8664303a0254130433b8f3bb3e8",
+    "index_name": "corpus.bin",
+    "index_sha256": "c5cffe7e26b467f96c1057359a261e5a52dbc99651973ff4efe65d836fddf5c3",
     "available": true,
     "repetitions": 3,
     "max_repetitions": 20,
     "warmup_per_group_encoding": 1,
     "rare_max_df": 10,
-    "medium_max_df": 828,
-    "header_directory_bytes": 256,
-    "document_bytes": 12639680,
-    "dictionary_bytes": 21553328,
-    "statistics_bytes": 4101968,
-    "raw_index_bytes": 267809748,
-    "compressed_index_bytes": 115478656,
-    "raw_encode_ms": 308.129792,
-    "compressed_encode_ms": 222.6265,
-    "verified_terms": 512740,
+    "medium_max_df": 5410,
+    "header_directory_bytes": 288,
+    "document_bytes": 87276070,
+    "dictionary_bytes": 42766757,
+    "statistics_bytes": 36937376,
+    "raw_index_bytes": 1432650151,
+    "compressed_index_bytes": 576482859,
+    "raw_encode_ms": 1752.365458,
+    "compressed_encode_ms": 998.776,
+    "verified_terms": 1022110,
     "groups": [
       {
         "name": "all",
-        "terms": 512740,
-        "postings": 16298607,
-        "positions": 23755935,
-        "raw_bytes": 229514516,
-        "compressed_bytes": 77183424,
-        "raw_scan_ms": 123.44194433333332,
-        "compressed_scan_ms": 205.08819400000002,
-        "checksum": 682826891228
+        "terms": 1022110,
+        "postings": 91101407,
+        "positions": 132170381,
+        "raw_bytes": 1265669660,
+        "compressed_bytes": 409502368,
+        "raw_scan_ms": 662.3796943333333,
+        "compressed_scan_ms": 1077.5591526666667,
+        "checksum": 24710226161405
       },
       {
         "name": "rare",
-        "terms": 419454,
-        "postings": 982226,
-        "positions": 1147057,
-        "raw_bytes": 15801668,
-        "compressed_bytes": 8542288,
-        "raw_scan_ms": 10.059291666666667,
-        "compressed_scan_ms": 15.77082,
-        "checksum": 41107315820
+        "terms": 799501,
+        "postings": 1894663,
+        "positions": 2217869,
+        "raw_bytes": 30424788,
+        "compressed_bytes": 17102383,
+        "raw_scan_ms": 19.651652666666667,
+        "compressed_scan_ms": 27.918236333333336,
+        "checksum": 514321058512
       },
       {
         "name": "medium",
-        "terms": 90441,
-        "postings": 6756514,
-        "positions": 8081075,
-        "raw_bytes": 87099940,
-        "compressed_bytes": 31282822,
-        "raw_scan_ms": 44.099124999999994,
-        "compressed_scan_ms": 80.20334733333333,
-        "checksum": 282667274211
+        "terms": 220228,
+        "postings": 41887674,
+        "positions": 50765750,
+        "raw_bytes": 539926216,
+        "compressed_bytes": 191989180,
+        "raw_scan_ms": 273.43625,
+        "compressed_scan_ms": 486.1692083333333,
+        "checksum": 11363674180591
       },
       {
         "name": "frequent",
-        "terms": 2845,
-        "postings": 8559867,
-        "positions": 14527803,
-        "raw_bytes": 126612908,
-        "compressed_bytes": 37358314,
-        "raw_scan_ms": 70.93308333333333,
-        "compressed_scan_ms": 105.63052799999998,
-        "checksum": 359052301197
+        "terms": 2381,
+        "postings": 47319070,
+        "positions": 79186762,
+        "raw_bytes": 695318656,
+        "compressed_bytes": 200410805,
+        "raw_scan_ms": 371.6009443333334,
+        "compressed_scan_ms": 538.484514,
+        "checksum": 12832230922302
       }
     ],
     "traversal": "decode_and_visit_without_materialization",
@@ -636,2150 +678,2150 @@
   "search_signatures": [
     {
       "query": "ключевая ставка",
-      "total": 3572,
+      "total": 20373,
       "query_type": "fuzzy",
       "results": [
         {
-          "id": 3482,
-          "title": "Матвиенко: сейчас есть все предпосылки для снижения ключевой ставки",
-          "url": "https://ria.ru/20250724/matvienko-2031112761.html",
-          "score": 0.35907088119448893
+          "id": 122876,
+          "title": "ЦБ снизил ключевую ставку",
+          "url": "https://ria.ru/20260213/stavka-2074156987.html",
+          "score": 0.45590324860142545
         },
         {
-          "id": 42179,
+          "id": 475244,
+          "title": "ЦБ снизил ключевую ставку",
+          "url": "https://ria.ru/20260213/stavka-2074156464.html",
+          "score": 0.45590324860142545
+        },
+        {
+          "id": 223222,
+          "title": "Центробанк допустил возможность повышения ключевой ставки в июле",
+          "url": "https://ria.ru/20230609/stavka-1877246731.html",
+          "score": 0.43710165843500176
+        },
+        {
+          "id": 260674,
+          "title": "ЦБ считает необходимым сохранить ключевую ставку в 10% до конца 2016 года",
+          "url": "https://ria.ru/20160916/1477119293.html",
+          "score": 0.4303311149492757
+        },
+        {
+          "id": 59924,
+          "title": "Матвиенко посчитала снижение ключевой ставки хорошей новостью ",
+          "url": "https://ria.ru/20250725/ekonomika-2031435044.html",
+          "score": 0.41423844123979003
+        },
+        {
+          "id": 522023,
+          "title": "ЦБ не исключает повышения ключевой ставки",
+          "url": "https://ria.ru/20250606/stavka-2021342580.html",
+          "score": 0.3811702888696297
+        },
+        {
+          "id": 423752,
+          "title": "ЦБ  сохранил ключевую ставку на уровне 16 процентов годовых",
+          "url": "https://ria.ru/20240426/stavka-1942490829.html",
+          "score": 0.37993926890889484
+        },
+        {
+          "id": 57765,
+          "title": "\"Сбер\" изменит ставку по рефинансированию кредитов ",
+          "url": "https://ria.ru/20260213/sber-2074199889.html",
+          "score": 0.37873350338853584
+        },
+        {
+          "id": 32954,
+          "title": "В Совфеде ожидают дальнейшего снижения ключевой ставки ЦБ",
+          "url": "https://ria.ru/20200207/1564399298.html",
+          "score": 0.37609267278557523
+        },
+        {
+          "id": 80849,
+          "title": "Набиуллина: решение совета директоров ЦБ по ставке было единогласным",
+          "url": "https://iz.ru/news/673548",
+          "score": 0.3749458629746216
+        },
+        {
+          "id": 483597,
+          "title": "Банк России допустил более решительное снижение ключевой ставки",
+          "url": "https://ria.ru/20191018/1559934109.html",
+          "score": 0.37493521565417975
+        },
+        {
+          "id": 382722,
+          "title": "ЦБ впервые опубликовал прогноз траектории ключевой ставки",
+          "url": "https://ria.ru/20210423/traektoriya-1729629491.html",
+          "score": 0.3730820339715949
+        },
+        {
+          "id": 296025,
+          "title": "ЦБ задумался о снижении ключевой ставки",
+          "url": "https://ria.ru/20200417/1570176547.html",
+          "score": 0.3720977135623679
+        },
+        {
+          "id": 513832,
+          "title": "Набиуллина рассказала о планах по снижению ключевой ставки ЦБ",
+          "url": "https://ria.ru/20161216/1483814037.html",
+          "score": 0.36856228782392153
+        },
+        {
+          "id": 267215,
+          "title": "Трамп сделал заявление по ключевой ставке",
+          "url": "https://ria.ru/20250626/ssha-2025686569.html",
+          "score": 0.36752594065928285
+        },
+        {
+          "id": 153710,
+          "title": "ЦБ повысил ожидания по траектории ключевой ставки, заявила Набиуллина",
+          "url": "https://ria.ru/20260702/nabiullina-2102354147.html",
+          "score": 0.36746788199409564
+        },
+        {
+          "id": 483107,
+          "title": "Набиуллина допустила повышение ключевой ставки в июле из-за инфляции",
+          "url": "https://ria.ru/20240607/nabiullina-1951519583.html",
+          "score": 0.3660609449455299
+        },
+        {
+          "id": 276518,
           "title": "В ЦБ рассказали, на что будут опираться при принятии решения о ставке",
           "url": "https://ria.ru/20160916/1477119756.html",
-          "score": 0.3562325966741436
+          "score": 0.3617162325337795
         },
         {
-          "id": 51314,
+          "id": 22395,
+          "title": "Матвиенко: сейчас есть все предпосылки для снижения ключевой ставки",
+          "url": "https://ria.ru/20250724/matvienko-2031112761.html",
+          "score": 0.36134583648068125
+        },
+        {
+          "id": 456246,
+          "title": "Набиуллина рассказала о будущем снижении ключевой ставки",
+          "url": "https://ria.ru/20250725/nabiullina-2031440998.html",
+          "score": 0.3605178261155873
+        },
+        {
+          "id": 102978,
+          "title": "Сбербанк ожидает снижение ключевой ставки ЦБ к концу года до 12-13%",
+          "url": "https://ria.ru/20260121/sber-2069443427.html",
+          "score": 0.3600269896865922
+        },
+        {
+          "id": 424895,
+          "title": "Набиуллина допустила новое снижение ключевой ставки",
+          "url": "https://ria.ru/20250725/stavka-2031436606.html",
+          "score": 0.3596905505304016
+        },
+        {
+          "id": 337082,
+          "title": "Повышение ставки ФРС не вызвало новых рисков для финансовой системы РФ",
+          "url": "https://iz.ru/news/671457",
+          "score": 0.359338326383609
+        },
+        {
+          "id": 79479,
+          "title": "Орешкин видит возможности для снижения ключевой ставки до конца года",
+          "url": "https://iz.ru/627393/2017-08-02/oreshkin-vidit-vozmozhnosti-dlia-snizheniia-kliuchevoi-stavki-do-kontca-goda",
+          "score": 0.3577552442571444
+        },
+        {
+          "id": 370896,
+          "title": "Греф заявил о возможном снижении ключевой ставки ЦБ в сентябре",
+          "url": "https://iz.ru/news/629535",
+          "score": 0.35753035219479484
+        },
+        {
+          "id": 38208,
+          "title": "Набиуллина обозначила важность снижения ключевой ставки в июне",
+          "url": "https://ria.ru/20250703/vazhnost-2026930700.html",
+          "score": 0.3538111952409364
+        },
+        {
+          "id": 144599,
+          "title": "Кудрин: ЦБ, скорее всего, продолжит повышать ключевую ставку",
+          "url": "https://ria.ru/20141022/1029546027.html",
+          "score": 0.35285076782020147
+        },
+        {
+          "id": 215067,
+          "title": "Банк России допустил дальнейшее снижение ставки",
+          "url": "https://ria.ru/20200207/1564396989.html",
+          "score": 0.35031144659450936
+        },
+        {
+          "id": 114320,
+          "title": "Ключевая ставка работает, заявила Набиуллина",
+          "url": "https://ria.ru/20241220/stavka-1990432417.html",
+          "score": 0.34891555012473663
+        },
+        {
+          "id": 540260,
+          "title": "Попов прокомментировал решение ЦБ снизить ключевую ставку",
+          "url": "https://ria.ru/20200724/1574884754.html",
+          "score": 0.3474727105580217
+        },
+        {
+          "id": 443437,
+          "title": "ЦБ может снизить ключевую ставку на сентябрьском заседании",
+          "url": "https://ria.ru/20200724/1574873307.html",
+          "score": 0.34732318223966635
+        },
+        {
+          "id": 460621,
+          "title": "В ЦБ рассказали, каким будет пик ключевой ставки",
+          "url": "https://ria.ru/20241206/stavka-1987737181.html",
+          "score": 0.3461436176340569
+        },
+        {
+          "id": 11626,
+          "title": "Годовая инфляция в России замедлилась до 4,2%",
+          "url": "https://iz.ru/news/676802",
+          "score": 0.3458693559349253
+        },
+        {
+          "id": 98332,
+          "title": "Пресс-конференция Набиуллиной. Прямая трансляция",
+          "url": "https://ria.ru/20250214/nabiullina-1999404618.html",
+          "score": 0.343319746078629
+        },
+        {
+          "id": 42230,
+          "title": "Рубль спокойно отреагировал на решение ЦБ по ключевой ставке",
+          "url": "https://ria.ru/20250214/stavka-1999399560.html",
+          "score": 0.3432609671824067
+        },
+        {
+          "id": 336163,
           "title": "ЦБ сохранил ключевую ставку на уровне 11%",
           "url": "https://iz.ru/news/612087",
-          "score": 0.3394128303229123
+          "score": 0.3405744069736898
         },
         {
-          "id": 42324,
-          "title": "Глава МВФ в России: динамика инфляции позволяет ЦБ снижать ключевую ставку",
-          "url": "https://ria.ru/20171109/1508484851.html",
-          "score": 0.3200864577744785
+          "id": 199172,
+          "title": "Первый зампред ВТБ считает, что ЦБ повысит ключевую ставку в июле",
+          "url": "https://ria.ru/20240628/stavka-1956031091.html",
+          "score": 0.3391252820186031
         },
         {
-          "id": 53465,
-          "title": "В Совфеде предложили снизить ключевую ставку ЦБ до 3% после слов Путина",
-          "url": "https://ria.ru/20170615/1496574294.html",
-          "score": 0.31977790733426426
+          "id": 523735,
+          "title": "ЦБ сохранил ключевую ставку",
+          "url": "https://ria.ru/20241220/stavka-1990396389.html",
+          "score": 0.3382620515282851
         },
         {
-          "id": 56039,
-          "title": "Клепач считает целесообразным снижение ключевой ставки до 9-9,5%",
-          "url": "https://ria.ru/20160920/1477427121.html",
-          "score": 0.3186559191323423
+          "id": 385241,
+          "title": "Российский рынок акций растет в ответ на снижение ключевой ставки ЦБ",
+          "url": "https://ria.ru/20260724/rynok-2106718547.html",
+          "score": 0.33735734170293785
         },
         {
-          "id": 52537,
-          "title": "ЦБ снизил ключевую ставку до 7,5% годовых",
-          "url": "https://iz.ru/706816/2018-02-10/tcb-snizil-kliuchevuiu-stavku-do-75-godovykh",
-          "score": 0.30529018323025126
+          "id": 381400,
+          "title": "В ЦБ допустили повышение ключевой ставки в декабре",
+          "url": "https://ria.ru/20211130/stavka-1761437515.html",
+          "score": 0.33724124290925217
         },
         {
-          "id": 77485,
-          "title": "Ставки по краткосрочным вкладам в России достигли максимума с марта",
-          "url": "https://ria.ru/20260808/stavka-2109703096.html",
-          "score": 0.30015256252094524
+          "id": 268621,
+          "title": "Сбербанк ожидает ключевую ставку по итогам года на уровне 5%",
+          "url": "https://ria.ru/20200430/1570826534.html",
+          "score": 0.33712101643862197
         },
         {
-          "id": 60783,
-          "title": "Путин рассказал о предпосылках к снижению ключевой ставки ЦБ",
-          "url": "https://iz.ru/668979/2017-11-09/putin-rasskazal-o-predposylkakh-k-snizheniiu-kliuchevoi-stavki-tcb",
-          "score": 0.28833987049109355
+          "id": 530681,
+          "title": "ЦБ проведет внеочередное заседание совета директоров 15 августа",
+          "url": "https://ria.ru/20230814/tsb-1890021320.html",
+          "score": 0.3367936731618878
         },
         {
-          "id": 11044,
-          "title": "Греф рассказал, для чего необходимо снижение ключевой ставки",
-          "url": "https://ria.ru/20250702/gref-2026788174.html",
-          "score": 0.2827198828825333
+          "id": 9510,
+          "title": "ЦБ смягчил сигнал по ключевой ставке",
+          "url": "https://ria.ru/20241220/tsb-1990399791.html",
+          "score": 0.33625447327259744
         },
         {
-          "id": 3706,
-          "title": "Набиуллина назвала условие для возвращения ЦБ к вопросу повышения ставки",
-          "url": "https://ria.ru/20250214/nabiullina-1999406138.html",
-          "score": 0.28222843956223476
+          "id": 182996,
+          "title": "Шохин призвал не повышать ключевую ставку из-за ситуации с топливом",
+          "url": "https://ria.ru/20260713/stavka-2104491079.html",
+          "score": 0.333070560389634
         },
         {
-          "id": 38077,
-          "title": "Путин предложил создать новые кредиты для системообразующих предприятий",
-          "url": "https://ria.ru/20200415/1570087894.html",
-          "score": 0.2801624360230835
+          "id": 256741,
+          "title": "ЦБ не исключил дополнительное повышение ключевой ставки",
+          "url": "https://ria.ru/20230815/stavka-1890177929.html",
+          "score": 0.33038617439957146
         },
         {
-          "id": 234,
-          "title": "Рубль укрепился на фоне снижения ключевой ставки ЦБ",
-          "url": "https://ria.ru/20170616/1496655556.html",
-          "score": 0.2794873288810555
+          "id": 66258,
+          "title": "Набиуллина рассказала, как принимали решение по ключевой ставке",
+          "url": "https://ria.ru/20160916/1477138525.html",
+          "score": 0.3303613852009525
         },
         {
-          "id": 63407,
-          "title": "Улюкаев ожидает, что ЦБ снизит ставку на 0,5 п.п  в сентябре",
-          "url": "https://ria.ru/20160903/1475996300.html",
-          "score": 0.265709891598429
+          "id": 527845,
+          "title": "ЦБ пока может обойтись без повышения ключевой ставки, заявила Набиуллина",
+          "url": "https://ria.ru/20180607/1522261263.html",
+          "score": 0.330288414050419
         },
         {
-          "id": 14985,
-          "title": "Центробанк не спешит смягчать денежно-кредитную политику",
-          "url": "https://iz.ru/news/624771",
-          "score": 0.26353566081163793
+          "id": 174922,
+          "title": "Греф видит потенциал снижения ключевой ставки ЦБ РФ до конца года",
+          "url": "https://ria.ru/20151002/1295384374.html",
+          "score": 0.32898866563214557
         },
         {
-          "id": 23137,
-          "title": "\"Сбер\" снизит ставки по действующим накопительным счетам",
-          "url": "https://ria.ru/20260218/sber-2075249323.html",
-          "score": 0.25558627253052096
+          "id": 328293,
+          "title": "В Госдуме высказались о возможности снижения ключевой ставки",
+          "url": "https://ria.ru/20250701/stavka-2026419536.html",
+          "score": 0.3285190159682446
         },
         {
-          "id": 48082,
-          "title": "Введение ключевой ставки ЦБ РФ и ее изменения",
-          "url": "https://ria.ru/20150911/1241481840.html",
-          "score": 0.2544398880139501
-        },
-        {
-          "id": 76239,
-          "title": "Ставка рефинансирования в Белоруссии может не измениться до конца года",
-          "url": "https://ria.ru/20160927/1477954465.html",
-          "score": 0.2485305630354189
-        },
-        {
-          "id": 68735,
-          "title": "Сбербанк ожидает продолжения смягчения денежно-кредитной политики",
-          "url": "https://ria.ru/20250619/sberbank-2023780177.html",
-          "score": 0.23938101469957113
-        },
-        {
-          "id": 56556,
-          "title": "ВТБ собирается снизить ставки по кредитам для малого бизнеса ",
-          "url": "https://iz.ru/news/642017",
-          "score": 0.22270098840808106
-        },
-        {
-          "id": 76076,
-          "title": "Рубль не покажет сильного падения из-за ставки ФРС",
-          "url": "https://iz.ru/news/652178",
-          "score": 0.21878224589631617
-        },
-        {
-          "id": 27653,
-          "title": "Набиуллина: Центробанк сможет сохранить управляемость ставками банков",
-          "url": "https://ria.ru/20160419/1414918611.html",
-          "score": 0.21786418371542407
-        },
-        {
-          "id": 21083,
-          "title": "ЦБ символически снизит ключевую ставку или вновь заморозит ее",
-          "url": "https://iz.ru/news/617073",
-          "score": 0.215198923802503
-        },
-        {
-          "id": 78583,
-          "title": "Греф заявил о возможности дальнейшего снижения ипотечных ставок",
-          "url": "https://iz.ru/news/722204",
-          "score": 0.20880490922466907
-        },
-        {
-          "id": 519,
-          "title": "Эксперты усомнились, что ипотека подешевеет в 2017 году",
-          "url": "https://ria.ru/20160407/1404474627.html",
-          "score": 0.2048092929983766
-        },
-        {
-          "id": 22551,
-          "title": "Глава ЦБ РФ: ставки по ипотеке близки к историческому минимуму",
-          "url": "https://iz.ru/604447/2017-06-09/glava-tcb-rf-stavki-po-ipoteke-blizki-k-istoricheskomu-minimumu",
-          "score": 0.20457760509940554
-        },
-        {
-          "id": 77174,
-          "title": "Путин: «Налоговые ставки в России будут зафиксированы на 4 года»",
-          "url": "https://iz.ru/news/587941",
-          "score": 0.20095823386444794
-        },
-        {
-          "id": 54787,
-          "title": "Центробанк за 10 месяцев купил валюты на $16 млрд ",
-          "url": "https://iz.ru/news/505727",
-          "score": 0.19957414865083378
-        },
-        {
-          "id": 63060,
-          "title": "ЦБ сохранил ставку на уровне 10,5% годовых",
-          "url": "https://iz.ru/news/624099",
-          "score": 0.19855700700864756
-        },
-        {
-          "id": 37537,
-          "title": "Медведев намерен разобраться с \"хамскими\" ставками по кредитам",
-          "url": "https://iz.ru/news/475453",
-          "score": 0.19813856517242867
-        },
-        {
-          "id": 14087,
-          "title": "Песков: в Кремле не согласны со словами об \"экономической катастрофе\"",
-          "url": "https://ria.ru/20160406/1403530252.html",
-          "score": 0.19698197748545765
-        },
-        {
-          "id": 46806,
-          "title": "Йеллен заявила о намерении продолжать повышать ставку ФРС",
-          "url": "https://iz.ru/618413/2017-07-12/jellen-zaiavila-o-namerenii-prodolzhat-povyshat-stavku-frs",
-          "score": 0.18943172413632453
-        },
-        {
-          "id": 68386,
-          "title": "ВТБ снизил ставки по ипотеке",
-          "url": "https://iz.ru/news/639848",
-          "score": 0.18939860321271637
-        },
-        {
-          "id": 31415,
-          "title": "Малому бизнесу Подмосковья компенсируют проценты по кредитам",
-          "url": "https://ria.ru/20211125/protsenty-1760684576.html",
-          "score": 0.18899009707468928
-        },
-        {
-          "id": 5656,
-          "title": "Минфин РФ предложит банкам 20 млрд рублей бюджетных денег",
-          "url": "https://iz.ru/news/430011",
-          "score": 0.18594827168306857
-        },
-        {
-          "id": 8269,
-          "title": "Банк России продолжит смягчать денежно-кредитную политику",
-          "url": "https://iz.ru/708387/inna-grigoreva/bank-rossii-prodolzhit-smiagchat-denezhno-kreditnuiu-politiku",
-          "score": 0.18340773352550124
-        },
-        {
-          "id": 70215,
-          "title": "Правительство России может отложить реформу ЕСН",
-          "url": "https://iz.ru/news/448092",
-          "score": 0.1831870061462812
-        },
-        {
-          "id": 63008,
-          "title": "Минстрой не исключил снижение ставки по ипотеке до 6%",
-          "url": "https://iz.ru/694457/2018-01-12/minstroi-ne-iskliuchil-snizhenie-stavki-po-ipoteke-do-6",
-          "score": 0.1830278694112
-        },
-        {
-          "id": 54986,
-          "title": "Силуанов: в 2018 году регионы получат 104 млрд рублей дотаций",
-          "url": "https://iz.ru/666766/2017-11-03/siluanov-v-2018-godu-regiony-poluchat-104-mlrd-rublei-dotatcii",
-          "score": 0.18099865980371807
-        },
-        {
-          "id": 72633,
-          "title": "\"Смелый шаг\": как решение ЦБ повлияет на рубль и вклады",
-          "url": "https://ria.ru/20260213/stavka-2074216357.html",
-          "score": 0.18068388444695355
-        },
-        {
-          "id": 54853,
-          "title": "Центробанк проявил беспрецедентную жесткость для удержания инфляции",
-          "url": "https://iz.ru/news/632856",
-          "score": 0.1800205246850117
-        },
-        {
-          "id": 3017,
-          "title": "Аналитики не исключили роста ключевой ставки в России до 5% уже в пятницу",
-          "url": "https://ria.ru/20210420/stavka-1729026649.html",
-          "score": 0.179274429888191
-        },
-        {
-          "id": 67855,
-          "title": "Ставка по ипотеке в РФ может опуститься до 6-7%",
-          "url": "https://iz.ru/news/712724",
-          "score": 0.17919518900582268
-        },
-        {
-          "id": 48244,
-          "title": "Европейский центробанк снизил базовую ставку до 1%",
-          "url": "https://iz.ru/news/509129",
-          "score": 0.1790157598679967
-        },
-        {
-          "id": 56765,
-          "title": "По настоянию Путина Банк России понизил учетную ставку",
-          "url": "https://iz.ru/news/449535",
-          "score": 0.17664244680146818
-        },
-        {
-          "id": 14200,
-          "title": "Янукович хочет провести очную ставку с Порошенко",
-          "url": "https://iz.ru/news/646226",
-          "score": 0.1755238273694728
-        },
-        {
-          "id": 62188,
-          "title": "Сбербанк снижает ставки по военной ипотеке до 10,9% годовых",
-          "url": "https://iz.ru/news/672234",
-          "score": 0.1752297955163119
-        },
-        {
-          "id": 57698,
-          "title": "ЦБ в пятый раз в 2009 году снижает ставку рефинансирования - до 10,75%",
-          "url": "https://ria.ru/20090810/180293350.html",
-          "score": 0.17331253099337057
-        },
-        {
-          "id": 71659,
-          "title": "Путин увидел возможности для дальнейшего снижения ипотечных ставок",
-          "url": "https://iz.ru/699800/2018-01-24/putin-uvidel-vozmozhnosti-dlia-dalneishego-snizheniia-ipotechnykh-stavok",
-          "score": 0.1724416003051847
-        },
-        {
-          "id": 54468,
-          "title": "В Карелии с 1 января вырастет транспортный налог",
-          "url": "https://iz.ru/news/639385",
-          "score": 0.17079701145723797
+          "id": 396051,
+          "title": "Набиуллина рассказала о снижении ключевой ставки в 2018 году",
+          "url": "https://iz.ru/683728/2017-12-15/nabiullina-rasskazala-o-snizhenii-kliuchevoi-stavki-v-2018-godu",
+          "score": 0.3281825304066383
         }
       ]
     },
     {
       "query": "ключевая && ставка",
-      "total": 231,
+      "total": 1352,
       "query_type": "boolean",
       "results": [
         {
-          "id": 3482,
-          "title": "Матвиенко: сейчас есть все предпосылки для снижения ключевой ставки",
-          "url": "https://ria.ru/20250724/matvienko-2031112761.html",
-          "score": 0.35907088119448893
+          "id": 122876,
+          "title": "ЦБ снизил ключевую ставку",
+          "url": "https://ria.ru/20260213/stavka-2074156987.html",
+          "score": 0.45590324860142545
         },
         {
-          "id": 42179,
+          "id": 475244,
+          "title": "ЦБ снизил ключевую ставку",
+          "url": "https://ria.ru/20260213/stavka-2074156464.html",
+          "score": 0.45590324860142545
+        },
+        {
+          "id": 223222,
+          "title": "Центробанк допустил возможность повышения ключевой ставки в июле",
+          "url": "https://ria.ru/20230609/stavka-1877246731.html",
+          "score": 0.43710165843500176
+        },
+        {
+          "id": 260674,
+          "title": "ЦБ считает необходимым сохранить ключевую ставку в 10% до конца 2016 года",
+          "url": "https://ria.ru/20160916/1477119293.html",
+          "score": 0.4303311149492757
+        },
+        {
+          "id": 59924,
+          "title": "Матвиенко посчитала снижение ключевой ставки хорошей новостью ",
+          "url": "https://ria.ru/20250725/ekonomika-2031435044.html",
+          "score": 0.41423844123979003
+        },
+        {
+          "id": 522023,
+          "title": "ЦБ не исключает повышения ключевой ставки",
+          "url": "https://ria.ru/20250606/stavka-2021342580.html",
+          "score": 0.3811702888696297
+        },
+        {
+          "id": 423752,
+          "title": "ЦБ  сохранил ключевую ставку на уровне 16 процентов годовых",
+          "url": "https://ria.ru/20240426/stavka-1942490829.html",
+          "score": 0.37993926890889484
+        },
+        {
+          "id": 57765,
+          "title": "\"Сбер\" изменит ставку по рефинансированию кредитов ",
+          "url": "https://ria.ru/20260213/sber-2074199889.html",
+          "score": 0.37873350338853584
+        },
+        {
+          "id": 32954,
+          "title": "В Совфеде ожидают дальнейшего снижения ключевой ставки ЦБ",
+          "url": "https://ria.ru/20200207/1564399298.html",
+          "score": 0.37609267278557523
+        },
+        {
+          "id": 80849,
+          "title": "Набиуллина: решение совета директоров ЦБ по ставке было единогласным",
+          "url": "https://iz.ru/news/673548",
+          "score": 0.3749458629746216
+        },
+        {
+          "id": 483597,
+          "title": "Банк России допустил более решительное снижение ключевой ставки",
+          "url": "https://ria.ru/20191018/1559934109.html",
+          "score": 0.37493521565417975
+        },
+        {
+          "id": 382722,
+          "title": "ЦБ впервые опубликовал прогноз траектории ключевой ставки",
+          "url": "https://ria.ru/20210423/traektoriya-1729629491.html",
+          "score": 0.3730820339715949
+        },
+        {
+          "id": 296025,
+          "title": "ЦБ задумался о снижении ключевой ставки",
+          "url": "https://ria.ru/20200417/1570176547.html",
+          "score": 0.3720977135623679
+        },
+        {
+          "id": 513832,
+          "title": "Набиуллина рассказала о планах по снижению ключевой ставки ЦБ",
+          "url": "https://ria.ru/20161216/1483814037.html",
+          "score": 0.36856228782392153
+        },
+        {
+          "id": 267215,
+          "title": "Трамп сделал заявление по ключевой ставке",
+          "url": "https://ria.ru/20250626/ssha-2025686569.html",
+          "score": 0.36752594065928285
+        },
+        {
+          "id": 153710,
+          "title": "ЦБ повысил ожидания по траектории ключевой ставки, заявила Набиуллина",
+          "url": "https://ria.ru/20260702/nabiullina-2102354147.html",
+          "score": 0.36746788199409564
+        },
+        {
+          "id": 483107,
+          "title": "Набиуллина допустила повышение ключевой ставки в июле из-за инфляции",
+          "url": "https://ria.ru/20240607/nabiullina-1951519583.html",
+          "score": 0.3660609449455299
+        },
+        {
+          "id": 276518,
           "title": "В ЦБ рассказали, на что будут опираться при принятии решения о ставке",
           "url": "https://ria.ru/20160916/1477119756.html",
-          "score": 0.3562325966741436
+          "score": 0.3617162325337795
         },
         {
-          "id": 51314,
+          "id": 22395,
+          "title": "Матвиенко: сейчас есть все предпосылки для снижения ключевой ставки",
+          "url": "https://ria.ru/20250724/matvienko-2031112761.html",
+          "score": 0.36134583648068125
+        },
+        {
+          "id": 456246,
+          "title": "Набиуллина рассказала о будущем снижении ключевой ставки",
+          "url": "https://ria.ru/20250725/nabiullina-2031440998.html",
+          "score": 0.3605178261155873
+        },
+        {
+          "id": 102978,
+          "title": "Сбербанк ожидает снижение ключевой ставки ЦБ к концу года до 12-13%",
+          "url": "https://ria.ru/20260121/sber-2069443427.html",
+          "score": 0.3600269896865922
+        },
+        {
+          "id": 424895,
+          "title": "Набиуллина допустила новое снижение ключевой ставки",
+          "url": "https://ria.ru/20250725/stavka-2031436606.html",
+          "score": 0.3596905505304016
+        },
+        {
+          "id": 337082,
+          "title": "Повышение ставки ФРС не вызвало новых рисков для финансовой системы РФ",
+          "url": "https://iz.ru/news/671457",
+          "score": 0.359338326383609
+        },
+        {
+          "id": 79479,
+          "title": "Орешкин видит возможности для снижения ключевой ставки до конца года",
+          "url": "https://iz.ru/627393/2017-08-02/oreshkin-vidit-vozmozhnosti-dlia-snizheniia-kliuchevoi-stavki-do-kontca-goda",
+          "score": 0.3577552442571444
+        },
+        {
+          "id": 370896,
+          "title": "Греф заявил о возможном снижении ключевой ставки ЦБ в сентябре",
+          "url": "https://iz.ru/news/629535",
+          "score": 0.35753035219479484
+        },
+        {
+          "id": 38208,
+          "title": "Набиуллина обозначила важность снижения ключевой ставки в июне",
+          "url": "https://ria.ru/20250703/vazhnost-2026930700.html",
+          "score": 0.3538111952409364
+        },
+        {
+          "id": 144599,
+          "title": "Кудрин: ЦБ, скорее всего, продолжит повышать ключевую ставку",
+          "url": "https://ria.ru/20141022/1029546027.html",
+          "score": 0.35285076782020147
+        },
+        {
+          "id": 215067,
+          "title": "Банк России допустил дальнейшее снижение ставки",
+          "url": "https://ria.ru/20200207/1564396989.html",
+          "score": 0.35031144659450936
+        },
+        {
+          "id": 114320,
+          "title": "Ключевая ставка работает, заявила Набиуллина",
+          "url": "https://ria.ru/20241220/stavka-1990432417.html",
+          "score": 0.34891555012473663
+        },
+        {
+          "id": 540260,
+          "title": "Попов прокомментировал решение ЦБ снизить ключевую ставку",
+          "url": "https://ria.ru/20200724/1574884754.html",
+          "score": 0.3474727105580217
+        },
+        {
+          "id": 443437,
+          "title": "ЦБ может снизить ключевую ставку на сентябрьском заседании",
+          "url": "https://ria.ru/20200724/1574873307.html",
+          "score": 0.34732318223966635
+        },
+        {
+          "id": 460621,
+          "title": "В ЦБ рассказали, каким будет пик ключевой ставки",
+          "url": "https://ria.ru/20241206/stavka-1987737181.html",
+          "score": 0.3461436176340569
+        },
+        {
+          "id": 11626,
+          "title": "Годовая инфляция в России замедлилась до 4,2%",
+          "url": "https://iz.ru/news/676802",
+          "score": 0.3458693559349253
+        },
+        {
+          "id": 98332,
+          "title": "Пресс-конференция Набиуллиной. Прямая трансляция",
+          "url": "https://ria.ru/20250214/nabiullina-1999404618.html",
+          "score": 0.343319746078629
+        },
+        {
+          "id": 42230,
+          "title": "Рубль спокойно отреагировал на решение ЦБ по ключевой ставке",
+          "url": "https://ria.ru/20250214/stavka-1999399560.html",
+          "score": 0.3432609671824067
+        },
+        {
+          "id": 336163,
           "title": "ЦБ сохранил ключевую ставку на уровне 11%",
           "url": "https://iz.ru/news/612087",
-          "score": 0.3394128303229123
+          "score": 0.3405744069736898
         },
         {
-          "id": 42324,
-          "title": "Глава МВФ в России: динамика инфляции позволяет ЦБ снижать ключевую ставку",
-          "url": "https://ria.ru/20171109/1508484851.html",
-          "score": 0.3200864577744785
+          "id": 199172,
+          "title": "Первый зампред ВТБ считает, что ЦБ повысит ключевую ставку в июле",
+          "url": "https://ria.ru/20240628/stavka-1956031091.html",
+          "score": 0.3391252820186031
         },
         {
-          "id": 53465,
-          "title": "В Совфеде предложили снизить ключевую ставку ЦБ до 3% после слов Путина",
-          "url": "https://ria.ru/20170615/1496574294.html",
-          "score": 0.31977790733426426
+          "id": 523735,
+          "title": "ЦБ сохранил ключевую ставку",
+          "url": "https://ria.ru/20241220/stavka-1990396389.html",
+          "score": 0.3382620515282851
         },
         {
-          "id": 56039,
-          "title": "Клепач считает целесообразным снижение ключевой ставки до 9-9,5%",
-          "url": "https://ria.ru/20160920/1477427121.html",
-          "score": 0.3186559191323423
+          "id": 385241,
+          "title": "Российский рынок акций растет в ответ на снижение ключевой ставки ЦБ",
+          "url": "https://ria.ru/20260724/rynok-2106718547.html",
+          "score": 0.33735734170293785
         },
         {
-          "id": 52537,
-          "title": "ЦБ снизил ключевую ставку до 7,5% годовых",
-          "url": "https://iz.ru/706816/2018-02-10/tcb-snizil-kliuchevuiu-stavku-do-75-godovykh",
-          "score": 0.30529018323025126
+          "id": 381400,
+          "title": "В ЦБ допустили повышение ключевой ставки в декабре",
+          "url": "https://ria.ru/20211130/stavka-1761437515.html",
+          "score": 0.33724124290925217
         },
         {
-          "id": 77485,
-          "title": "Ставки по краткосрочным вкладам в России достигли максимума с марта",
-          "url": "https://ria.ru/20260808/stavka-2109703096.html",
-          "score": 0.30015256252094524
+          "id": 268621,
+          "title": "Сбербанк ожидает ключевую ставку по итогам года на уровне 5%",
+          "url": "https://ria.ru/20200430/1570826534.html",
+          "score": 0.33712101643862197
         },
         {
-          "id": 60783,
-          "title": "Путин рассказал о предпосылках к снижению ключевой ставки ЦБ",
-          "url": "https://iz.ru/668979/2017-11-09/putin-rasskazal-o-predposylkakh-k-snizheniiu-kliuchevoi-stavki-tcb",
-          "score": 0.28833987049109355
+          "id": 530681,
+          "title": "ЦБ проведет внеочередное заседание совета директоров 15 августа",
+          "url": "https://ria.ru/20230814/tsb-1890021320.html",
+          "score": 0.3367936731618878
         },
         {
-          "id": 11044,
-          "title": "Греф рассказал, для чего необходимо снижение ключевой ставки",
-          "url": "https://ria.ru/20250702/gref-2026788174.html",
-          "score": 0.2827198828825333
+          "id": 9510,
+          "title": "ЦБ смягчил сигнал по ключевой ставке",
+          "url": "https://ria.ru/20241220/tsb-1990399791.html",
+          "score": 0.33625447327259744
         },
         {
-          "id": 3706,
-          "title": "Набиуллина назвала условие для возвращения ЦБ к вопросу повышения ставки",
-          "url": "https://ria.ru/20250214/nabiullina-1999406138.html",
-          "score": 0.28222843956223476
+          "id": 182996,
+          "title": "Шохин призвал не повышать ключевую ставку из-за ситуации с топливом",
+          "url": "https://ria.ru/20260713/stavka-2104491079.html",
+          "score": 0.333070560389634
         },
         {
-          "id": 38077,
-          "title": "Путин предложил создать новые кредиты для системообразующих предприятий",
-          "url": "https://ria.ru/20200415/1570087894.html",
-          "score": 0.2801624360230835
+          "id": 256741,
+          "title": "ЦБ не исключил дополнительное повышение ключевой ставки",
+          "url": "https://ria.ru/20230815/stavka-1890177929.html",
+          "score": 0.33038617439957146
         },
         {
-          "id": 234,
-          "title": "Рубль укрепился на фоне снижения ключевой ставки ЦБ",
-          "url": "https://ria.ru/20170616/1496655556.html",
-          "score": 0.2794873288810555
+          "id": 66258,
+          "title": "Набиуллина рассказала, как принимали решение по ключевой ставке",
+          "url": "https://ria.ru/20160916/1477138525.html",
+          "score": 0.3303613852009525
         },
         {
-          "id": 63407,
-          "title": "Улюкаев ожидает, что ЦБ снизит ставку на 0,5 п.п  в сентябре",
-          "url": "https://ria.ru/20160903/1475996300.html",
-          "score": 0.265709891598429
+          "id": 527845,
+          "title": "ЦБ пока может обойтись без повышения ключевой ставки, заявила Набиуллина",
+          "url": "https://ria.ru/20180607/1522261263.html",
+          "score": 0.330288414050419
         },
         {
-          "id": 14985,
-          "title": "Центробанк не спешит смягчать денежно-кредитную политику",
-          "url": "https://iz.ru/news/624771",
-          "score": 0.26353566081163793
+          "id": 174922,
+          "title": "Греф видит потенциал снижения ключевой ставки ЦБ РФ до конца года",
+          "url": "https://ria.ru/20151002/1295384374.html",
+          "score": 0.32898866563214557
         },
         {
-          "id": 23137,
-          "title": "\"Сбер\" снизит ставки по действующим накопительным счетам",
-          "url": "https://ria.ru/20260218/sber-2075249323.html",
-          "score": 0.25558627253052096
+          "id": 328293,
+          "title": "В Госдуме высказались о возможности снижения ключевой ставки",
+          "url": "https://ria.ru/20250701/stavka-2026419536.html",
+          "score": 0.3285190159682446
         },
         {
-          "id": 48082,
-          "title": "Введение ключевой ставки ЦБ РФ и ее изменения",
-          "url": "https://ria.ru/20150911/1241481840.html",
-          "score": 0.2544398880139501
-        },
-        {
-          "id": 76239,
-          "title": "Ставка рефинансирования в Белоруссии может не измениться до конца года",
-          "url": "https://ria.ru/20160927/1477954465.html",
-          "score": 0.2485305630354189
-        },
-        {
-          "id": 68735,
-          "title": "Сбербанк ожидает продолжения смягчения денежно-кредитной политики",
-          "url": "https://ria.ru/20250619/sberbank-2023780177.html",
-          "score": 0.23938101469957113
-        },
-        {
-          "id": 76076,
-          "title": "Рубль не покажет сильного падения из-за ставки ФРС",
-          "url": "https://iz.ru/news/652178",
-          "score": 0.21878224589631617
-        },
-        {
-          "id": 27653,
-          "title": "Набиуллина: Центробанк сможет сохранить управляемость ставками банков",
-          "url": "https://ria.ru/20160419/1414918611.html",
-          "score": 0.21786418371542407
-        },
-        {
-          "id": 21083,
-          "title": "ЦБ символически снизит ключевую ставку или вновь заморозит ее",
-          "url": "https://iz.ru/news/617073",
-          "score": 0.215198923802503
-        },
-        {
-          "id": 519,
-          "title": "Эксперты усомнились, что ипотека подешевеет в 2017 году",
-          "url": "https://ria.ru/20160407/1404474627.html",
-          "score": 0.2048092929983766
-        },
-        {
-          "id": 63060,
-          "title": "ЦБ сохранил ставку на уровне 10,5% годовых",
-          "url": "https://iz.ru/news/624099",
-          "score": 0.19855700700864756
-        },
-        {
-          "id": 14087,
-          "title": "Песков: в Кремле не согласны со словами об \"экономической катастрофе\"",
-          "url": "https://ria.ru/20160406/1403530252.html",
-          "score": 0.19698197748545765
-        },
-        {
-          "id": 31415,
-          "title": "Малому бизнесу Подмосковья компенсируют проценты по кредитам",
-          "url": "https://ria.ru/20211125/protsenty-1760684576.html",
-          "score": 0.18899009707468928
-        },
-        {
-          "id": 5656,
-          "title": "Минфин РФ предложит банкам 20 млрд рублей бюджетных денег",
-          "url": "https://iz.ru/news/430011",
-          "score": 0.18594827168306857
-        },
-        {
-          "id": 8269,
-          "title": "Банк России продолжит смягчать денежно-кредитную политику",
-          "url": "https://iz.ru/708387/inna-grigoreva/bank-rossii-prodolzhit-smiagchat-denezhno-kreditnuiu-politiku",
-          "score": 0.18340773352550124
-        },
-        {
-          "id": 54986,
-          "title": "Силуанов: в 2018 году регионы получат 104 млрд рублей дотаций",
-          "url": "https://iz.ru/666766/2017-11-03/siluanov-v-2018-godu-regiony-poluchat-104-mlrd-rublei-dotatcii",
-          "score": 0.18099865980371807
-        },
-        {
-          "id": 72633,
-          "title": "\"Смелый шаг\": как решение ЦБ повлияет на рубль и вклады",
-          "url": "https://ria.ru/20260213/stavka-2074216357.html",
-          "score": 0.18068388444695355
-        },
-        {
-          "id": 54853,
-          "title": "Центробанк проявил беспрецедентную жесткость для удержания инфляции",
-          "url": "https://iz.ru/news/632856",
-          "score": 0.1800205246850117
-        },
-        {
-          "id": 3017,
-          "title": "Аналитики не исключили роста ключевой ставки в России до 5% уже в пятницу",
-          "url": "https://ria.ru/20210420/stavka-1729026649.html",
-          "score": 0.179274429888191
-        },
-        {
-          "id": 57698,
-          "title": "ЦБ в пятый раз в 2009 году снижает ставку рефинансирования - до 10,75%",
-          "url": "https://ria.ru/20090810/180293350.html",
-          "score": 0.17331253099337057
-        },
-        {
-          "id": 27180,
-          "title": "Центробанк повысил прогноз инфляции",
-          "url": "https://ria.ru/20210723/inflyatsiya-1742545742.html",
-          "score": 0.17016838048669783
-        },
-        {
-          "id": 50074,
-          "title": "Плавающие ставки по кредитам населению ограничат с сентября",
-          "url": "https://ria.ru/20240622/kredity-1954739045.html",
-          "score": 0.1690333029229027
-        },
-        {
-          "id": 13315,
-          "title": "АКРА предупредило о рисках оттока вкладов для ряда банков",
-          "url": "https://ria.ru/20210405/akra-1604220755.html",
-          "score": 0.16771933999737504
-        },
-        {
-          "id": 47978,
-          "title": "ФРС не решилась усилить доллар",
-          "url": "https://iz.ru/news/606600",
-          "score": 0.16459344070201884
-        },
-        {
-          "id": 42019,
-          "title": "Короткие вклады впервые с 1998 года одолели длинные",
-          "url": "https://iz.ru/news/585682",
-          "score": 0.16366276581716457
-        },
-        {
-          "id": 57216,
-          "title": "Ставки по ипотеке упадут еще на 1,5%",
-          "url": "https://iz.ru/723478/tatiana-gladysheva/stavki-po-ipoteke-upadut-eshche-na-15",
-          "score": 0.16349568986690777
-        },
-        {
-          "id": 37887,
-          "title": "«Оздоровление корней»",
-          "url": "https://iz.ru/news/632685",
-          "score": 0.1619194299766724
-        },
-        {
-          "id": 69921,
-          "title": "Инфляция не оправдает ожиданий",
-          "url": "https://iz.ru/699308/inna-grigoreva-mikhail-tegin/infliatciia-ne-opravdaet-ozhidanii",
-          "score": 0.16111146391853368
-        },
-        {
-          "id": 4050,
-          "title": "ЦБ РФ с 17 февраля вводит депозитные аукционы на сроки от 1 до 6 дней",
-          "url": "https://ria.ru/20140214/994882288.html",
-          "score": 0.16038133963229695
-        },
-        {
-          "id": 43226,
-          "title": "Аналитики назвали выгодные альтернативы вкладам",
-          "url": "https://ria.ru/20260803/vklady-2108571682.html",
-          "score": 0.16009115562850051
-        },
-        {
-          "id": 72072,
-          "title": "Бизнес сможет работать и при долларе за 105 рублей, заявил глава РСПП",
-          "url": "https://ria.ru/20241228/biznes-1991789210.html",
-          "score": 0.154329959801222
-        },
-        {
-          "id": 67015,
-          "title": "Владимир Путин ратует за снижение ставки НДС",
-          "url": "https://iz.ru/news/418097",
-          "score": 0.15279871320157737
-        },
-        {
-          "id": 38614,
-          "title": "Стейблкоин A7A5 увеличил доходность токена",
-          "url": "https://ria.ru/20260209/steyblkoin-2073259090.html",
-          "score": 0.14759706302267533
-        },
-        {
-          "id": 68882,
-          "title": "Рубль растет к доллару и евро в преддверии решения ЦБ, помогает нефть",
-          "url": "https://ria.ru/20160429/1423085926.html",
-          "score": 0.14561784186731264
-        },
-        {
-          "id": 41628,
-          "title": "Российские биржевые индексы рухнули на 10%",
-          "url": "https://iz.ru/news/566869",
-          "score": 0.143852326090287
-        },
-        {
-          "id": 12277,
-          "title": "Инвесторы США и ЕС просят Украину не повышать акциз на табак",
-          "url": "https://iz.ru/news/457317",
-          "score": 0.14229600805134987
-        },
-        {
-          "id": 9378,
-          "title": "Фондовые рынки США и Японии ощутимо \"просели\"",
-          "url": "https://iz.ru/news/414436",
-          "score": 0.13909287531578932
+          "id": 396051,
+          "title": "Набиуллина рассказала о снижении ключевой ставки в 2018 году",
+          "url": "https://iz.ru/683728/2017-12-15/nabiullina-rasskazala-o-snizhenii-kliuchevoi-stavki-v-2018-godu",
+          "score": 0.3281825304066383
         }
       ]
     },
     {
       "query": "запуск спутника",
-      "total": 1864,
+      "total": 11242,
       "query_type": "fuzzy",
       "results": [
         {
-          "id": 75528,
-          "title": "КНДР анонсировала запуск еще нескольких спутников",
-          "url": "https://iz.ru/664692/2017-10-30/kndr-anonsirovala-zapusk-eshche-neskolkikh-sputnikov",
-          "score": 0.3435922743541724
+          "id": 393812,
+          "title": "Запуск спутников OneWeb ракетой \"Союз\". Прямая трансляция",
+          "url": "https://ria.ru/20211014/soyuz-1754491688.html",
+          "score": 0.40584043279220844
         },
         {
-          "id": 19324,
-          "title": "Роскосмос не планирует запускать второй иранский спутник",
-          "url": "https://iz.ru/news/452704",
-          "score": 0.3422422529962235
+          "id": 159909,
+          "title": "Китай впервые осуществил коммерческий запуск спутника",
+          "url": "https://ria.ru/20070514/65427047.html",
+          "score": 0.4020106431044001
         },
         {
-          "id": 63405,
+          "id": 218194,
+          "title": "Завершается подготовка к запуску спутника в интересах Минобороны",
+          "url": "https://ria.ru/20050830/41251086.html",
+          "score": 0.3737717595267524
+        },
+        {
+          "id": 275683,
+          "title": "КНДР предупредила Японию о планах запустить спутник",
+          "url": "https://ria.ru/20230822/kndr-1891413480.html",
+          "score": 0.37090307552941937
+        },
+        {
+          "id": 414511,
+          "title": "Роскосмос готов предложить Марокко варианты запуска его спутника",
+          "url": "https://ria.ru/20160316/1390804491.html",
+          "score": 0.360640480518351
+        },
+        {
+          "id": 392227,
+          "title": "«Союз» отправил на орбиту шесть американских спутников связи",
+          "url": "https://iz.ru/news/494440",
+          "score": 0.3594239229741367
+        },
+        {
+          "id": 473879,
+          "title": "Запуск американского спутника связи с Байконура отменен",
+          "url": "https://ria.ru/20050813/41148426.html",
+          "score": 0.35369690674287585
+        },
+        {
+          "id": 504953,
+          "title": "Запуск трех спутников \"Глонасс-М\" отложен еще на четыре месяца",
+          "url": "https://iz.ru/news/460586",
+          "score": 0.33820724238218286
+        },
+        {
+          "id": 85009,
+          "title": "Запуск \"Союза\" со спутником \"Ресурс-П\" №3 перенесен на воскресенье",
+          "url": "https://ria.ru/20160312/1388907827.html",
+          "score": 0.33673898119908013
+        },
+        {
+          "id": 400644,
+          "title": "Запуск новейшего метеорологического зонда отложили в США ",
+          "url": "https://iz.ru/667880/2017-11-07/zapusk-noveishego-meteorologicheskogo-zonda-otlozhili-v-ssha",
+          "score": 0.3361217994698845
+        },
+        {
+          "id": 414784,
           "title": "МИД Израиля призвал к санкциям против Ирана за запуск военного спутника",
           "url": "https://ria.ru/20200422/1570432154.html",
-          "score": 0.3346256508327376
+          "score": 0.3350389528939743
         },
         {
-          "id": 31933,
+          "id": 493225,
+          "title": "КНДР анонсировала запуск еще нескольких спутников",
+          "url": "https://iz.ru/664692/2017-10-30/kndr-anonsirovala-zapusk-eshche-neskolkikh-sputnikov",
+          "score": 0.3346386258841467
+        },
+        {
+          "id": 126461,
+          "title": "Роскосмос не планирует запускать второй иранский спутник",
+          "url": "https://iz.ru/news/452704",
+          "score": 0.33324824497380034
+        },
+        {
+          "id": 477360,
+          "title": "В МИД Ирана ответили на недовольство США запуском военного спутника",
+          "url": "https://ria.ru/20200423/1570487369.html",
+          "score": 0.32905432057254874
+        },
+        {
+          "id": 209186,
           "title": "КНДР готовится к запуску разведывательного спутника «Кванменсон-5»",
           "url": "https://iz.ru/688165/2017-12-26/kndr-gotovitsia-zapusku-razvedyvatelnogo-sputnika-kvanmenson-5",
-          "score": 0.3334177964896435
+          "score": 0.3280662194862863
         },
         {
-          "id": 3286,
+          "id": 488735,
+          "title": "ЦРУ рассекретило документы о запуске первого спутника СССР",
+          "url": "https://iz.ru/654468/2017-10-04/tcru-rassekretilo-dokumenty-o-zapuske-pervogo-sputnika-sssr",
+          "score": 0.3273655477622017
+        },
+        {
+          "id": 502433,
+          "title": "СМИ: намеченный на четверг запуск Falcon-9 с 60 спутниками перенесли",
+          "url": "https://ria.ru/20200415/1570055586.html",
+          "score": 0.32477684772751075
+        },
+        {
+          "id": 89721,
+          "title": "Франция осудила запуск Ираном ракеты-носителя со спутником",
+          "url": "https://ria.ru/20190116/1549439345.html",
+          "score": 0.32362866799128825
+        },
+        {
+          "id": 423343,
+          "title": "Запуск спутников \"Канопус\" с \"Восточного\" намечен на II половину 2018 года",
+          "url": "https://ria.ru/20160428/1422066848.html",
+          "score": 0.3226467526678768
+        },
+        {
+          "id": 21124,
           "title": "Первый иранский спутник сгорел в слоях атмосферы ",
           "url": "https://iz.ru/news/450052",
-          "score": 0.32916363340345434
+          "score": 0.3213693460371397
         },
         {
-          "id": 44445,
+          "id": 291026,
           "title": "СБ ООН находится в ожидании запуска ракеты КНДР ",
           "url": "https://iz.ru/news/447745",
-          "score": 0.3224272376436785
+          "score": 0.3187253196483221
         },
         {
-          "id": 65709,
+          "id": 373169,
+          "title": "Белоруссия подтвердила готовность к запуску спутника",
+          "url": "https://iz.ru/news/489219",
+          "score": 0.318490115926282
+        },
+        {
+          "id": 131458,
+          "title": "Минобороны РФ опубликовало самые зрелищные запуски ракет",
+          "url": "https://iz.ru/news/636060",
+          "score": 0.3170934425521044
+        },
+        {
+          "id": 83731,
+          "title": "Тегеран отказался от помощи России в запуске своего спутника",
+          "url": "https://iz.ru/news/461593",
+          "score": 0.31702050840357854
+        },
+        {
+          "id": 473147,
+          "title": "Во Франции выпустят марку к 50-летию запуска первого спутника Земли",
+          "url": "https://ria.ru/20070913/78581641.html",
+          "score": 0.3165128403967105
+        },
+        {
+          "id": 293691,
+          "title": "КНДР запустила ракету в южном направлении",
+          "url": "https://ria.ru/20230531/kndr-1875210442.html",
+          "score": 0.31615998129397854
+        },
+        {
+          "id": 254730,
+          "title": "SpaceX отменила запуск Falcon 9 со спутником за две секунды до старта",
+          "url": "https://ria.ru/20201003/spacex-1578138340.html",
+          "score": 0.3139906110436348
+        },
+        {
+          "id": 27464,
+          "title": "В \"Роскосмосе\" рассказали о подготовке к запуску спутников OneWeb с Куру",
+          "url": "https://ria.ru/20190130/1550117048.html",
+          "score": 0.311225833030906
+        },
+        {
+          "id": 429939,
           "title": "С космодрома Восточный запустят американские и немецкие спутники",
           "url": "https://iz.ru/691707/2018-01-04/s-kosmodroma-vostochnyi-zapustiat-amerikanskie-i-nemetckie-sputniki",
-          "score": 0.31256228368129285
+          "score": 0.3081619717026535
         },
         {
-          "id": 1572,
+          "id": 424763,
+          "title": "Роскосмос ускорит сроки запуск первого спутника системы \"Сфера\"",
+          "url": "https://ria.ru/20211031/roskosmos-1757089788.html",
+          "score": 0.3080795892851157
+        },
+        {
+          "id": 144406,
+          "title": "Китай успешно запустил ракету-носитель «Чанчжэн-2» с тремя спутниками",
+          "url": "https://iz.ru/651998/2017-09-29/kitai-uspeshno-zapustil-raketu-nositel-chanchzhen-2-s-tremia-sputnikami",
+          "score": 0.30742945519525766
+        },
+        {
+          "id": 391259,
+          "title": "Запуск «Союза» в Плесецке не переносился",
+          "url": "https://iz.ru/news/498456",
+          "score": 0.3070032693007712
+        },
+        {
+          "id": 123964,
+          "title": "Ангольский спутник связи AngoSat-1 запустят с Байконура 26 декабря",
+          "url": "https://ria.ru/20171124/1509530428.html",
+          "score": 0.3067478795630335
+        },
+        {
+          "id": 9949,
           "title": "ВВС США готовы привлечь SpaceX к запуску военных спутников",
           "url": "https://iz.ru/news/678344",
-          "score": 0.31075893448715597
+          "score": 0.30631863151192457
         },
         {
-          "id": 23052,
-          "title": "Новейший спутник ВВС США отправился на орбиту",
-          "url": "https://iz.ru/news/410729",
-          "score": 0.3080570602583679
+          "id": 227085,
+          "title": "Израиль запустил военный спутник-шпион",
+          "url": "https://ria.ru/20160913/1476842268.html",
+          "score": 0.30574134468563313
         },
         {
-          "id": 42078,
-          "title": "Иран запустил новый спутник",
-          "url": "https://iz.ru/news/514167",
-          "score": 0.30551739398439837
+          "id": 172477,
+          "title": "Научный спутник запустят с нового российского космодрома",
+          "url": "https://ria.ru/20140604/1010636745.html",
+          "score": 0.3042961910910667
         },
         {
-          "id": 17314,
+          "id": 478255,
+          "title": "Космические войска смогут быстрее находить спутники, заявили в Минобороны",
+          "url": "https://ria.ru/20230614/sputniki-1878030527.html",
+          "score": 0.3042110744749137
+        },
+        {
+          "id": 2430,
+          "title": "SpaceX запустит спутники для ИИ на солнечной энергии, рассказал Маск",
+          "url": "https://ria.ru/20260122/spacex-2069690884.html",
+          "score": 0.3012147565095457
+        },
+        {
+          "id": 113528,
           "title": "Россия: Пхеньян игнорирует правила ООН",
           "url": "https://iz.ru/news/521398",
-          "score": 0.30227438027841685
+          "score": 0.29927660924990607
         },
         {
-          "id": 35350,
+          "id": 275847,
+          "title": "Иран запустил новый спутник",
+          "url": "https://iz.ru/news/514167",
+          "score": 0.29874617554727384
+        },
+        {
+          "id": 150698,
+          "title": "Новейший спутник ВВС США отправился на орбиту",
+          "url": "https://iz.ru/news/410729",
+          "score": 0.2982909206828822
+        },
+        {
+          "id": 13242,
+          "title": "Запуск седьмого навигационного спутника Индии запланирован на апрель",
+          "url": "https://ria.ru/20160310/1387732468.html",
+          "score": 0.29703691774880486
+        },
+        {
+          "id": 229030,
+          "title": "Китай и Венесуэла договорились о выводе на орбиту третьего спутника",
+          "url": "https://ria.ru/20141006/1027062199.html",
+          "score": 0.2955790655842099
+        },
+        {
+          "id": 15963,
+          "title": "Запуск российской ракеты-носителя «Союз» с Куру перенесен на 9 марта ",
+          "url": "https://iz.ru/716604/2018-03-05/zapusk-rossiiskoi-rakety-nositelia-soiuz-s-kuru-perenesen-na-9-marta",
+          "score": 0.2952571312582554
+        },
+        {
+          "id": 285663,
+          "title": "Украина планирует запустить космический спутник связи в 2017 году",
+          "url": "https://ria.ru/20161208/1483157084.html",
+          "score": 0.29419420927306805
+        },
+        {
+          "id": 284112,
+          "title": "Один из новейших спутников \"Глонасс-М\" забарахлил еще на земле",
+          "url": "https://iz.ru/news/458747",
+          "score": 0.2932330915172863
+        },
+        {
+          "id": 198306,
+          "title": "Запуск «Протона» с голландским спутником NSS-14 отложили",
+          "url": "https://iz.ru/news/510790",
+          "score": 0.2931850198261344
+        },
+        {
+          "id": 231458,
           "title": "Токио готов сбить спутник или ракету КНДР",
           "url": "https://iz.ru/news/445900",
-          "score": 0.29833570403882076
+          "score": 0.2931283497236896
         },
         {
-          "id": 46121,
-          "title": "СМИ: Китай успешно запустил первый спутник по изучению микрогравитации",
-          "url": "https://ria.ru/20160406/1403232688.html",
-          "score": 0.2946272431961423
+          "id": 181904,
+          "title": "SpaceX запустила Falcon-9 со спутниками OneWeb",
+          "url": "https://ria.ru/20230110/oneweb-1843805525.html",
+          "score": 0.29259026844216934
         },
         {
-          "id": 8573,
-          "title": "Стала известна основная версия неудачного запуска с Восточного",
-          "url": "https://iz.ru/679170/2017-12-05/stala-izvestnaia-osnovnaia-versiia-neudachnogo-zapuska-s-vostochnogo",
-          "score": 0.2924831971947688
-        },
-        {
-          "id": 23004,
-          "title": "Помпео прокомментировал запуск Ираном военного спутника",
-          "url": "https://ria.ru/20200422/1570428345.html",
-          "score": 0.29010987424987505
-        },
-        {
-          "id": 29198,
-          "title": "Неудачный запуск спутника связи не повлияет на планы Роскосмоса ",
-          "url": "https://iz.ru/news/497770",
-          "score": 0.2865064021851876
-        },
-        {
-          "id": 63803,
-          "title": "В США считают, что КНДР могла неудачно запустить космический спутник",
-          "url": "https://ria.ru/20060707/51055684.html",
-          "score": 0.28459256837785835
-        },
-        {
-          "id": 30652,
-          "title": "В Кремле анализируют ситуацию с неудачными космическими пусками",
-          "url": "https://iz.ru/689389/2017-12-28/v-kremle-analiziruiut-situatciiu-s-neudachnymi-kosmicheskimi-puskami",
-          "score": 0.2842663790422442
-        },
-        {
-          "id": 70823,
-          "title": "«Роскосмос» испытает новый спутник-разведчик в 2018 году",
-          "url": "https://iz.ru/685511/2017-12-20/roskosmos-ispytaet-novyi-sputnik-razvedchik-v-2018-godu",
-          "score": 0.2783825528341745
-        },
-        {
-          "id": 81716,
-          "title": "Первый запуск ракеты с космодрома \"Восточный\". Прямая трансляция",
-          "url": "https://ria.ru/20160427/1420863329.html",
-          "score": 0.27705747617985466
-        },
-        {
-          "id": 60206,
-          "title": "ГЛОНАСС удалось взять себя в руки",
-          "url": "https://iz.ru/news/401381",
-          "score": 0.2724559654653626
-        },
-        {
-          "id": 58678,
-          "title": "Самый мощный российский спутник связи запущен с Байконура",
-          "url": "https://iz.ru/news/497713",
-          "score": 0.2719401827210559
-        },
-        {
-          "id": 71681,
-          "title": "«Протон-М» вывел на орбиту американский спутник",
-          "url": "https://iz.ru/604006/2017-06-08/proton-m-vyvel-na-orbitu-amerikanskii-sputnik",
-          "score": 0.2708388002707307
-        },
-        {
-          "id": 54580,
-          "title": "Индия хочет занять десятую часть рынка космических запусков",
-          "url": "https://iz.ru/news/407770",
-          "score": 0.2658863367620258
-        },
-        {
-          "id": 79698,
-          "title": "Иран работает над созданием еще четырех спутников",
-          "url": "https://iz.ru/news/444492",
-          "score": 0.2610911334127356
-        },
-        {
-          "id": 49458,
-          "title": "США планируют начать слежку за КНДР при помощи коммерческих спутников",
-          "url": "https://iz.ru/616147/2017-07-07/ssha-planiruiut-nachat-slezhku-za-kndr-pri-pomoshchi-kommercheskikh-sputnikov",
-          "score": 0.2554659790605934
-        },
-        {
-          "id": 56196,
-          "title": "Запуск ракеты \"Союз\" с космодрома Куру отменен по техническим причинам",
-          "url": "https://ria.ru/20160425/1419194904.html",
-          "score": 0.2547806377270966
-        },
-        {
-          "id": 74373,
-          "title": "Европейский спутник Sentinel-3b запустят с космодрома Плесецк в апреле",
-          "url": "https://iz.ru/688447/2017-12-26/evropeiskii-sputnik-sentinel-3b-zapustiat-s-kosmodroma-plesetck-v-aprele",
-          "score": 0.2546446373958799
-        },
-        {
-          "id": 53107,
-          "title": "Иран запустил в космос свой первый спутник",
-          "url": "https://iz.ru/news/444015",
-          "score": 0.25384792696861175
-        },
-        {
-          "id": 14283,
-          "title": "Индия произвела успешный запуск ракеты PSLV-C38 c 31 спутником",
-          "url": "https://iz.ru/610024/2017-06-23/indiia-proizvela-uspeshnyi-zapusk-rakety-pslv-c38-c-31-sputnikom",
-          "score": 0.2511597488993197
-        },
-        {
-          "id": 20832,
-          "title": "Названа причина аварийного запуска спутников \"Глонасс-М\" ",
-          "url": "https://iz.ru/news/482938",
-          "score": 0.24890033780932652
-        },
-        {
-          "id": 44685,
-          "title": "США расценивают запуск ракеты Ираном как провокацию ",
-          "url": "https://iz.ru/625123/2017-07-27/ssha-rastcenivaiut-zapusk-rakety-iranom-kak-provokatciiu",
-          "score": 0.24693795160848658
-        },
-        {
-          "id": 38466,
-          "title": " Метеорологический спутник нового поколения запустили в США",
-          "url": "https://iz.ru/672543/2017-11-18/meteorologicheskii-sputnik-novogo-pokoleniia-zapustili-ssha",
-          "score": 0.2451906930702556
-        },
-        {
-          "id": 8043,
-          "title": "Китай готовит к запуску свой третий навигационный спутник",
-          "url": "https://iz.ru/news/464712",
-          "score": 0.24457950365063807
-        },
-        {
-          "id": 80398,
-          "title": "В Сибири упал осколок метеорита",
-          "url": "https://iz.ru/news/521877",
-          "score": 0.2433611655526709
-        },
-        {
-          "id": 82380,
-          "title": "Пентагон наращивает группировку системы НАВСТАР",
-          "url": "https://iz.ru/news/387134",
-          "score": 0.24303593146764207
-        },
-        {
-          "id": 47991,
-          "title": "Ракета Atlas V с секретным спутником США стартовала с космодрома",
-          "url": "https://iz.ru/658750/2017-10-15/raketa-atlas-v-s-sekretnym-sputnikom-ssha-startovala-s-kosmodroma",
-          "score": 0.24176539753437246
-        },
-        {
-          "id": 45133,
-          "title": "Иран строит амбициозные планы в космической сфере ",
-          "url": "https://iz.ru/news/418228",
-          "score": 0.240839229302615
-        },
-        {
-          "id": 11582,
-          "title": "Источник сообщил о переносе старта \"Союза\" с Байконура на две недели",
-          "url": "https://ria.ru/20210717/kosmos-1741632558.html",
-          "score": 0.2373100872844296
-        },
-        {
-          "id": 36675,
-          "title": "КНР вывела на орбиту новый спутник «Фэнъюнь-3Д» ",
-          "url": "https://iz.ru/671211/2017-11-15/knr-vyvela-na-orbitu-novyi-sputnik-feniun-3d",
-          "score": 0.2369338411125028
-        },
-        {
-          "id": 16066,
-          "title": "Китай запустил еще один спутник для системы «Бэйдоу»",
-          "url": "https://iz.ru/news/608027",
-          "score": 0.2345279542344835
-        },
-        {
-          "id": 64906,
-          "title": "США запустили высокоточный разведывательный спутник",
-          "url": "https://iz.ru/news/434359",
-          "score": 0.2336208175363807
-        },
-        {
-          "id": 9120,
-          "title": "Погода не дает украинской ракете взять \"Морской старт\"",
-          "url": "https://iz.ru/news/413024",
-          "score": 0.23199359912406692
-        },
-        {
-          "id": 48353,
-          "title": "Ракета «Рокот» вывела на орбиту европейский спутник Sentinel",
-          "url": "https://iz.ru/658372/raketa-rokot-vyvela-na-orbitu-evropeiskii-sputnik-sentinel",
-          "score": 0.2313476054610309
-        },
-        {
-          "id": 45662,
-          "title": "Обама ждет от мира решительного отпора запуску ракеты КНДР",
-          "url": "https://iz.ru/news/448196",
-          "score": 0.2260217642167709
-        },
-        {
-          "id": 49946,
-          "title": "При аварийном запуске ракеты-носителя с Байконура никто не пострадал",
-          "url": "https://ria.ru/20060727/51890880.html",
-          "score": 0.22466485200957353
-        },
-        {
-          "id": 24517,
-          "title": "Установлена причина неудачного запуска южнокорейского спутника ",
-          "url": "https://iz.ru/news/457287",
-          "score": 0.22456569238171592
-        },
-        {
-          "id": 12659,
-          "title": "Ракета-носитель «Протон-М» вывела на орбиту американский спутник связи",
-          "url": "https://iz.ru/news/559567",
-          "score": 0.22358210325568745
-        },
-        {
-          "id": 35608,
-          "title": "Второй запуск ракеты-носителя «Протон-М» назначен на 19 марта",
-          "url": "https://iz.ru/news/583232",
-          "score": 0.22317933480779306
-        },
-        {
-          "id": 51490,
-          "title": "США хотят сбить неуправляемый спутник-шпион",
-          "url": "https://iz.ru/news/418577",
-          "score": 0.22270800369399163
+          "id": 364376,
+          "title": "\"Роскосмос\" сообщил дату запуска с Байконура спутника \"Электро-Л\" № 5",
+          "url": "https://ria.ru/20260208/sputnik-2073041384.html",
+          "score": 0.2916854458371264
         }
       ]
     },
     {
       "query": "московский авиационный институт",
-      "total": 13033,
+      "total": 73836,
       "query_type": "fuzzy",
       "results": [
         {
-          "id": 30514,
+          "id": 153725,
+          "title": "Минобрнауки: и.о. ректора МАИ добровольно сложил с себя полномочия",
+          "url": "https://ria.ru/20160328/1398635500.html",
+          "score": 0.355553882002131
+        },
+        {
+          "id": 67242,
+          "title": "В Крыму объявили авиационную опасность",
+          "url": "https://ria.ru/20260221/opasnost-2075969682.html",
+          "score": 0.32797225281334946
+        },
+        {
+          "id": 283114,
+          "title": "Япония вводит ограничения против 49 российских компаний и организаций",
+          "url": "https://ria.ru/20230127/yaponiya-1847748907.html",
+          "score": 0.3147838757481447
+        },
+        {
+          "id": 47925,
+          "title": "В Краснодарском крае отменили авиационную опасность",
+          "url": "https://ria.ru/20260221/opasnost-2075976081.html",
+          "score": 0.3101955494606788
+        },
+        {
+          "id": 200273,
           "title": "Пожар в Московском авиационном институте ликвидирован",
           "url": "https://iz.ru/692899/2018-01-08/pozhar-v-moskovskom-aviatcionnom-institute-likvidirovan",
-          "score": 0.3012238465399381
+          "score": 0.30219034742265777
         },
         {
-          "id": 79598,
+          "id": 197820,
+          "title": "В Херсонской области отменили авиационную опасность",
+          "url": "https://ria.ru/20240612/opasnost-1952388003.html",
+          "score": 0.2999924468302478
+        },
+        {
+          "id": 10001,
+          "title": "Московский авиационный институт эвакуировали после звонка о бомбе",
+          "url": "https://ria.ru/20140211/994256132.html",
+          "score": 0.29950205355226334
+        },
+        {
+          "id": 346753,
+          "title": "В Орловской области объявили авиационную опасность",
+          "url": "https://ria.ru/20250706/trevoga-2027439944.html",
+          "score": 0.29376151172206083
+        },
+        {
+          "id": 119329,
+          "title": "В Орловской области объявили авиационную опасность ",
+          "url": "https://ria.ru/20250609/opasnost-2021694353.html",
+          "score": 0.29341131499534057
+        },
+        {
+          "id": 198995,
+          "title": "В Херсонской области отменили авиационную опасность",
+          "url": "https://ria.ru/20240609/svo-1951776736.html",
+          "score": 0.286276609538915
+        },
+        {
+          "id": 337052,
+          "title": "В Воронежской области снова объявили авиационную опасность",
+          "url": "https://ria.ru/20250208/opasnost-1998162368.html",
+          "score": 0.2733754980139673
+        },
+        {
+          "id": 169785,
+          "title": "В Херсонской области объявили авиационную опасность",
+          "url": "https://ria.ru/20250219/opasnost-2000294542.html",
+          "score": 0.27271868279448597
+        },
+        {
+          "id": 202841,
+          "title": "В Херсонской области объявили авиационную опасность ",
+          "url": "https://ria.ru/20240612/opasnost-1952382486.html",
+          "score": 0.2711662747937382
+        },
+        {
+          "id": 107509,
+          "title": "В Херсонской области объявили авиационную опасность",
+          "url": "https://ria.ru/20240609/opasnost-1951769961.html",
+          "score": 0.26936448705780686
+        },
+        {
+          "id": 120408,
+          "title": "В Крыму объявили авиационную опасность",
+          "url": "https://ria.ru/20250630/opasnost-2026394219.html",
+          "score": 0.2680988763215126
+        },
+        {
+          "id": 474139,
+          "title": "Источник сообщил о шести пострадавших в ДТП на Киевском шоссе в Москве",
+          "url": "https://ria.ru/20180104/1512145238.html",
+          "score": 0.26568609168930063
+        },
+        {
+          "id": 207908,
+          "title": "В Ростовской области объявили авиационную опасность",
+          "url": "https://ria.ru/20250206/opasnost-1997801106.html",
+          "score": 0.26438095072030937
+        },
+        {
+          "id": 55187,
+          "title": "В Херсонской области объявили авиационную опасность",
+          "url": "https://ria.ru/20240630/opasnost-1956505426.html",
+          "score": 0.2618411225550093
+        },
+        {
+          "id": 538423,
+          "title": "Медведев в Центральном институте авиационного моторостроения",
+          "url": "https://ria.ru/20130226/924718870.html",
+          "score": 0.25682923978959454
+        },
+        {
+          "id": 179181,
+          "title": "В Херсонской области объявили авиационную опасность",
+          "url": "https://ria.ru/20240405/opasnost-1938082080.html",
+          "score": 0.2530090009107823
+        },
+        {
+          "id": 469168,
+          "title": "На Кубани объявили авиационную опасность",
+          "url": "https://ria.ru/20250227/opasnost-2001965231.html",
+          "score": 0.24666964616967427
+        },
+        {
+          "id": 358441,
+          "title": "Международный авиационно-космический салон «МАКС – 2009» в Жуковском",
+          "url": "https://ria.ru/20090810/180394780.html",
+          "score": 0.23909029746740906
+        },
+        {
+          "id": 363460,
+          "title": "В Воронежской области объявили авиационную опасность",
+          "url": "https://ria.ru/20240610/opasnost-1951948422.html",
+          "score": 0.23793633372420087
+        },
+        {
+          "id": 519422,
           "title": "Четыре человека пострадали в ДТП с двумя автобусами в Москве",
           "url": "https://iz.ru/news/666143",
-          "score": 0.23930005032667936
+          "score": 0.23558786065256557
         },
         {
-          "id": 32845,
+          "id": 214894,
           "title": "На востоке столицы рабочие упали с лесов ",
           "url": "https://iz.ru/news/481181",
-          "score": 0.23830221162389018
+          "score": 0.23306886357601259
         },
         {
-          "id": 22064,
+          "id": 144523,
           "title": "Авиасалон МАКС-2024 отменили",
           "url": "https://ria.ru/20240625/maks-1955433635.html",
-          "score": 0.23121923619760634
+          "score": 0.23026573617272555
         },
         {
-          "id": 44412,
+          "id": 360468,
+          "title": "Вертолет Ка-32 направили для тушения пожара во Фрязино",
+          "url": "https://ria.ru/20240624/pozhar-1955113141.html",
+          "score": 0.22921896199875189
+        },
+        {
+          "id": 108007,
+          "title": "В Херсонской области объявили авиационную опасность",
+          "url": "https://ria.ru/20240405/opasnost-1938130069.html",
+          "score": 0.22852442354889632
+        },
+        {
+          "id": 46489,
+          "title": "В Херсонской области отменили авиационную опасность",
+          "url": "https://ria.ru/20240405/opasnost-1938090985.html",
+          "score": 0.22814810740669803
+        },
+        {
+          "id": 290854,
           "title": "На московской стройплощадке найдена авиабомба",
           "url": "https://iz.ru/news/384550",
-          "score": 0.23012108705998588
+          "score": 0.22359395827287107
         },
         {
-          "id": 65241,
+          "id": 426997,
           "title": "Рособрнадзор лишил аккредитации московский Институт иностранных языков",
           "url": "https://iz.ru/628497/2017-08-04/rosobrnadzor-lishil-akkreditatcii-moskovskii-institut-inostrannykh-iazykov",
-          "score": 0.20830250595167782
+          "score": 0.22002476461178994
         },
         {
-          "id": 53784,
+          "id": 203440,
+          "title": "ВВС России готовят самый масштабный показ авиационной и боевой техники",
+          "url": "https://ria.ru/20070807/70484696.html",
+          "score": 0.21515284979951657
+        },
+        {
+          "id": 62911,
+          "title": "У московских авиамедицинских бригад появится больше пилотов",
+          "url": "https://ria.ru/20190117/1549498794.html",
+          "score": 0.21501235680763428
+        },
+        {
+          "id": 247860,
+          "title": "Пятый день МАКС-2021. Трансляция",
+          "url": "https://ria.ru/20210724/translyatsiya-1742658954.html",
+          "score": 0.21336773554117383
+        },
+        {
+          "id": 486275,
+          "title": "В Воронежской области объявили авиационную опасность",
+          "url": "https://ria.ru/20240613/opasnost-1952611148.html",
+          "score": 0.21276492397572833
+        },
+        {
+          "id": 81661,
+          "title": "Источник опроверг слухи о взрыве на нефтезаводе в Москве",
+          "url": "https://ria.ru/20140506/1006691814.html",
+          "score": 0.2122816018780468
+        },
+        {
+          "id": 275505,
+          "title": "В Воронежской области объявили авиационную опасность",
+          "url": "https://ria.ru/20240618/opasnost-1953745171.html",
+          "score": 0.21096910897775903
+        },
+        {
+          "id": 203077,
+          "title": "На юге Москвы произошло ДТП с двумя автобусами",
+          "url": "https://ria.ru/20170220/1488386365.html",
+          "score": 0.21043801794420022
+        },
+        {
+          "id": 286217,
+          "title": "Стало известно, когда пройдет следующий авиасалон МАКС",
+          "url": "https://ria.ru/20240625/aviasalon-1955449750.html",
+          "score": 0.204960871430003
+        },
+        {
+          "id": 266096,
+          "title": "На Кубани объявили авиационную опасность",
+          "url": "https://ria.ru/20250705/opasnost-2027409107.html",
+          "score": 0.20308423318786
+        },
+        {
+          "id": 427699,
+          "title": "МАК собрал комиссию для расследования крушения самолета в Подмосковье",
+          "url": "https://ria.ru/20170529/1495307790.html",
+          "score": 0.2023187820274134
+        },
+        {
+          "id": 352443,
           "title": "Рособрнадзор лишил аккредитации столичный Институт бизнеса и дизайна",
           "url": "https://iz.ru/634491/2017-08-18/rosobrnadzor-lishil-akkreditatcii-stolichnyi-institut-biznesa-i-dizaina",
-          "score": 0.1915936131639965
+          "score": 0.20015137796477958
         },
         {
-          "id": 41632,
-          "title": "В Ставропольском крае объявляли авиационную опасность",
-          "url": "https://iz.ru/2190287/2026-10-25/v-stavropolskom-krae-obiavliali-aviatcionnuiu-opasnost",
-          "score": 0.18960072548853585
+          "id": 179311,
+          "title": "В Краснодарском крае объявили авиационную опасность",
+          "url": "https://ria.ru/20260221/opasnost-2075969541.html",
+          "score": 0.1998243366945361
         },
         {
-          "id": 79183,
-          "title": "Скончался политолог Валерий Хомяков",
-          "url": "https://iz.ru/news/645946",
-          "score": 0.18342405232156314
+          "id": 202289,
+          "title": "Путин поручил увеличить авиационную подвижность населения к 2030 году",
+          "url": "https://ria.ru/20240401/aviatsiya-1937082289.html",
+          "score": 0.19975326608535507
         },
         {
-          "id": 1442,
-          "title": "МИФИ победил в чемпионате WorldSkills Russia",
-          "url": "https://iz.ru/678201/2017-12-02/universitet-mifi-pobedil-v-chempionate-worldskills-russia",
-          "score": 0.18118090903424797
+          "id": 539719,
+          "title": "Медведев посетил институт авиационного моторостроения в Лыткарино",
+          "url": "https://ria.ru/20130226/924713688.html",
+          "score": 0.19876526126063881
         },
         {
-          "id": 19404,
-          "title": "В Грузии разбился учебный вертолет ",
-          "url": "https://iz.ru/news/468768",
-          "score": 0.17487752264737583
+          "id": 135942,
+          "title": "В Госдуме прокомментировали введение Японией новых антироссийских санкций",
+          "url": "https://ria.ru/20230127/sanktsii-1847836834.html",
+          "score": 0.1960612295004286
         },
         {
-          "id": 29311,
-          "title": "Путин: РФ готова к сотрудничеству в авиационно-космической сфере",
-          "url": "https://iz.ru/620633/putin-rf-gotova-k-sotrudnichestvu-v-aviatcionno-kosmicheskoi-sfere",
-          "score": 0.17294636468222177
+          "id": 75304,
+          "title": "Пресс-конференция, посвященная авиационному салону \"МАКС-2009\"",
+          "url": "https://ria.ru/20090810/180319182.html",
+          "score": 0.19464770818945373
         },
         {
-          "id": 2604,
-          "title": "Ио гендиректора ЦНИИмаш назначен Александр Мильковский",
-          "url": "https://ria.ru/20140227/997357170.html",
-          "score": 0.1726981749614857
+          "id": 275420,
+          "title": "Пресс-конференция, посвященная авиационному салону \"МАКС-2009\"",
+          "url": "https://ria.ru/20090810/180316322.html",
+          "score": 0.19464770818945373
         },
         {
-          "id": 55247,
-          "title": "Пресс-конференция, посвященная авиакосмическому салону \"МАКС-2009\"",
-          "url": "https://ria.ru/20090807/180093765.html",
-          "score": 0.16323662636052752
+          "id": 475757,
+          "title": "Московский студент напал с ножом на сотрудника Сбербанка",
+          "url": "https://iz.ru/649409/2017-09-23/moskovskii-student-napal-s-nozhom-na-sotrudnika-sberbanka",
+          "score": 0.19382415396139718
         },
         {
-          "id": 75550,
-          "title": "Рособрнадзор запретил 10 московским вузам принимать студентов",
-          "url": "https://iz.ru/news/586852",
-          "score": 0.16137463334945748
-        },
-        {
-          "id": 80867,
-          "title": "Минобрнауки назвало срок перехода ведущих вузов на новую модель обучения",
-          "url": "https://ria.ru/20250711/vuz-2028620912.html",
-          "score": 0.15776604268828304
-        },
-        {
-          "id": 23083,
-          "title": "Международный авиационно-космический салон МАКС. Справка",
-          "url": "https://ria.ru/20090804/179735670.html",
-          "score": 0.15606065677185244
-        },
-        {
-          "id": 68097,
-          "title": "Московский налоговый институт эвакуировали из-за сообщения о бомбе",
-          "url": "https://iz.ru/news/676892",
-          "score": 0.15457861003969434
-        },
-        {
-          "id": 51416,
-          "title": "В Москве ингушские студенты зарезали своего осетинского сокурсника",
-          "url": "https://iz.ru/news/439440",
-          "score": 0.15318831966251997
-        },
-        {
-          "id": 51273,
-          "title": "Бывший президент АвтоВАЗа возглавил ЦАГИ",
-          "url": "https://iz.ru/news/462848",
-          "score": 0.15318449789809568
-        },
-        {
-          "id": 78025,
-          "title": "Поднят код авиационной опасности вулкана Ключевской на Камчатке",
-          "url": "https://iz.ru/news/674462",
-          "score": 0.15085998922737773
-        },
-        {
-          "id": 70356,
-          "title": "Выживший в иркутской тайге летчик работает в авиационной сфере четыре года",
-          "url": "https://ria.ru/20260806/letchik-2109435343.html",
-          "score": 0.15070863291144165
-        },
-        {
-          "id": 81998,
-          "title": "Египет предоставил  сертификат типа на российский Sukhoj Superjet 100",
-          "url": "https://iz.ru/news/634600",
-          "score": 0.14958374194642363
-        },
-        {
-          "id": 51137,
-          "title": "Не менее пяти человек пострадали в ДТП в «новой Москве»",
-          "url": "https://iz.ru/613518/2017-07-01/ne-menee-piati-chelovek-postradali-v-dtp-v-novoi-moskve",
-          "score": 0.14848874516936483
-        },
-        {
-          "id": 18474,
-          "title": "Пострадавших при пожаре в ТЦ «Персей» эвакуируют вертолетами",
-          "url": "https://iz.ru/728232/2018-04-04/postradavshikh-pri-pozhare-v-ttc-persei-evakuiruiut-vertoletami",
-          "score": 0.14810130124772422
-        },
-        {
-          "id": 74312,
-          "title": "Пресс-конференция Виктора Христенко",
-          "url": "https://ria.ru/20090810/180315914.html",
-          "score": 0.14657104137219315
-        },
-        {
-          "id": 41649,
-          "title": "ДОСААФ опровергло принадлежность упавшего в Балашихе Ан-2 обществу",
-          "url": "https://iz.ru/640678/2017-09-02/dosaaf-oproverg-prinadlezhnost-upavshego-v-balashikhe-2-obshchestvu",
-          "score": 0.1443818083623187
-        },
-        {
-          "id": 40553,
-          "title": "Скончался глава легендарного концерна \"Ил\", сообщил Рогозин",
-          "url": "https://ria.ru/20140515/1007921054.html",
-          "score": 0.14301519406122803
-        },
-        {
-          "id": 20920,
-          "title": "В Калининградской области потерпел аварию самолет Су-24",
-          "url": "https://iz.ru/news/382771",
-          "score": 0.14219152336271362
-        },
-        {
-          "id": 11075,
-          "title": "Церемония закрытия АрМИ-2017 прошла на полигоне Алабино. Видео",
-          "url": "https://iz.ru/631872/2017-08-12/tceremoniia-zakrytiia-armi-2017-prokhodit-na-poligone-alabino-transliatciia",
-          "score": 0.140950902569353
-        },
-        {
-          "id": 77204,
-          "title": "Рособрнадзор приостановил действие образовательной лицензии МИТРО",
-          "url": "https://iz.ru/709733/2018-02-16/rosobrnadzor-priostanovil-deistvie-obrazovatelnoi-litcenzii-mitro",
-          "score": 0.14004742903757086
-        },
-        {
-          "id": 35182,
-          "title": "Россия готова рассмотреть возможность поставки Ирану боевой авиации",
-          "url": "https://ria.ru/20090819/181571970.html",
-          "score": 0.139429681099887
-        },
-        {
-          "id": 25425,
-          "title": "Иркутский аэропорт оштрафовали на 30 тысяч рублей ",
-          "url": "https://iz.ru/news/459913",
-          "score": 0.13856302693321831
-        },
-        {
-          "id": 56104,
-          "title": "Путину для ратификации представлен протокол к соглашению с САР об авиагруппе",
-          "url": "https://iz.ru/613087/2017-06-30/putinu-dlia-ratifikatcii-predstavlen-protokol-k-soglasheniiu-s-sar-ob-aviagruppe",
-          "score": 0.1380944744099437
-        },
-        {
-          "id": 81186,
-          "title": "Росавиации расширяют полномочия",
-          "url": "https://iz.ru/news/699605",
-          "score": 0.13612154700162116
-        },
-        {
-          "id": 56496,
-          "title": "В Новой Москве к тушению пожара привлекли два вертолета",
-          "url": "https://ria.ru/20200428/1570682939.html",
-          "score": 0.13597481573350972
-        },
-        {
-          "id": 53116,
-          "title": "В Сирию доставлено почти 1 млн т груза материальных средств",
-          "url": "https://iz.ru/637199/2017-08-25/v-siriiu-dostavleno-pochti-1-mln-tonn-gruza-materialnykh-sredstv",
-          "score": 0.13562791099938007
-        },
-        {
-          "id": 61272,
-          "title": "Пожар в московском торговом центре «Синдика» локализован",
-          "url": "https://iz.ru/656090/2017-10-08/pozhar-v-moskovskom-torgovom-tcentre-sindika-lokalizovan",
-          "score": 0.13536084196002407
-        },
-        {
-          "id": 72941,
-          "title": "В Казани построят новый авиазавод",
-          "url": "https://iz.ru/news/527142",
-          "score": 0.13503048647336602
-        },
-        {
-          "id": 33105,
-          "title": "Запах гари в Москве может быть связан с пожарами в соседних регионах",
-          "url": "https://ria.ru/20070821/72752184.html",
-          "score": 0.1345769105082785
-        },
-        {
-          "id": 42397,
-          "title": "Двенадцать новейших истребителей Су-35С поступили на вооружение ВВС РФ",
-          "url": "https://ria.ru/20140212/994397812.html",
-          "score": 0.13315271791008323
-        },
-        {
-          "id": 47515,
-          "title": "Умерла Татьяна Лиознова",
-          "url": "https://iz.ru/news/502423",
-          "score": 0.1323399579524135
-        },
-        {
-          "id": 714,
-          "title": "Superjet ожидает новых заказчиков",
-          "url": "https://iz.ru/news/556100",
-          "score": 0.1322305273055687
-        },
-        {
-          "id": 59720,
-          "title": "Беспилотники составят почти половину российской боевой авиации",
-          "url": "https://ria.ru/20090805/179779333.html",
-          "score": 0.13063475368248403
-        },
-        {
-          "id": 24331,
-          "title": "Пилот упавшего в Сочи вертолета мог проводить незаконные экскурсии",
-          "url": "https://iz.ru/news/642256",
-          "score": 0.12991614215268085
-        },
-        {
-          "id": 51864,
-          "title": "Системы посадки упавшего в Ростове самолета работали в штатном режиме",
-          "url": "https://ria.ru/20160420/1415829297.html",
-          "score": 0.12889706746597848
-        },
-        {
-          "id": 71366,
-          "title": "Минобороны России закупает учебно-тренировочные вертолеты Ансат",
-          "url": "https://ria.ru/20060705/50953277.html",
-          "score": 0.12850519110500508
-        },
-        {
-          "id": 24022,
-          "title": "В аэропорту Пензы ввели временные ограничения",
-          "url": "https://ria.ru/20251122/aeroport-2056733225.html",
-          "score": 0.12824343646954434
-        },
-        {
-          "id": 44220,
-          "title": "Большинству самолетов Iran Air запрещены полеты над ЕС",
-          "url": "https://iz.ru/news/474095",
-          "score": 0.12805168235166905
-        },
-        {
-          "id": 69223,
-          "title": "Три человека пострадали в ДТП на юге Москвы",
-          "url": "https://iz.ru/727476/2018-04-02/tri-cheloveka-postradali-v-dtp-na-iuge-moskvy",
-          "score": 0.12774689703364425
+          "id": 30917,
+          "title": "Более 500 военных отразят \"массированные ракетные удары\" в Бурятии",
+          "url": "https://ria.ru/20150727/1149331802.html",
+          "score": 0.19380667210141664
         }
       ]
     },
     {
       "query": "московский && авиационный && институт",
-      "total": 50,
+      "total": 295,
       "query_type": "boolean",
       "results": [
         {
-          "id": 30514,
+          "id": 153725,
+          "title": "Минобрнауки: и.о. ректора МАИ добровольно сложил с себя полномочия",
+          "url": "https://ria.ru/20160328/1398635500.html",
+          "score": 0.355553882002131
+        },
+        {
+          "id": 283114,
+          "title": "Япония вводит ограничения против 49 российских компаний и организаций",
+          "url": "https://ria.ru/20230127/yaponiya-1847748907.html",
+          "score": 0.3147838757481447
+        },
+        {
+          "id": 200273,
           "title": "Пожар в Московском авиационном институте ликвидирован",
           "url": "https://iz.ru/692899/2018-01-08/pozhar-v-moskovskom-aviatcionnom-institute-likvidirovan",
-          "score": 0.3012238465399381
+          "score": 0.30219034742265777
         },
         {
-          "id": 79183,
-          "title": "Скончался политолог Валерий Хомяков",
-          "url": "https://iz.ru/news/645946",
-          "score": 0.18342405232156314
+          "id": 10001,
+          "title": "Московский авиационный институт эвакуировали после звонка о бомбе",
+          "url": "https://ria.ru/20140211/994256132.html",
+          "score": 0.29950205355226334
         },
         {
-          "id": 1442,
+          "id": 539719,
+          "title": "Медведев посетил институт авиационного моторостроения в Лыткарино",
+          "url": "https://ria.ru/20130226/924713688.html",
+          "score": 0.19876526126063881
+        },
+        {
+          "id": 135942,
+          "title": "В Госдуме прокомментировали введение Японией новых антироссийских санкций",
+          "url": "https://ria.ru/20230127/sanktsii-1847836834.html",
+          "score": 0.1960612295004286
+        },
+        {
+          "id": 475757,
+          "title": "Московский студент напал с ножом на сотрудника Сбербанка",
+          "url": "https://iz.ru/649409/2017-09-23/moskovskii-student-napal-s-nozhom-na-sotrudnika-sberbanka",
+          "score": 0.19382415396139718
+        },
+        {
+          "id": 51881,
+          "title": "От станции московского метро до Жуковского могут запустить электричку",
+          "url": "https://ria.ru/20130223/924333117.html",
+          "score": 0.1937440233519712
+        },
+        {
+          "id": 9024,
           "title": "МИФИ победил в чемпионате WorldSkills Russia",
           "url": "https://iz.ru/678201/2017-12-02/universitet-mifi-pobedil-v-chempionate-worldskills-russia",
-          "score": 0.18118090903424797
+          "score": 0.1854632270871479
         },
         {
-          "id": 80867,
+          "id": 11639,
+          "title": "\"Самым готовым вузом\" признали МАИ",
+          "url": "https://ria.ru/20161212/1113649643.html",
+          "score": 0.18428108279066976
+        },
+        {
+          "id": 344804,
+          "title": "Пожар возник в здании на территории МАИ в Москве",
+          "url": "https://iz.ru/692891/2018-01-08/pozhar-voznik-v-zdanii-na-territorii-mai-v-moskve",
+          "score": 0.1841433463293911
+        },
+        {
+          "id": 308861,
+          "title": "В РПЦ прокомментировали танец курсантов Ульяновского авиационного училища",
+          "url": "https://ria.ru/20180129/1513550923.html",
+          "score": 0.1832912444780491
+        },
+        {
+          "id": 516567,
+          "title": "Скончался политолог Валерий Хомяков",
+          "url": "https://iz.ru/news/645946",
+          "score": 0.18248121291185698
+        },
+        {
+          "id": 506850,
+          "title": "НИИ Минобороны в Люберцах может заняться расшифровкой \"черных ящиков\" Ми-8",
+          "url": "https://ria.ru/20160922/1477605646.html",
+          "score": 0.17990494962704673
+        },
+        {
+          "id": 229196,
+          "title": "\"Ростехнологии\" поучаствуют в развитии авиацентра в Жуковском",
+          "url": "https://ria.ru/20130215/923073966.html",
+          "score": 0.17910422274218532
+        },
+        {
+          "id": 198335,
+          "title": "RIAN.RU проведет трансляцию пресс-конференции на тему \"МАКС–2009\"",
+          "url": "https://ria.ru/20090810/180321997.html",
+          "score": 0.16989315671792543
+        },
+        {
+          "id": 434149,
+          "title": "Названы сроки массового запуска новой системы высшего образования",
+          "url": "https://ria.ru/20250711/minobrnauki-2028624819.html",
+          "score": 0.16942392475597345
+        },
+        {
+          "id": 445603,
+          "title": "Титов Константин Алексеевич. Биографическая справка",
+          "url": "https://ria.ru/20070827/75088492.html",
+          "score": 0.16832803744719718
+        },
+        {
+          "id": 53261,
+          "title": "Национальными исследовательскими университетами России станут 12 вузов",
+          "url": "https://ria.ru/20091008/187994823.html",
+          "score": 0.16823446183044935
+        },
+        {
+          "id": 527655,
           "title": "Минобрнауки назвало срок перехода ведущих вузов на новую модель обучения",
           "url": "https://ria.ru/20250711/vuz-2028620912.html",
-          "score": 0.15776604268828304
+          "score": 0.16123518497551226
         },
         {
-          "id": 23083,
+          "id": 524196,
+          "title": "Список участников проекта новой системы высшего образования могут расширить",
+          "url": "https://ria.ru/20250709/obrazovanie-2028079128.html",
+          "score": 0.15986268367060852
+        },
+        {
+          "id": 214783,
+          "title": "Источник: в Москве студент МАИ совершил самоубийство в общежитии",
+          "url": "https://ria.ru/20201020/suitsid-1580630456.html",
+          "score": 0.15889692978665057
+        },
+        {
+          "id": 234605,
+          "title": "В Москве вертолет эвакуировал пострадавшего в ДТП ребенка ",
+          "url": "https://iz.ru/640869/2017-09-03/v-moskve-vertolet-evakuiroval-postradavshego-v-dtp-rebenka",
+          "score": 0.15516918800020746
+        },
+        {
+          "id": 150892,
           "title": "Международный авиационно-космический салон МАКС. Справка",
           "url": "https://ria.ru/20090804/179735670.html",
-          "score": 0.15606065677185244
+          "score": 0.1544320889894266
         },
         {
-          "id": 47515,
+          "id": 167091,
+          "title": "СМИ сообщили, кто будет курировать авиапром в Минпромторге России",
+          "url": "https://ria.ru/20161224/1484503309.html",
+          "score": 0.15350617674546618
+        },
+        {
+          "id": 166052,
+          "title": "Россия перейдет на новую модель высшего образования, заявил Фальков",
+          "url": "https://ria.ru/20250615/obrazovanie-2022891338.html",
+          "score": 0.1504195762899656
+        },
+        {
+          "id": 324495,
+          "title": "Минобороны: выполнение гособоронзаказа за 2015 год достигло 98%",
+          "url": "https://ria.ru/20160311/1388341977.html",
+          "score": 0.14810842773839372
+        },
+        {
+          "id": 184137,
+          "title": "Российские студенты отправились в Европу без денег и связи",
+          "url": "https://iz.ru/730681/2018-04-11/rossiiskie-studenty-otpravilis-v-evropu-bez-deneg-i-sviazi",
+          "score": 0.14630595405521016
+        },
+        {
+          "id": 234315,
+          "title": "Бывший ректор МГТУ имени Баумана Александров станет президентом вуза",
+          "url": "https://ria.ru/20211006/rektor-1753424411.html",
+          "score": 0.1439736296711746
+        },
+        {
+          "id": 233997,
+          "title": "Биография Роллана Мартиросова",
+          "url": "https://ria.ru/20200228/1565316807.html",
+          "score": 0.1430596038858903
+        },
+        {
+          "id": 500147,
+          "title": "Около 15 гражданских вузов принимают участие в олимпиаде курсантов",
+          "url": "https://ria.ru/20160411/1407810495.html",
+          "score": 0.14227718944089512
+        },
+        {
+          "id": 56452,
+          "title": "Куда пойти учиться: список лучших вузов России",
+          "url": "https://iz.ru/news/378112",
+          "score": 0.1380668397183593
+        },
+        {
+          "id": 520822,
+          "title": "Путин участвует в открытии авиасалона \"МАКС-2007\"",
+          "url": "https://ria.ru/20070821/72759861.html",
+          "score": 0.13712163507764855
+        },
+        {
+          "id": 86144,
+          "title": "Фальков призвал расширить пилотный проект новой системы высшего образования",
+          "url": "https://ria.ru/20250710/pilot-2028400085.html",
+          "score": 0.13131021770423934
+        },
+        {
+          "id": 311154,
           "title": "Умерла Татьяна Лиознова",
           "url": "https://iz.ru/news/502423",
-          "score": 0.1323399579524135
+          "score": 0.12928867747027348
         },
         {
-          "id": 23017,
+          "id": 67491,
+          "title": "Минобрнауки направило в вузы рекомендации по профилактике кори",
+          "url": "https://ria.ru/20230515/profilaktika-1871889307.html",
+          "score": 0.12869634413424622
+        },
+        {
+          "id": 421858,
+          "title": "МИД России назвал заявления из Киева о Королеве фальсификацией истории ",
+          "url": "https://ria.ru/20230113/istoriya-1844748231.html",
+          "score": 0.12795776740396056
+        },
+        {
+          "id": 53842,
+          "title": "Эксперты ВПК определят методы борьбы с дронами",
+          "url": "https://iz.ru/613824/evgenii-deviatiarov/eksperty-vpk-rossii-do-kontca-goda-opredeliat-metody-borby-s-dronami",
+          "score": 0.12730205777544681
+        },
+        {
+          "id": 218657,
+          "title": "Российские ученые создали полимеры, способные заменить авиационные сплавы",
+          "url": "https://ria.ru/20170203/1487131781.html",
+          "score": 0.12544776225033027
+        },
+        {
+          "id": 90755,
+          "title": "Биография Алексея Варочко",
+          "url": "https://ria.ru/20170627/1497358532.html",
+          "score": 0.12329232642676373
+        },
+        {
+          "id": 60773,
+          "title": "При пожаре во Фрязино погибли два человека",
+          "url": "https://ria.ru/20240624/pozhar-1955111351.html",
+          "score": 0.11539801046826509
+        },
+        {
+          "id": 150483,
           "title": "Каждый второй выпускник, не нашедший работу, — юрист или экономист ",
           "url": "https://iz.ru/news/588041",
-          "score": 0.11416474432420075
+          "score": 0.11526830636788374
         },
         {
-          "id": 78418,
+          "id": 534181,
+          "title": "В России разработали систему, которая поможет адаптироваться на Марсе",
+          "url": "https://ria.ru/20260726/rossiya-2107153309.html",
+          "score": 0.11389496981003241
+        },
+        {
+          "id": 511897,
           "title": "В МАИ разрабатывают беспилотный вертолет для Венеры",
           "url": "https://ria.ru/20240112/venera-1920838925.html",
-          "score": 0.11172495814255264
+          "score": 0.1132832343702479
         },
         {
-          "id": 62741,
-          "title": "Бывший член Политбюро ЦК КПСС Егор Лигачев попал в реанимацию",
-          "url": "https://iz.ru/news/511116",
-          "score": 0.10724361693722127
+          "id": 2588,
+          "title": "Пилотов истребителей отправят в виртуальную реальность",
+          "url": "https://iz.ru/news/609159",
+          "score": 0.1129221608634412
         },
         {
-          "id": 33202,
-          "title": "В Москве представят главные цифровые новинки",
-          "url": "https://iz.ru/news/658988",
-          "score": 0.10537655832655572
+          "id": 125756,
+          "title": "Армейскую технику покроют сверхпрочной эмалью",
+          "url": "https://iz.ru/news/555558",
+          "score": 0.11248014594062888
         },
         {
-          "id": 79934,
-          "title": "Гражданская авиация: мифы и действительность",
-          "url": "https://iz.ru/news/341135",
-          "score": 0.09769402332028806
+          "id": 418770,
+          "title": "Умер сатирик Михаил Задорнов",
+          "url": "https://ria.ru/20171110/1508540607.html",
+          "score": 0.1124307431054471
         },
         {
-          "id": 13713,
-          "title": "Тележурналиста Андрея Разбаша похоронят сегодня на Лайковском кладбище",
-          "url": "https://iz.ru/news/382394",
-          "score": 0.09622922808823871
+          "id": 37183,
+          "title": "В Москве к 11 годам колонии приговорен украинский шпион",
+          "url": "https://iz.ru/news/599359",
+          "score": 0.11028697046275988
         },
         {
-          "id": 66203,
-          "title": "Госдума требует создать второе Министерство образования",
-          "url": "https://iz.ru/news/541135",
-          "score": 0.09621154741746615
+          "id": 323184,
+          "title": "Международный научный совет МИСиС начнет работу в марте",
+          "url": "https://ria.ru/20140227/997330733.html",
+          "score": 0.1099787484392953
         },
         {
-          "id": 35782,
-          "title": "Сатирик, актер и режиссер: скончался Михаил Задорнов",
-          "url": "https://ria.ru/20171110/1508576081.html",
-          "score": 0.09391594637537624
-        },
-        {
-          "id": 45098,
-          "title": "Инновационный пояс",
-          "url": "https://iz.ru/news/353682",
-          "score": 0.09256538781979659
-        },
-        {
-          "id": 66084,
-          "title": "В Подмосковье появится «лесной десант»",
-          "url": "https://iz.ru/news/498786",
-          "score": 0.08868038588773897
-        },
-        {
-          "id": 18470,
-          "title": "«Армату» вооружат разведывательным дроном",
-          "url": "https://iz.ru/news/645502",
-          "score": 0.08687491031039249
-        },
-        {
-          "id": 79278,
-          "title": "\"Бермудский треугольник\" на Большой Ленинградке",
-          "url": "https://iz.ru/news/330425",
-          "score": 0.08554305701050717
-        },
-        {
-          "id": 72162,
-          "title": "Орден - матери, телеканал - ребенку",
-          "url": "https://iz.ru/news/320261",
-          "score": 0.08473048868978263
-        },
-        {
-          "id": 48513,
-          "title": "Проба крыла",
-          "url": "https://iz.ru/news/333537",
-          "score": 0.0832498018514297
-        },
-        {
-          "id": 43553,
-          "title": "Совет Федерации и Госдума меняют ПАСЕ на Межпарламентский союз ",
-          "url": "https://iz.ru/news/584421",
-          "score": 0.07742694353666804
-        },
-        {
-          "id": 6570,
-          "title": "Мэрия так и не рассталась с ВЛКСМ",
-          "url": "https://iz.ru/news/342081",
-          "score": 0.07629680234670944
-        },
-        {
-          "id": 41490,
-          "title": "\"Это вам за теракты!\"",
-          "url": "https://iz.ru/583684/aleksandr-andriukhin/eto-vam-za-terakty",
-          "score": 0.07476002087477131
-        },
-        {
-          "id": 31901,
-          "title": "Воздушная тревога",
-          "url": "https://iz.ru/news/574376",
-          "score": 0.07143310360666226
-        },
-        {
-          "id": 61767,
-          "title": "Аварии и катастрофы военных самолетов в России в 2017-2020 годах",
-          "url": "https://ria.ru/20201021/samolety-1580822099.html",
-          "score": 0.07127305881481151
-        },
-        {
-          "id": 15533,
-          "title": "Авиакомпании попросят пассажиров указывать профессию при регистрации",
-          "url": "https://iz.ru/news/576245",
-          "score": 0.07085103804950581
-        },
-        {
-          "id": 48531,
-          "title": "Живые и мертвые",
-          "url": "https://iz.ru/news/265069",
-          "score": 0.06731934704500778
-        },
-        {
-          "id": 81893,
-          "title": "«Понять и полюбить человека можно только на уроках литературы»",
-          "url": "https://iz.ru/686546/anastasiia-rogova/poniat-i-poliubit-cheloveka-mozhno-tolko-na-urokakh-literatury",
-          "score": 0.06357176976358753
-        },
-        {
-          "id": 3503,
-          "title": "Бесхозное небо",
-          "url": "https://iz.ru/news/360819",
-          "score": 0.06322254710417677
-        },
-        {
-          "id": 59653,
-          "title": "«Защита» должна быть везде",
-          "url": "https://iz.ru/news/537777",
-          "score": 0.0619924150879444
-        },
-        {
-          "id": 55637,
-          "title": "Долина мозгов",
-          "url": "https://iz.ru/news/359630",
-          "score": 0.060559469311653874
-        },
-        {
-          "id": 77257,
-          "title": "Эбола может прийти в Россию уже 24 октября",
-          "url": "https://iz.ru/news/577784",
-          "score": 0.05911486011552869
-        },
-        {
-          "id": 34321,
-          "title": "Новые ракеты и самолеты: что произошло в ОПК России в 2016 году",
-          "url": "https://iz.ru/news/654331",
-          "score": 0.059015889604655064
-        },
-        {
-          "id": 77742,
-          "title": "Минобрнауки обязало школы и вузы проводить тренировки по эвакуации",
-          "url": "https://iz.ru/news/598798",
-          "score": 0.05889113371117248
-        },
-        {
-          "id": 23611,
-          "title": "Космос — в одни руки",
-          "url": "https://iz.ru/719450/dmitrii-strugovetc-aleksei-ramm-nikolai-surkov-evgenii-deviatiarov/kosmos-v-odni-ruki",
-          "score": 0.05798811434468921
-        },
-        {
-          "id": 63763,
-          "title": "Мистерии современной науки",
-          "url": "https://iz.ru/644795/elena-serova/misterii-sovremennoi-nauki",
-          "score": 0.05717562002844464
-        },
-        {
-          "id": 56798,
-          "title": "Ангольский спутник вышел из-под контроля",
-          "url": "https://iz.ru/695823/dmitrii-strugovetc-nikolai-krasnov/angolskii-sputnik-vyshel-iz-pod-kontrolia",
-          "score": 0.05265247565681449
-        },
-        {
-          "id": 36749,
-          "title": "Президент ЗАО \"Гражданские самолеты Сухого\" Виктор Субботин: \"Sukhoi Superjet 100 по ряду параметров выигрывает у конкурентов\"",
-          "url": "https://iz.ru/news/327877",
-          "score": 0.052500792262132015
-        },
-        {
-          "id": 48572,
-          "title": "Полеты в космос: во сне и наяву",
-          "url": "https://iz.ru/news/583032",
-          "score": 0.0505942515520219
-        },
-        {
-          "id": 67279,
-          "title": "Небо. Космолет. Дедушка ",
-          "url": "https://iz.ru/663893/vitalii-egorov/nebo-kosmolet-dedushka",
-          "score": 0.04850669526364049
-        },
-        {
-          "id": 56284,
-          "title": "Календарь событий 30 августа - 1 октября",
-          "url": "https://ria.ru/20140828/1021774751.html",
-          "score": 0.04681616935856345
-        },
-        {
-          "id": 44394,
-          "title": "Международный транспортный форум \"Транспорт России: становление, развитие,  перспективы\"",
-          "url": "https://iz.ru/news/355367",
-          "score": 0.0467460556006925
-        },
-        {
-          "id": 82377,
-          "title": "От \"Беркута\" до \"Триумфа\"",
-          "url": "https://iz.ru/news/364485",
-          "score": 0.04577300295039132
-        },
-        {
-          "id": 74374,
-          "title": "События, которые РИА Новости планирует освещать 25 февраля",
-          "url": "https://ria.ru/20140224/996708685.html",
-          "score": 0.045694199720851314
-        },
-        {
-          "id": 47360,
-          "title": "Хоккей эпохи Старшинова",
-          "url": "https://iz.ru/news/361413",
-          "score": 0.04539443471789967
-        },
-        {
-          "id": 20488,
-          "title": "События, которые РИА Новости планирует освещать 24 сентября",
-          "url": "https://ria.ru/20120924/757779681.html",
-          "score": 0.04421862256091126
-        },
-        {
-          "id": 75704,
-          "title": "Охотницы на олигархов",
-          "url": "https://iz.ru/news/328016",
-          "score": 0.04396499448840675
-        },
-        {
-          "id": 81269,
-          "title": "Календарь событий 8 февраля - 9 марта",
-          "url": "https://ria.ru/20140206/993457797.html",
-          "score": 0.03799781484389257
-        },
-        {
-          "id": 8686,
-          "title": "\"Маяковская\" уходит под воду",
-          "url": "https://iz.ru/news/339259",
-          "score": 0.036806616312304294
-        },
-        {
-          "id": 69323,
-          "title": "Дайджест российских СМИ - 5 апреля",
-          "url": "https://ria.ru/20160405/1402560056.html",
-          "score": 0.024174324084717477
+          "id": 253263,
+          "title": "Биография Марины Попович",
+          "url": "https://ria.ru/20171130/1509971504.html",
+          "score": 0.10759577229435692
         }
       ]
     },
     {
       "query": "!несуществующийтерм",
-      "total": 82889,
+      "total": 541056,
       "query_type": "boolean",
       "results": [
         {
           "id": 0,
+          "title": "\"Тампа Бэй\" обыграла \"Ванкувер\" в матче НХЛ, Стэмкос набрал три очка",
+          "url": "https://ria.ru/20141019/781270844.html",
+          "score": 0.0
+        },
+        {
+          "id": 1,
+          "title": "МИД Украины призвал граждан страны воздержаться от поездок в Брюссель",
+          "url": "https://ria.ru/20160322/1394579717.html",
+          "score": 0.0
+        },
+        {
+          "id": 2,
+          "title": "Украинская модель сыграет напарницу Джеймса Бонда в новом фильме",
+          "url": "https://iz.ru/news/415898",
+          "score": 0.0
+        },
+        {
+          "id": 3,
           "title": "Путин встретится с руководителями российских СМИ в преддверии Дня печати",
           "url": "https://iz.ru/693697/2018-01-10/putin-vstretitsia-s-rukovoditeliami-rossiiskikh-smi",
           "score": 0.0
         },
         {
-          "id": 1,
+          "id": 4,
           "title": "Михаил Полунин назначен президентом банка «Пересвет»",
           "url": "https://iz.ru/631292/2017-08-11/mikhail-polunin-naznachen-prezidentom-banka-peresvet",
           "score": 0.0
         },
         {
-          "id": 2,
+          "id": 5,
+          "title": "СК рассказал о состоянии отравившихся газом таганрогских школьников",
+          "url": "https://ria.ru/20201027/gaz-1581848493.html",
+          "score": 0.0
+        },
+        {
+          "id": 6,
           "title": "В Днепре подожгли офис украинской партии «Оппозиционный блок»",
           "url": "https://iz.ru/news/703481",
           "score": 0.0
         },
         {
-          "id": 3,
+          "id": 7,
+          "title": "Эксперт в Латвии: службы безопасности провоцируют раскол общества",
+          "url": "https://ria.ru/20140520/1008572853.html",
+          "score": 0.0
+        },
+        {
+          "id": 8,
+          "title": "Ученые назвали причину дружбы собаки с человеком",
+          "url": "https://iz.ru/news/635533",
+          "score": 0.0
+        },
+        {
+          "id": 9,
           "title": "\"Мосгаз\" отрицает прорыв газопровода в Москве",
           "url": "https://iz.ru/news/462330",
           "score": 0.0
         },
         {
-          "id": 4,
+          "id": 10,
+          "title": "Ренци: Россия должна быть глобальным игроком в борьбе с терроризмом",
+          "url": "https://ria.ru/20150722/1142101292.html",
+          "score": 0.0
+        },
+        {
+          "id": 11,
+          "title": "Около 1,5 тысяч городских волонтеров вышли работать на улицы Сочи",
+          "url": "https://ria.ru/20140205/993228967.html",
+          "score": 0.0
+        },
+        {
+          "id": 12,
+          "title": "События Приволжского федерального округа 8 февраля",
+          "url": "https://ria.ru/20130207/921860387.html",
+          "score": 0.0
+        },
+        {
+          "id": 13,
+          "title": "Эмма Уотсон разместила эмоциональный пост, посвященный \"Гарри Поттеру\"",
+          "url": "https://ria.ru/20211117/watson-1759499914.html",
+          "score": 0.0
+        },
+        {
+          "id": 14,
+          "title": "В Москве за август выпало 200% месячной нормы осадков",
+          "url": "https://iz.ru/news/628645",
+          "score": 0.0
+        },
+        {
+          "id": 15,
+          "title": "СМИ: Иран готов к работе с МАГАТЭ по бывшему военному измерению ИЯП",
+          "url": "https://ria.ru/20150703/1111733853.html",
+          "score": 0.0
+        },
+        {
+          "id": 16,
           "title": "Роналду случайно поцеловал Дибалу после гола \"Ювентуса\"",
           "url": "https://ria.ru/20200120/1563644095.html",
           "score": 0.0
         },
         {
-          "id": 5,
+          "id": 17,
+          "title": "Россия поможет Венесуэле автоматами Калашникова",
+          "url": "https://iz.ru/news/378940",
+          "score": 0.0
+        },
+        {
+          "id": 18,
+          "title": "Игнатьев: ФК \"Торпедо\" не выступит в следующем сезоне, если за месяц не погасит долги",
+          "url": "https://ria.ru/20160325/907676801.html",
+          "score": 0.0
+        },
+        {
+          "id": 19,
+          "title": "ОБСЕ проверит линию соприкосновения Азербайджана и Нагорного Карабаха",
+          "url": "https://ria.ru/20151027/1308728580.html",
+          "score": 0.0
+        },
+        {
+          "id": 20,
+          "title": "Иракские власти опасаются скрытой активности партии Баас",
+          "url": "https://ria.ru/20050909/41353636.html",
+          "score": 0.0
+        },
+        {
+          "id": 21,
+          "title": "В Румынии число случаев COVID-19 достигло 36 691",
+          "url": "https://ria.ru/20200718/1574531501.html",
+          "score": 0.0
+        },
+        {
+          "id": 22,
+          "title": "Росатом наметил сроки утилизации остатков самой большой атомной подлодки",
+          "url": "https://iz.ru/705349/2018-02-07/rosatom-nametil-sroki-utilizatcii-ostatkov-samoi-bolshoi-atomnoi-podlodki",
+          "score": 0.0
+        },
+        {
+          "id": 23,
+          "title": "Споры вокруг госзакупок тормозят реформу",
+          "url": "https://iz.ru/news/516074",
+          "score": 0.0
+        },
+        {
+          "id": 24,
+          "title": "Экс-губернатор Новосибирской области планирует найти работу в регионе",
+          "url": "https://iz.ru/656731/2017-10-10/eks-gubernator-novosibirskoi-oblasti-planiruet-naiti-rabotu-v-regione",
+          "score": 0.0
+        },
+        {
+          "id": 25,
+          "title": "Глава МИД Германии рассказала о новом пакете помощи Украине от ЕС",
+          "url": "https://ria.ru/20250219/frg-2000377043.html",
+          "score": 0.0
+        },
+        {
+          "id": 26,
+          "title": "Том Хэнкс и его жена стали донорами плазмы для помощи в борьбе с COVID-19",
+          "url": "https://ria.ru/20200430/1570779223.html",
+          "score": 0.0
+        },
+        {
+          "id": 27,
+          "title": "Болельщик греческого клуба АЕК погиб после нападения хулиганов",
+          "url": "https://ria.ru/20230808/futbol-1888776974.html",
+          "score": 0.0
+        },
+        {
+          "id": 28,
+          "title": "Ломанов: игрокам ХК \"Енисей\" надо много работать, чтобы получать удовольствие от игры",
+          "url": "https://ria.ru/20170123/1115297982.html",
+          "score": 0.0
+        },
+        {
+          "id": 29,
+          "title": "В результате взрыва на Манхэттене есть пострадавшие",
+          "url": "https://ria.ru/20070719/69228054.html",
+          "score": 0.0
+        },
+        {
+          "id": 30,
+          "title": "Сахалин презентует дары моря на международной выставке в Китае",
+          "url": "https://iz.ru/news/642684",
+          "score": 0.0
+        },
+        {
+          "id": 31,
+          "title": "Началась церемония прощания с Саркисяном",
+          "url": "https://ria.ru/20250206/sarkisyan-1997789150.html",
+          "score": 0.0
+        },
+        {
+          "id": 32,
+          "title": "Россиянам объяснили, как майские праздники скажутся на авансе",
+          "url": "https://ria.ru/20230503/avans-1869309235.html",
+          "score": 0.0
+        },
+        {
+          "id": 33,
+          "title": "В ДНР четыре человека пострадали из-за боев за неделю",
+          "url": "https://ria.ru/20191025/1560227849.html",
+          "score": 0.0
+        },
+        {
+          "id": 34,
+          "title": "В Госдуме приветствуют обновление состава ЦИК",
+          "url": "https://ria.ru/20160303/1383620772.html",
+          "score": 0.0
+        },
+        {
+          "id": 35,
+          "title": "Рютте рассказал, что будут обсуждать на саммите НАТО",
+          "url": "https://ria.ru/20250623/nato-2024905616.html",
+          "score": 0.0
+        },
+        {
+          "id": 36,
+          "title": "К поискам пропавших на Каспии нефтяников привлекли три вертолета МЧС",
+          "url": "https://ria.ru/20161216/1483765256.html",
+          "score": 0.0
+        },
+        {
+          "id": 37,
+          "title": "Макарова во втором круге US Open сыграет с Возняцки",
+          "url": "https://iz.ru/638548/2017-08-29/makarova-vo-vtorom-kruge-us-open-sygraet-s-vozniatcki",
+          "score": 0.0
+        },
+        {
+          "id": 38,
+          "title": "Полицейские изъяли более 28 кг синтетических наркотиков в ХМАО",
+          "url": "https://ria.ru/20140121/990421665.html",
+          "score": 0.0
+        },
+        {
+          "id": 39,
+          "title": "Трамп описал свою доктрину \"Донро\"",
+          "url": "https://ria.ru/20260109/tramp-2066953795.html",
+          "score": 0.0
+        },
+        {
+          "id": 40,
+          "title": "\"Порту\" избежал поражения от \"Эшторила\" в чемпионате Португалии по футболу",
+          "url": "https://ria.ru/20141110/787368203.html",
+          "score": 0.0
+        },
+        {
+          "id": 41,
+          "title": "Задержан экс-командующий сухопутными войсками Грузии ",
+          "url": "https://iz.ru/news/450225",
+          "score": 0.0
+        },
+        {
+          "id": 42,
+          "title": "Россия готова принять встречу ОПЕК и других производителей нефти",
+          "url": "https://ria.ru/20160304/1384544470.html",
+          "score": 0.0
+        },
+        {
+          "id": 43,
           "title": "Абрамович заплатил за нефть стадионом",
           "url": "https://iz.ru/442535/anatolii-gusev/abramovich-zaplatil-za-neft-stadionom",
           "score": 0.0
         },
         {
-          "id": 6,
+          "id": 44,
+          "title": "БРИКС обеспокоено конфликтами в мире, заявил глава ЮАР",
+          "url": "https://ria.ru/20230824/briks-1891916601.html",
+          "score": 0.0
+        },
+        {
+          "id": 45,
           "title": "Фондовый остров",
           "url": "https://iz.ru/news/373840",
           "score": 0.0
         },
         {
-          "id": 7,
-          "title": "Меркель, Олланд и Ренци предложат план реформ Евросоюза",
-          "url": "https://iz.ru/news/619739",
-          "score": 0.0
-        },
-        {
-          "id": 8,
-          "title": "Россиянам покажут ручку, которой Путин «присоединил Крым»",
-          "url": "https://iz.ru/news/584108",
-          "score": 0.0
-        },
-        {
-          "id": 9,
-          "title": "Чилийская полиция нашла \"черные деньги\" диктатора Пиночета ",
-          "url": "https://iz.ru/news/458647",
-          "score": 0.0
-        },
-        {
-          "id": 10,
-          "title": "Омбудсмен Карабаха заявил, что Азербайджан применяет кассетные боеприпасы",
-          "url": "https://ria.ru/20201002/karabakh-1578085216.html",
-          "score": 0.0
-        },
-        {
-          "id": 11,
-          "title": "В Екатеринбурге школьник напал на одноклассника",
-          "url": "https://ria.ru/20250204/ekaterinburg-1997274622.html",
-          "score": 0.0
-        },
-        {
-          "id": 12,
-          "title": "В правительстве появится новый орган, отвечающий за промышленность",
-          "url": "https://iz.ru/news/550989",
-          "score": 0.0
-        },
-        {
-          "id": 13,
-          "title": "Путин призвал глав регионов России открывать бизнесу новые возможности",
-          "url": "https://ria.ru/20170602/1495683624.html",
-          "score": 0.0
-        },
-        {
-          "id": 14,
-          "title": "Аналитики назвали необходимые меры для повышения пенсий",
-          "url": "https://iz.ru/688089/2017-12-26/analitiki-nazvali-neobkhodimye-mery-dlia-povysheniia-pensii",
-          "score": 0.0
-        },
-        {
-          "id": 15,
-          "title": "Террористы в Кабуле применили новую тактику",
-          "url": "https://iz.ru/news/493215",
-          "score": 0.0
-        },
-        {
-          "id": 16,
-          "title": "\"У нас только одно будущее - два метра вперед ногами!\"",
-          "url": "https://iz.ru/587896/natalia-granina/u-nas-tolko-odno-budushchee-dva-metra-vpered-nogami",
-          "score": 0.0
-        },
-        {
-          "id": 17,
-          "title": "Депутаты ЕП и Рады призвали назначить лицо для выполнения \"Минска-2\"",
-          "url": "https://ria.ru/20160426/1420683032.html",
-          "score": 0.0
-        },
-        {
-          "id": 18,
-          "title": "Юрист ответил на вопрос, можно ли самому убирать снег с крыши",
-          "url": "https://ria.ru/20260204/sneg-2072128703.html",
-          "score": 0.0
-        },
-        {
-          "id": 19,
-          "title": "Два человека погибли в ДТП с участием микроавтобуса в Подмосковье",
-          "url": "https://iz.ru/637401/2017-08-26/dva-cheloveka-pogibli-v-dtp-s-uchastiem-mikroavtobusa-v-podmoskove",
-          "score": 0.0
-        },
-        {
-          "id": 20,
-          "title": "Сегодня ЦИК зарегистрирует 351 человека депутатами Госдумы",
-          "url": "https://iz.ru/news/509801",
-          "score": 0.0
-        },
-        {
-          "id": 21,
-          "title": "Газопровод в Саратовской области загорелся из-за аномальной жары",
-          "url": "https://ria.ru/20240615/pozhar-1953124798.html",
-          "score": 0.0
-        },
-        {
-          "id": 22,
-          "title": "Балерина Анастасия Волочкова: \"Наташа должна знать, что есть человек, который о ней всегда помнит!\"",
-          "url": "https://iz.ru/news/315143",
-          "score": 0.0
-        },
-        {
-          "id": 23,
-          "title": "Путин не ответил на вопрос, будет ли помилован Ходорковский",
-          "url": "https://iz.ru/news/420228",
-          "score": 0.0
-        },
-        {
-          "id": 24,
-          "title": "«Хвалу и клевету приемли равнодушно»",
-          "url": "https://iz.ru/news/592690",
-          "score": 0.0
-        },
-        {
-          "id": 25,
-          "title": "Танцующая душа",
-          "url": "https://iz.ru/news/343943",
-          "score": 0.0
-        },
-        {
-          "id": 26,
-          "title": "У Семина достаточно информации о ближайших соперниках сборной России",
-          "url": "https://ria.ru/20050830/41252455.html",
-          "score": 0.0
-        },
-        {
-          "id": 27,
-          "title": "Трамп пригрозил Ирану непропорциональным ответом в случае агрессии",
-          "url": "https://ria.ru/20200105/1563136991.html",
-          "score": 0.0
-        },
-        {
-          "id": 28,
-          "title": "Убийству Ахмата Кадырова не будет прощения, заявил Путин",
-          "url": "https://ria.ru/20260823/putin-2112601217.html",
-          "score": 0.0
-        },
-        {
-          "id": 29,
-          "title": "Сдал автохлам за $4500",
-          "url": "https://iz.ru/news/351572",
-          "score": 0.0
-        },
-        {
-          "id": 30,
-          "title": "Сердюков поздравил десантников с 77-й годовщиной ВДВ",
-          "url": "https://ria.ru/20070802/70148274.html",
-          "score": 0.0
-        },
-        {
-          "id": 31,
-          "title": "Минпромторг разрешит рекламу вейпов в газетах и интернете",
-          "url": "https://iz.ru/711422/2018-02-21/minpromtorg-razreshit-reklamu-veipov-v-gazetakh-i-internete",
-          "score": 0.0
-        },
-        {
-          "id": 32,
-          "title": "Москвичей предупредили об ухудшении погоды в среду",
-          "url": "https://ria.ru/20220706/pogoda-1800686525.html",
-          "score": 0.0
-        },
-        {
-          "id": 33,
-          "title": "«Стройгазконсалтинг» рассчитается за долги Полонского",
-          "url": "https://iz.ru/news/516065",
-          "score": 0.0
-        },
-        {
-          "id": 34,
-          "title": "В Салехарде откроется памятник коренным народам Севера",
-          "url": "https://iz.ru/news/477579",
-          "score": 0.0
-        },
-        {
-          "id": 35,
-          "title": "Гуфа отпустил Госнарконтроль  ",
-          "url": "https://iz.ru/news/500121",
-          "score": 0.0
-        },
-        {
-          "id": 36,
-          "title": "По факту взрыва на Челябинском предприятии возбуждено уголовное дело ",
-          "url": "https://iz.ru/news/467552",
-          "score": 0.0
-        },
-        {
-          "id": 37,
-          "title": "Сборная России завоевала первое место на чемпионате мира по боксу",
-          "url": "https://iz.ru/news/411852",
-          "score": 0.0
-        },
-        {
-          "id": 38,
-          "title": "Следователи выехали на место крушения вертолета в Башкирии",
-          "url": "https://iz.ru/news/699743",
-          "score": 0.0
-        },
-        {
-          "id": 39,
-          "title": "Росгвардия начала масштабную реформу спецподразделений",
-          "url": "https://iz.ru/693403/2018-01-10/rosgvardiia-nachala-masshtabnuiu-reformu-spetcpodrazdelenii",
-          "score": 0.0
-        },
-        {
-          "id": 40,
-          "title": "Проинспектировал выполнение национальных проектов",
-          "url": "https://iz.ru/news/314612",
-          "score": 0.0
-        },
-        {
-          "id": 41,
-          "title": "Госзакупка не может быть бесплатной",
-          "url": "https://iz.ru/news/660648",
-          "score": 0.0
-        },
-        {
-          "id": 42,
-          "title": "Минфин: Россия продолжит переговоры с МВФ по долгу Украины",
-          "url": "https://ria.ru/20160416/1412380754.html",
-          "score": 0.0
-        },
-        {
-          "id": 43,
-          "title": "Режиссер Лариса Садилова: \"Герасимов говорил: \"Снимайте о любви, о ревности, о зависти...\"",
-          "url": "https://iz.ru/news/329993",
-          "score": 0.0
-        },
-        {
-          "id": 44,
-          "title": "Ушел из жизни детский писатель и драматург Лев Устинов",
-          "url": "https://iz.ru/news/442218",
-          "score": 0.0
-        },
-        {
-          "id": 45,
-          "title": "Степанакерт опроверг информацию Баку о потерях армянской стороны в Карабахе",
-          "url": "https://ria.ru/20170227/1488817081.html",
-          "score": 0.0
-        },
-        {
           "id": 46,
-          "title": "«Провал российских лыжниц связан с системой и методикой подготовки»",
-          "url": "https://iz.ru/news/583501",
+          "title": "Минфин РФ предложил ввести налог на недострой",
+          "url": "https://iz.ru/news/636541",
           "score": 0.0
         },
         {
           "id": 47,
-          "title": "Теплая погода не торопится возвращаться в столицу ",
-          "url": "https://iz.ru/news/435164",
+          "title": "В районе аэродрома в Луцке прогремел взрыв, сообщило подполье",
+          "url": "https://ria.ru/20240622/podpole-1954663716.html",
           "score": 0.0
         },
         {
           "id": 48,
-          "title": "В Самаре избили врача во время осмотра пациентки ",
-          "url": "https://iz.ru/news/642058",
+          "title": "Сторонники Селайи не смогли его восстановить его на посту президента",
+          "url": "https://ria.ru/20091014/188760326.html",
           "score": 0.0
         },
         {
           "id": 49,
-          "title": "Председатель районного суда Москвы пал жертвой грабителей",
-          "url": "https://iz.ru/news/394286",
+          "title": "Меркель, Олланд и Ренци предложат план реформ Евросоюза",
+          "url": "https://iz.ru/news/619739",
           "score": 0.0
         }
       ]
     },
     {
       "query": "(банк || экономика) !спорт",
-      "total": 6867,
+      "total": 37254,
       "query_type": "boolean",
       "results": [
         {
-          "id": 33606,
+          "id": 106956,
+          "title": "Путин призвал банки поддерживать проекты отраслей экономики",
+          "url": "https://ria.ru/20230822/banki-1891581881.html",
+          "score": 0.31419272797351483
+        },
+        {
+          "id": 147061,
+          "title": "Всемирный банк ухудшил прогноз падения украинской экономики до 8%",
+          "url": "https://ria.ru/20141002/1026590870.html",
+          "score": 0.3106256248563899
+        },
+        {
+          "id": 191059,
+          "title": "Совещание по вопросам экономики с участием Владимира Путина",
+          "url": "https://ria.ru/20210727/soveschanie-1743037451.html",
+          "score": 0.30936850573736313
+        },
+        {
+          "id": 268703,
+          "title": "Всемирный банк заявил о выходе экономики РФ из рецессии",
+          "url": "https://iz.ru/660681/2017-10-19/vsemirnyi-bank-zaiavil-o-vykhode-ekonomiki-rf-iz-retcessii",
+          "score": 0.275858987019914
+        },
+        {
+          "id": 63062,
+          "title": "Центробанк ожидает прорыва в кредитовании российской экономики",
+          "url": "https://iz.ru/news/717092",
+          "score": 0.2751440236467836
+        },
+        {
+          "id": 277886,
+          "title": "Зеленский заявил, что Всемирный банк выделит Киеву $100 млн на Донбасс",
+          "url": "https://ria.ru/20201107/donbass-1583497950.html",
+          "score": 0.27344864858774387
+        },
+        {
+          "id": 523699,
+          "title": "Матвиенко отметила сокращение числа региональных банков в России",
+          "url": "https://ria.ru/20210412/banki-1727937872.html",
+          "score": 0.2718216647599215
+        },
+        {
+          "id": 396319,
+          "title": "В Венесуэле пройдет встреча министров экономики стран Южной Америки",
+          "url": "https://ria.ru/20070330/62819465.html",
+          "score": 0.2699318300730425
+        },
+        {
+          "id": 220102,
           "title": "Греф заявил о рисках переохлаждения российской экономики",
           "url": "https://ria.ru/20250702/gref-2026739401.html",
-          "score": 0.2625746107723631
+          "score": 0.26738331438318585
         },
         {
-          "id": 48772,
+          "id": 319595,
           "title": "Набиуллина оценила программы поддержки кредитования",
           "url": "https://ria.ru/20200423/1570470459.html",
-          "score": 0.25759522989542816
+          "score": 0.2608345000862098
         },
         {
-          "id": 66313,
+          "id": 99660,
+          "title": "ЦБ с 11 февраля отозвал лицензию у московского Линк-Банка",
+          "url": "https://ria.ru/20140211/994218830.html",
+          "score": 0.26023654549140307
+        },
+        {
+          "id": 504482,
+          "title": "ЦБ сохранил прогноз роста ВВП в 2026 году",
+          "url": "https://ria.ru/20260213/bank-2074157496.html",
+          "score": 0.25516906580201665
+        },
+        {
+          "id": 233589,
+          "title": "Американские эксперты прогнозируют ускоренный рост экономики России",
+          "url": "https://iz.ru/696797/2018-01-17/amerikanskie-eksperty-prognoziruiut-uskorennyi-rost-ekonomiki-rossii",
+          "score": 0.2539505831894866
+        },
+        {
+          "id": 531066,
+          "title": "ЦБ прекратил деятельность в Крыму еще шести украинских банков",
+          "url": "https://ria.ru/20140513/1007559218.html",
+          "score": 0.25366936503383675
+        },
+        {
+          "id": 433686,
           "title": "ЦБ РФ ожидает отрицательных темпов роста российской экономики",
           "url": "https://iz.ru/news/592924",
-          "score": 0.24927741984726623
+          "score": 0.25262290766163975
         },
         {
-          "id": 69986,
+          "id": 268012,
+          "title": "Глава Всемирного банка: рецессия в России вызывает обеспокоенность",
+          "url": "https://ria.ru/20160414/1410842604.html",
+          "score": 0.2522020661610249
+        },
+        {
+          "id": 494561,
+          "title": "Мишустин прокомментировал идею сделать ЦБ ответственным за рост экономики",
+          "url": "https://ria.ru/20260225/mishustin-2076695822.html",
+          "score": 0.25113360530121115
+        },
+        {
+          "id": 345557,
+          "title": "Всемирный банк улучшил прогноз по росту ВВП России",
+          "url": "https://ria.ru/20180110/1512331103.html",
+          "score": 0.24874606135048616
+        },
+        {
+          "id": 116344,
+          "title": "В ЦБ сделали прогноз по росту ВВП",
+          "url": "https://ria.ru/20200424/1570520939.html",
+          "score": 0.24795415603868295
+        },
+        {
+          "id": 169439,
+          "title": "Греф призвал скоординировать экономическую политику правительства и ЦБ",
+          "url": "https://ria.ru/20260701/gref-2102179741.html",
+          "score": 0.2468728880463562
+        },
+        {
+          "id": 59620,
+          "title": "Дворкович предложил Путину отбить у банков охоту копить валюту",
+          "url": "https://iz.ru/news/448477",
+          "score": 0.24489451699006043
+        },
+        {
+          "id": 21640,
+          "title": "Центробанк утвердил дополнительные меры поддержки экономики",
+          "url": "https://ria.ru/20200417/1570183678.html",
+          "score": 0.24478196033267302
+        },
+        {
+          "id": 457642,
           "title": "Акимов заявил о готовности российских банков инвестировать в развитие экономики",
           "url": "https://iz.ru/2190722/v-gpb-zaiavili-o-gotovnosti-rossiiskikh-bankov-investirovat-v-razvitie-ekonomiki-izi",
-          "score": 0.24101819764678528
+          "score": 0.2435306505268689
         },
         {
-          "id": 45560,
+          "id": 305479,
+          "title": "Всемирный банк ожидает роста ВВП Украины в 2023 году на 3,3 процента",
+          "url": "https://ria.ru/20230110/vvp-1843970043.html",
+          "score": 0.2404718185687766
+        },
+        {
+          "id": 298237,
           "title": "Российские банки могут абсорбировать большие убытки, заявила Набиуллина",
           "url": "https://ria.ru/20200423/1570469146.html",
-          "score": 0.23867766640246
+          "score": 0.24038185383335772
         },
         {
-          "id": 62711,
-          "title": "Кудрин предрек «затухание роста» мировой экономики ",
-          "url": "https://iz.ru/news/501780",
-          "score": 0.2356986347242604
-        },
-        {
-          "id": 33607,
+          "id": 220104,
           "title": "Минфин США ввел санкции против шести банков",
           "url": "https://ria.ru/20170620/1496937776.html",
-          "score": 0.23291575665637584
+          "score": 0.2381851348481905
         },
         {
-          "id": 26706,
+          "id": 123312,
+          "title": "Глава ВТБ назвал российскую экономику устойчивой",
+          "url": "https://ria.ru/20260703/vtb-2102588480.html",
+          "score": 0.23766669997636156
+        },
+        {
+          "id": 410269,
+          "title": "Кудрин предрек «затухание роста» мировой экономики ",
+          "url": "https://iz.ru/news/501780",
+          "score": 0.23549749664014977
+        },
+        {
+          "id": 455875,
+          "title": "ЦБ отозвал лицензию у московского банка \"Новый символ\"",
+          "url": "https://ria.ru/20171127/1509639518.html",
+          "score": 0.23464801537850752
+        },
+        {
+          "id": 206052,
+          "title": "Банк Англии поддержит экономику 75 миллиардами фунтов ",
+          "url": "https://iz.ru/news/446208",
+          "score": 0.23463671519249432
+        },
+        {
+          "id": 79601,
+          "title": "Зампред Сбербанка Донских покидает банк после 4 лет работы",
+          "url": "https://ria.ru/20140214/994948938.html",
+          "score": 0.23457971454467408
+        },
+        {
+          "id": 227114,
+          "title": "ЦБ и Минфин удостоились восхищения и аплодисментов совладельца Альфа-банка",
+          "url": "https://ria.ru/20160930/1478260063.html",
+          "score": 0.234378745913483
+        },
+        {
+          "id": 265395,
+          "title": "ЦБ будет принимать решения по ставке в зависимости от баланса рисков",
+          "url": "https://ria.ru/20150731/1155651054.html",
+          "score": 0.23423461478166935
+        },
+        {
+          "id": 317544,
+          "title": "Альфа-банк опроверг информацию о перечислении челябинцу 10 трлн руб",
+          "url": "https://ria.ru/20140115/989382639.html",
+          "score": 0.2333899227751667
+        },
+        {
+          "id": 45635,
+          "title": "В ЦБ заявили, что дефицит ликвидности не помешает банкам обслуживать вклады",
+          "url": "https://ria.ru/20260826/tsb--2113214011.html",
+          "score": 0.232820862993472
+        },
+        {
+          "id": 159034,
+          "title": "Банковский сектор проходит все созданные извне сложности, заявил Путин",
+          "url": "https://ria.ru/20231127/banki-1912112566.html",
+          "score": 0.23260669152226457
+        },
+        {
+          "id": 429411,
+          "title": "Обама отказал крупным банкам в будущем",
+          "url": "https://iz.ru/news/465115",
+          "score": 0.23163118077288225
+        },
+        {
+          "id": 120088,
+          "title": "ЦБ РФ отозвал лицензию у банка «Образование»",
+          "url": "https://iz.ru/news/689216",
+          "score": 0.2298447952446659
+        },
+        {
+          "id": 117046,
+          "title": "Набиуллина призвала расширить механизмы прямой господдержки",
+          "url": "https://ria.ru/20200428/1570682764.html",
+          "score": 0.2296827520544211
+        },
+        {
+          "id": 303280,
+          "title": "В ЦБ рассказали о положительном влиянии повышения ключевой ставки",
+          "url": "https://ria.ru/20190117/1549478032.html",
+          "score": 0.22929469452463228
+        },
+        {
+          "id": 1371,
+          "title": "Греф заявил, что банки займут важное место в создании \"цифровой экономики\"",
+          "url": "https://ria.ru/20160903/1476008632.html",
+          "score": 0.22876984005508208
+        },
+        {
+          "id": 485079,
+          "title": "Банк России изменил прогноз по спаду ВВП в 2020 году",
+          "url": "https://ria.ru/20200724/1574864726.html",
+          "score": 0.22874116606095626
+        },
+        {
+          "id": 511495,
+          "title": "Порошенко в Вашингтоне провел переговоры с главой Всемирного банка",
+          "url": "https://ria.ru/20170621/1496957655.html",
+          "score": 0.22869701519832977
+        },
+        {
+          "id": 188482,
+          "title": "Банк России допустил в систему страхования вкладов еще 12 банков",
+          "url": "https://ria.ru/20050921/41466154.html",
+          "score": 0.2285354076865874
+        },
+        {
+          "id": 332128,
+          "title": "Путин предложил обсудить ключевые показатели экономики",
+          "url": "https://ria.ru/20230117/ekonomika-1845482390.html",
+          "score": 0.2281318796867059
+        },
+        {
+          "id": 175468,
+          "title": "Центробанк отозвал лицензию у московского банка «Западный»",
+          "url": "https://iz.ru/news/569583",
+          "score": 0.2274232001395793
+        },
+        {
+          "id": 533698,
+          "title": "Всемирный банк понизил прогноз роста мировой экономики в 2019 году до 2,5%",
+          "url": "https://ria.ru/20191009/1559563604.html",
+          "score": 0.22707093104460843
+        },
+        {
+          "id": 102709,
+          "title": "Банк России: укрепление курса рубля не превысит 9%",
+          "url": "https://ria.ru/20050816/41163511.html",
+          "score": 0.22675487562671864
+        },
+        {
+          "id": 174954,
           "title": "Глава Банка России не стал идеализировать своих сотрудников",
           "url": "https://iz.ru/news/396858",
-          "score": 0.2261575959346985
+          "score": 0.2263289049656305
         },
         {
-          "id": 43945,
-          "title": "Центробанк отозвал лицензии у двух московских банков",
-          "url": "https://iz.ru/news/569811",
-          "score": 0.2224981123208272
-        },
-        {
-          "id": 12483,
-          "title": "Нацбанк Украины пообещал жестко пресечь валютные спекуляции",
-          "url": "https://ria.ru/20140228/997540034.html",
-          "score": 0.21900920972873922
-        },
-        {
-          "id": 47524,
-          "title": "Банк Англии предотвратил рецессию в Великобритании",
-          "url": "https://ria.ru/20160907/1476352655.html",
-          "score": 0.21719558676795975
-        },
-        {
-          "id": 56619,
-          "title": "Сбербанк России на Украине прекращает работу своих отделений в Крыму",
-          "url": "https://ria.ru/20140507/1006811078.html",
-          "score": 0.2122298956498002
-        },
-        {
-          "id": 42179,
-          "title": "В ЦБ рассказали, на что будут опираться при принятии решения о ставке",
-          "url": "https://ria.ru/20160916/1477119756.html",
-          "score": 0.21099897700601183
-        },
-        {
-          "id": 73360,
-          "title": "Путин: рост ВВП РФ в 2012 году может составить 4-5%",
-          "url": "https://ria.ru/20120906/744278712.html",
-          "score": 0.20903669204609462
-        },
-        {
-          "id": 9853,
-          "title": "Несколько китайских банков ограничили операции со счетами граждан КНДР",
-          "url": "https://iz.ru/643734/2017-09-10/neskolko-kitaiskikh-bankov-ogranichili-operatcii-so-schetami-grazhdan-kndr",
-          "score": 0.20815655772554983
-        },
-        {
-          "id": 15486,
-          "title": "ЦБ отозвал лицензию у московского Сталь Банка",
-          "url": "https://iz.ru/617322/2017-07-10/tcb-otozval-litcenziiu-u-moskovskogo-stal-banka",
-          "score": 0.2081187853847524
-        },
-        {
-          "id": 31144,
-          "title": "Путин приказал банкам считаться с политикой правительства",
-          "url": "https://iz.ru/news/464559",
-          "score": 0.20652323524887747
-        },
-        {
-          "id": 69890,
-          "title": "Мишустин рассказал, что нужно для запуска нового инвестиционного цикла",
-          "url": "https://ria.ru/20200116/1563495947.html",
-          "score": 0.20604172790816216
-        },
-        {
-          "id": 69974,
-          "title": "Медведев заявил о росте экономики России",
-          "url": "https://iz.ru/news/685835",
-          "score": 0.203120884269218
-        },
-        {
-          "id": 41339,
-          "title": "Путин указал на необходимость реформ в работе МВФ и Всемирного банка",
-          "url": "https://iz.ru/2192041/2026-10-28/putin-ukazal-na-neobkhodimost-reform-v-rabote-mvf-i-vsemirnogo-banka",
-          "score": 0.20259530490956737
-        },
-        {
-          "id": 7434,
-          "title": "Всемирный банк считает неустойчивым рост экономики России",
-          "url": "https://iz.ru/news/459120",
-          "score": 0.20250756046161492
-        },
-        {
-          "id": 10819,
-          "title": "Страны БРИК предложили присоединиться к форуму ЮАР",
-          "url": "https://iz.ru/news/483420",
-          "score": 0.19946187860592382
-        },
-        {
-          "id": 53891,
-          "title": "«Мой банк» ограничил выдачу наличных клиентам",
-          "url": "https://iz.ru/news/562687",
-          "score": 0.1972782624219576
-        },
-        {
-          "id": 46981,
-          "title": "Банк России оставил без лицензии \"Хард-банк\" ",
-          "url": "https://iz.ru/news/385830",
-          "score": 0.19712259440383192
-        },
-        {
-          "id": 75757,
-          "title": "Сбербанк ищет варианты максимально быстрого выхода с украинского рынка",
-          "url": "https://iz.ru/news/672576",
-          "score": 0.19696155854199135
-        },
-        {
-          "id": 54351,
-          "title": "Уругвай отказывается вступать в Южноамериканский банк",
-          "url": "https://iz.ru/news/400264",
-          "score": 0.19680431348617172
-        },
-        {
-          "id": 50998,
-          "title": "В Белоруссии создается Банк развития",
-          "url": "https://iz.ru/news/492572",
-          "score": 0.19528727783213143
-        },
-        {
-          "id": 47043,
-          "title": "Санкт-петербургское отделение банка «Югра» обыскала полиция",
-          "url": "https://iz.ru/621019/2017-07-19/sankt-peterburgskoe-otdelenie-banka-iugra-obyskala-politciia",
-          "score": 0.19302081686892544
-        },
-        {
-          "id": 44440,
-          "title": "СМП Банк Ротенбергов заинтересовался активами \"Мой банк. Ипотека\"",
-          "url": "https://ria.ru/20140212/994425698.html",
-          "score": 0.1927871226716129
-        },
-        {
-          "id": 11054,
-          "title": "Банк России: поспешное снижение ставок может создать риски",
-          "url": "https://iz.ru/news/659713",
-          "score": 0.18818112891881827
-        },
-        {
-          "id": 79316,
-          "title": "Средства пенсионеров спасут банки от кризиса",
-          "url": "https://iz.ru/news/334484",
-          "score": 0.18778548414384266
-        },
-        {
-          "id": 28690,
-          "title": "Власти Таиланда запретили банкам любые операции с криптовалютами",
-          "url": "https://iz.ru/708101/2018-02-13/vlasti-tailanda-zapretili-bankam-liubye-operatcii-s-kriptovaliutami",
-          "score": 0.1877091093147512
-        },
-        {
-          "id": 39434,
-          "title": "Европейский Центробанк снизил учетную ставку на полпроцента",
-          "url": "https://iz.ru/news/438598",
-          "score": 0.1861242958190286
-        },
-        {
-          "id": 42989,
-          "title": "Путин пообещал помочь российским банкам деньгами",
-          "url": "https://iz.ru/news/413926",
-          "score": 0.18534373451560568
-        },
-        {
-          "id": 54037,
-          "title": "Банки получили лишь десятую часть из запрошенных у ВЭБа $78 млрд.",
-          "url": "https://iz.ru/news/440193",
-          "score": 0.18432534793496977
-        },
-        {
-          "id": 1354,
-          "title": "В Казани похитили 14 млн рублей с помощью купюр «банка приколов»",
-          "url": "https://iz.ru/news/618385",
-          "score": 0.18401161150733253
-        },
-        {
-          "id": 71517,
-          "title": "Объединенный региональный банк лишили лицензии",
-          "url": "https://iz.ru/news/416109",
-          "score": 0.1839733454750817
-        },
-        {
-          "id": 46511,
-          "title": "Сбербанк закроет филиалы в ряде стран Европы из-за санкций",
-          "url": "https://iz.ru/649104/2017-09-22/sberbank-zakroet-filialy-v-riade-stran-evropy-iz-za-sanktcii",
-          "score": 0.18333532117606333
-        },
-        {
-          "id": 42825,
-          "title": "Европа приняла план спасения от финансового кризиса",
-          "url": "https://iz.ru/news/436822",
-          "score": 0.18298950819988744
-        },
-        {
-          "id": 21119,
-          "title": "Греф: Сбербанк станет полностью цифровой организацией к 2019 году",
-          "url": "https://ria.ru/20170217/1488187024.html",
-          "score": 0.18283645177835986
-        },
-        {
-          "id": 54290,
-          "title": "ВТБ консолидировал 80% Банка Москвы для начала его санации",
-          "url": "https://iz.ru/news/502355",
-          "score": 0.18273656717053594
-        },
-        {
-          "id": 4636,
-          "title": "Санкции ЕС не повлияют на работу \"Ozon Банка\" и \"Яндекс Банка\"",
-          "url": "https://ria.ru/20250719/sanktsii-2030147486.html",
-          "score": 0.18098955812308534
-        },
-        {
-          "id": 24963,
-          "title": "Шувалов заявил о росте российской экономики",
-          "url": "https://iz.ru/news/647500",
-          "score": 0.18011528879613123
-        },
-        {
-          "id": 18700,
-          "title": "Набиуллина: апрель стал переломным в области кредитования",
-          "url": "https://iz.ru/news/716882",
-          "score": 0.17977371258112346
-        },
-        {
-          "id": 59850,
-          "title": "ГД приняла проект о расширении перечня банков для выплат пенсий военным",
-          "url": "https://ria.ru/20171122/1509373223.html",
-          "score": 0.1789626931536108
-        },
-        {
-          "id": 20314,
-          "title": "Северная Осетия заключит соглашение с Московским банком",
-          "url": "https://iz.ru/news/435152",
-          "score": 0.17803227134699795
-        },
-        {
-          "id": 12775,
-          "title": "ЦБ будет использовать отчетность банков для определения курса доллара",
-          "url": "https://ria.ru/20240612/tsb-1952420198.html",
-          "score": 0.17759485421672758
-        },
-        {
-          "id": 65974,
-          "title": "Орешкин: ситуация с «ФК Открытие» не повлияет на макропоказатели РФ ",
-          "url": "https://iz.ru/641521/2017-09-05/oreshkin-situatciia-s-fk-otkrytie-ne-povliiaet-na-makropokazateli-rf",
-          "score": 0.17680810703146355
-        },
-        {
-          "id": 31630,
-          "title": "Минск попросил Всемирный банк выделить ему миллиард долларов",
-          "url": "https://iz.ru/news/443680",
-          "score": 0.17645161510130541
-        },
-        {
-          "id": 82528,
-          "title": "ЦБ предложил операторам информировать банки о замене SIM-карт клиентов",
-          "url": "https://iz.ru/619210/2017-07-14/tcb-predlozhil-operatoram-informirovat-banki-o-zamene-sim-kart-klientov",
-          "score": 0.1757074889980729
+          "id": 119417,
+          "title": "Сбербанк и МДМ-банк заплатят вкладчикам Новокузнецкого банка",
+          "url": "https://ria.ru/20140115/989385105.html",
+          "score": 0.22545917434658064
         }
       ]
     }

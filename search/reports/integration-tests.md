@@ -1,5 +1,11 @@
 # Последняя ЛР — Интеграционное тестирование поисковой системы
 
+## Повторный запуск — 16.12.2026
+
+После обновления корпуса прошли 138/138 native GoogleTest, в том числе 46 интеграционных
+(8 CLI, 38 HTTP), и 86/86 core-only. Малые независимые фикстуры и бизнес-сценарии не менялись.
+Дополнительные сверки полного корпуса описаны в [протоколе обновления](corpus-refresh.md).
+
 ## Цель и устройство проверки
 
 Проверяется выполнение пользовательских сценариев через реальные программы:
@@ -142,27 +148,9 @@ core-only — `Debug`. Интеграционные тесты запускаю�
 | Повторный интеграционный запуск | Каждый из 46 сценариев выполнен дважды, ошибок нет |
 | CMake: явное включение без сервиса | Предусмотренная ошибка конфигурации |
 
-[Полный нативный журнал](test-results/integration/native.txt) ·
-[Core-only](test-results/integration/core.txt) ·
-[Повторный запуск](test-results/integration/repeat.txt) ·
-[Ошибка конфигурации](test-results/integration/configuration-error.txt) ·
-[Машинная сводка](test-results/integration/summary.json).
-
-Машинные отчёты CTest/JUnit:
-[native.xml](test-results/integration/native.xml),
-[core.xml](test-results/integration/core.xml),
-[repeat.xml](test-results/integration/repeat.xml).
-
-Приложены свежие примеры:
-[CLI-поиск](test-results/integration/examples/cli-search.jsonl),
-[CLI TF-IDF](test-results/integration/examples/cli-ranking.jsonl),
-[101 результат](test-results/integration/examples/cli-pagination-101.jsonl),
-[поток с ошибками](test-results/integration/examples/cli-errors.jsonl),
-[HTTP-поиск](test-results/integration/examples/http-search.jsonl),
-[статистика](test-results/integration/examples/http-statistics.json),
-[Ципф JSON](test-results/integration/examples/zipf.json),
-[Ципф TSV](test-results/integration/examples/zipf.tsv).
-В каталоге примеров также находятся ответы всех пяти видов бенчмарков.
+Получить журналы и отчёты CTest/JUnit можно с помощью [скрипта воспроизведения](../scripts/reproduce.sh).
+Интеграционные тесты сохраняют примеры ответов CLI, HTTP и бенчмарков в
+`integration-artifacts/examples/` внутри каталога сборки.
 
 ## Запуск из терминала и CLion
 

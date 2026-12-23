@@ -27,7 +27,7 @@ JumpBenchmark::Report JumpBenchmark::Run(const indexing::Index& index, const boo
     double best_mean = std::numeric_limits<double>::infinity();
     for (const auto stride : options.strides) {
         const auto start = Clock::now();
-        const boolsearch::JumpCatalog catalog(index, search.stems(), stride);
+        const boolsearch::JumpCatalog catalog(index, search.stems(), stride, &search.lemmas());
         Candidate candidate;
         candidate.stride = stride;
         candidate.prepare_ms = std::chrono::duration<double, std::milli>(Clock::now() - start).count();
@@ -43,7 +43,7 @@ JumpBenchmark::Report JumpBenchmark::Run(const indexing::Index& index, const boo
 
     // Freeze the training winner before evaluating any held-out query.
     const auto test_answers = Reference(index, search, pools.test, options.mode, report.minimum_df);
-    const boolsearch::JumpCatalog selected(index, search.stems(), report.selected_stride);
+    const boolsearch::JumpCatalog selected(index, search.stems(), report.selected_stride, &search.lemmas());
     report.test_baseline = Measure(search, pools.test, test_answers, options, {.use_jumps = false});
     report.test_selected = Measure(search, pools.test, test_answers, options, {.catalog = &selected});
     return report;
@@ -61,8 +61,8 @@ JumpBenchmark::Answers JumpBenchmark::Reference(const indexing::Index& index, co
             throw std::invalid_argument("Jump pools require positive conjunctions of at least two terms");
         }
         for (const auto& word : parsed.positive_terms) {
-            const auto df =
-                mode == boolsearch::MatchMode::kStem ? search.stems().Lookup(word).size() : index.Lookup(word).size();
+            const auto df = mode == boolsearch::MatchMode::kExact ? index.Lookup(word).size()
+                                                                  : search.forms(mode).Lookup(word).size();
             if (df < minimum_df) {
                 throw std::invalid_argument("Jump pool term is not high-frequency: " + word);
             }

@@ -138,25 +138,30 @@
           <form id="search-form">
             <label for="query">Поисковый запрос</label>
             <div class="query">
-              <input id="query" name="q" type="search" placeholder="Например, московский авиационный институт"
+              <input id="query" name="q" type="search" placeholder="Например, «уровень воды в Байкале»"
                      maxlength="4096" autocomplete="off" aria-describedby="syntax" required>
               <button class="primary" type="submit">Найти</button>
             </div>
             <label class="mode"><input id="word-forms" type="checkbox" checked> Искать все словоформы</label>
+            <label class="mode" for="morphology-mode">Обработка слов
+              <select id="morphology-mode"><option value="stem">Стемминг</option>
+                <option value="lemma">Лемматизация</option></select>
+            </label>
             <p class="help">Слова через пробел — частичное совпадение с ранжированием TF-IDF.
               Для строгого совпадения используйте &amp;&amp;, ||, ! и скобки.</p>
             <p class="help" id="syntax"><kbd>&amp;&amp;</kbd> — И, <kbd>||</kbd> — ИЛИ, <kbd>!</kbd> — НЕ. Скобки меняют порядок.</p>
-            <p class="help">«что где когда» — точная последовательность слов;
-              «что где когда» / 5 — слова в том же порядке на расстоянии до 5 позиций от первого до последнего.</p>
+            <p class="help">«выставка Айвазовского» ищет слова подряд. Запрос «выставка Айвазовского» / 4
+              также найдёт «выставка работ Ивана Айвазовского».</p>
           </form>
           <div class="samples" id="samples">
             <p>Примеры запросов</p>
             <div class="sample-list">
-              <button class="secondary" type="button">московский авиационный институт</button>
-              <button class="secondary" type="button">(красный || желтый) автомобиль</button>
-              <button class="secondary" type="button">руки !ноги</button>
+              <button class="secondary" type="button">«уровень воды в Байкале»</button>
+              <button class="secondary" type="button">«ледокол Якутия»</button>
+              <button class="secondary" type="button">«Луна-25» &amp;&amp; «Чандраян-3»</button>
+              <button class="secondary" type="button">«выставка Айвазовского» / 4</button>
+              <button class="secondary" type="button">«Кубок Гагарина» &amp;&amp; Металлург &amp;&amp; финал !СКА</button>
               <button class="secondary" type="button">«московский авиационный институт»</button>
-              <button class="secondary" type="button">«ключевая ставка» / 5</button>
             </div>
           </div>
           <p class="status" id="search-status" role="status" hidden></p>
@@ -184,7 +189,8 @@
             <p class="help" id="benchmark-source" hidden></p>
             <div class="repeat" id="benchmark-mode-field">
               <label for="benchmark-mode">Совпадение слов</label>
-              <select id="benchmark-mode"><option value="stem">Все словоформы</option>
+              <select id="benchmark-mode"><option value="stem">Стемминг</option>
+                <option value="lemma">Лемматизация</option>
                 <option value="exact">Точная форма</option></select>
             </div>
             <div class="benchmark-controls">
@@ -268,6 +274,7 @@
         ['Документы', number.format(stats.documents)],
         ['Термы', number.format(stats.terms)],
         ['Основы слов', number.format(stats.stem_terms)],
+        ['Леммы', number.format(stats.lemma_terms || 0)],
         ['Токены', number.format(stats.tokens)],
         ['Позиции', stats.positions == null ? '—' : number.format(stats.positions)],
         ['Пары терм–документ', stats.postings == null ? '—' : number.format(stats.postings)],
@@ -422,13 +429,15 @@
       };
     }
 
-    function searchMode() { return byId('word-forms').checked ? 'stem' : 'exact'; }
+    function searchMode() { return byId('word-forms').checked ? (byId('morphology-mode').value || 'stem') : 'exact'; }
 
     async function runSearch(query, page, mode = searchMode()) {
       searchRequest?.abort();
       searchRequest = null;
       byId('query').value = query;
-      byId('word-forms').checked = mode === 'stem';
+      byId('word-forms').checked = mode !== 'exact';
+      byId('morphology-mode').disabled = mode === 'exact';
+      if (mode !== 'exact') byId('morphology-mode').value = mode;
       byId('results').replaceChildren();
       byId('pagination').hidden = true;
       byId('samples').hidden = Boolean(query);
@@ -463,7 +472,8 @@
       const compression = byId('benchmark-kind').value === 'compression';
       const jumps = byId('benchmark-kind').value === 'jumps';
       byId('benchmark-query-fields').hidden = tokenizer || quality || compression || jumps;
-      byId('benchmark-mode-field').hidden = tokenizer || quality || compression;
+      byId('benchmark-mode-field').hidden = tokenizer || compression;
+      if (quality && byId('benchmark-mode').value === 'exact') byId('benchmark-mode').value = 'lemma';
       byId('benchmark-queries').required = !tokenizer && !quality && !compression && !jumps;
       byId('benchmark-source').hidden = !tokenizer && !quality && !compression && !jumps;
       byId('benchmark-source').textContent = '';
@@ -471,7 +481,7 @@
       byId('benchmark-results').hidden = true;
       status('benchmark-status', 'Загрузка настроек…');
       try {
-        const config = await api(quality ? '/api/benchmark/quality'
+        const config = await api(quality ? `/api/benchmark/quality?mode=${byId('benchmark-mode').value}`
           : compression ? '/api/benchmark/compression'
           : jumps ? '/api/benchmark/jumps'
           : tokenizer ? '/api/benchmark/tokenizer' : '/api/benchmark', {
@@ -509,6 +519,9 @@
       }
     }
 
+    byId('benchmark-mode').addEventListener('change', async () => {
+      if (byId('benchmark-kind').value === 'quality') await initBenchmark();
+    });
     byId('benchmark-kind').addEventListener('change', initBenchmark);
 
     function renderCompression(report) {
@@ -621,8 +634,8 @@
       const tokenizer = kind === 'tokenizer';
       const quality = kind === 'quality';
       const columns = quality
-        ? ['Запрос', 'Точно: найдено', 'Основы: найдено', 'Точно: P@20', 'Основы: P@20',
-           'Точно: R пула', 'Основы: R пула', 'Точно, мс', 'Основы, мс']
+        ? ['Запрос', 'Точно: найдено', 'Словоформы: найдено', 'Точно: P@20', 'Словоформы: P@20',
+           'Точно: R пула', 'Словоформы: R пула', 'Точно, мс', 'Словоформы, мс']
         : tokenizer
         ? ['Префикс', 'Документы', 'Текст, КиБ', 'Токены', 'Длина, симв.', 'Длина, байт',
            'Токенизатор, мс', 'Полный проход, мс', 'мс/КиБ', 'КиБ/с']
@@ -636,14 +649,14 @@
       byId('measurement-columns').replaceChildren(header);
       byId('benchmark-heading').textContent = quality ? `Качество поиска — ${report.index_name}`
         : tokenizer ? `Токенизация корпуса ${report.corpus}`
-        : `Время поиска — ${report.mode === 'exact' ? 'точная форма' : 'все словоформы'}`;
+        : `Время поиска — ${report.mode === 'exact' ? 'точная форма' : report.mode === 'lemma' ? 'лемматизация' : 'стемминг'}`;
       const results = tokenizer ? report.samples : report.queries;
       for (const result of results) {
         const values = quality
-          ? [result.query, number.format(result.exact.total), number.format(result.stem.total),
-             number.format(result.exact.p_at20), number.format(result.stem.p_at20),
-             number.format(result.exact.pool_recall_at20), number.format(result.stem.pool_recall_at20),
-             milliseconds(result.exact.mean_ms), milliseconds(result.stem.mean_ms)]
+          ? [result.query, number.format(result.exact.total), number.format(result[report.mode || 'stem'].total),
+             number.format(result.exact.p_at20), number.format(result[report.mode || 'stem'].p_at20),
+             number.format(result.exact.pool_recall_at20), number.format(result[report.mode || 'stem'].pool_recall_at20),
+             milliseconds(result.exact.mean_ms), milliseconds(result[report.mode || 'stem'].mean_ms)]
           : tokenizer
           ? [`${result.percentage}%`, number.format(result.documents), number.format(result.text_bytes / 1024),
              number.format(result.tokens), number.format(result.average_token_characters),
@@ -661,7 +674,7 @@
         byId('measurements').append(row);
       }
       status('benchmark-status', quality
-        ? `Среднее P@20: ${number.format(report.macro.exact_p_at20)} → ${number.format(report.macro.stem_p_at20)}. ` +
+        ? `Среднее P@20: ${number.format(report.macro.exact_p_at20)} → ${number.format(report.macro[(report.mode || 'stem') + '_p_at20'])}. ` +
           'Булева выборка без ранжирования. Полнота относится только к размеченному пулу, не ко всему корпусу.'
         : tokenizer
         ? `${report.repetitions} повторения на каждый префикс · среднее время без прогрева`
@@ -689,7 +702,7 @@
           payload.queries = byId('benchmark-queries').value.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
           payload.mode = byId('benchmark-mode').value;
         }
-        if (kind === 'jumps') payload.mode = byId('benchmark-mode').value;
+        if (kind === 'jumps' || kind === 'quality') payload.mode = byId('benchmark-mode').value;
         const endpoint = kind === 'quality' ? '/api/benchmark/quality'
           : kind === 'compression' ? '/api/benchmark/compression'
           : kind === 'jumps' ? '/api/benchmark/jumps'
@@ -720,6 +733,7 @@
       event.preventDefault();
       navigateSearch(byId('query').value.trim(), 1);
     });
+    byId('morphology-mode').addEventListener('change', () => navigateSearch(byId('query').value.trim(), 1));
     byId('word-forms').addEventListener('change', () => navigateSearch(byId('query').value.trim(), 1));
     for (const button of byId('samples').querySelectorAll('button')) {
       button.addEventListener('click', () => navigateSearch(button.textContent, 1));

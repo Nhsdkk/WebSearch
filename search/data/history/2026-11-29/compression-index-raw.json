@@ -1,0 +1,17 @@
+{
+  "encoding": "raw32",
+  "documents": 82889,
+  "terms": 512740,
+  "tokens": 23755935,
+  "text_bytes": 314686487,
+  "index_bytes": 267809748,
+  "average_term_characters": 9.209164,
+  "average_token_characters": 6.021506,
+  "build_ms": 10729.218334,
+  "write_ms": 714.440000,
+  "total_seconds": 11.443658,
+  "ms_per_document": 0.138060,
+  "ms_per_kib": 0.037238,
+  "documents_per_second": 7243.225687,
+  "kib_per_second": 26854.264038
+}

@@ -1,0 +1,14 @@
+{
+  "all-reports.pdf": {
+    "bytes": 861349,
+    "sha256": "7265401f588f81610165e6b3d0957288596d669b2b9a2d84e8d873017da29c29"
+  },
+  "latex-sources.zip": {
+    "bytes": 2345347,
+    "sha256": "30bb2e65852d3a73e7cc64c71cbb6795b8fb1884db596a687e90a961e1aaa72f"
+  },
+  "websearch-labs-submission.zip": {
+    "bytes": 7509055,
+    "sha256": "59e360a42cc28ad28f371334a8e875d4ee1548ff3d1b47917b1940d98f8b638c"
+  }
+}

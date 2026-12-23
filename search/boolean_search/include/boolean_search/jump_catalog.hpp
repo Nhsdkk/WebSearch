@@ -13,9 +13,13 @@ namespace boolsearch {
 
 class JumpCatalog {
    public:
-    JumpCatalog(const indexing::Index& index, const StemIndex& stems, std::uint32_t stride = 0);
+    JumpCatalog(const indexing::Index& index, const StemIndex& stems, std::uint32_t stride = 0,
+                const WordFormIndex* lemmas = nullptr);
     const skipping::SkipTable& Term(std::size_t index) const;
     const skipping::SkipTable& Stem(std::size_t index) const { return stems_.at(index); }
+    const skipping::SkipTable* Lemma(std::size_t index) const {
+        return index < lemmas_.size() ? &lemmas_[index] : nullptr;
+    }
     std::uint32_t stride() const { return stride_; }
     std::uint64_t OriginalPointCount() const;
 
@@ -25,12 +29,14 @@ class JumpCatalog {
     bool borrowed_ = false;
     std::vector<skipping::SkipTable> terms_;
     std::vector<skipping::SkipTable> stems_;
+    std::vector<skipping::SkipTable> lemmas_;
 };
 
 struct SearchOptions {
     bool use_jumps = true;
     const JumpCatalog* catalog = nullptr;
     skipping::Counters* counters = nullptr;
+    bool force_boolean = false;
 };
 
 }  // namespace boolsearch

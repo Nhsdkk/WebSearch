@@ -42,7 +42,8 @@ class JumpPlot:
                 axis.set_xscale("log", base=2)
                 axis.set_xlabel("Шаг S, элементов списка")
                 axis.grid(alpha=.2)
-            figure.suptitle(f"82 889 документов · {len(report['training_queries'])} обучающих запросов · "
+            corpus = f"{report['documents']:,} документов" if "documents" in report else "Корпус"
+            figure.suptitle(f"{corpus} · {len(report['training_queries'])} обучающих запросов · "
                             f"ускорение на тесте {report['test_speedup']:.2f}×", fontsize=12)
             output.parent.mkdir(parents=True, exist_ok=True)
             figure.savefig(output.with_suffix(".svg"))

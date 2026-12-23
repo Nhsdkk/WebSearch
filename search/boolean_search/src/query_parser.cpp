@@ -7,7 +7,6 @@
 #include <vector>
 
 #include "phrase_search.hpp"
-#include "russian_stemmer.hpp"
 
 namespace boolsearch {
 
@@ -98,14 +97,15 @@ BooleanSearch::Parser::PostingSet BooleanSearch::Parser::ParseUnary(unsigned dep
 }
 
 skipping::PostingView BooleanSearch::Parser::Lookup(const std::string& word) const {
-    if (mode_ == MatchMode::kStem) {
-        const auto stem = morphology::RussianStemmer{}.Stem(word);
-        const auto* entry = stems_.FindStem(stem);
+    if (mode_ != MatchMode::kExact) {
+        const auto key = forms_.Normalize(word);
+        const auto* entry = forms_.Find(key);
         if (!entry) {
             return {&empty_};
         }
-        const auto number = static_cast<std::size_t>(entry - stems_.entries().data());
-        return {&entry->postings, &entry->frequencies, &entry->positions, &catalog_.Stem(number)};
+        const auto number = static_cast<std::size_t>(entry - forms_.entries().data());
+        const auto* jumps = mode_ == MatchMode::kStem ? &catalog_.Stem(number) : catalog_.Lemma(number);
+        return {&entry->postings, &entry->frequencies, &entry->positions, jumps};
     }
 
     const auto* term = index_.Find(word);

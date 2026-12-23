@@ -1,9 +1,14 @@
 <component name="ProjectRunConfigurationManager">
   <configuration name="Search service" type="CMakeRunConfiguration" factoryName="Application"
                  PROGRAM_PARAMS="-c service/static_config.yaml" WORKING_DIR="file://$PROJECT_DIR$"
-                 PROJECT_NAME="boolean_search_labs" TARGET_NAME="search_service"
+                 PROJECT_NAME="boolean_search_labs" TARGET_NAME="app"
                  CONFIG_NAME="macos-userver" RUN_TARGET_PROJECT_NAME="boolean_search_labs"
-                 RUN_TARGET_NAME="search_service">
+                 RUN_TARGET_NAME="app">
+    <envs>
+      <env name="SEARCH_INDEX" value="data/corpus.bin" />
+      <env name="TOKENIZER_CORPUS" value="data/corpus.tsv" />
+      <env name="SEARCH_BENCHMARK_QUERIES" value="data/demo-queries.txt" />
+    </envs>
     <method v="2">
       <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
     </method>
