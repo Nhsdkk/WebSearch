@@ -30,6 +30,8 @@ class ProcessedPageDto:
         return len(self.text_content.encode('utf-8')) // 1024
 
 class PageProcessor(LogProducer):
+    HTML_ENCODING: str | None = None
+
     def __init__(self, http_client: HttpClient) -> None:
         super().__init__()
         self._http_client = http_client
@@ -62,6 +64,8 @@ class PageProcessor(LogProducer):
         if response.status_code >= 300:
             raise Exception(f"Failed to retrieve page {page.url} content as server returned status code {response.status_code}")
         
+        if self.HTML_ENCODING:
+            return BeautifulSoup(response.content.decode(self.HTML_ENCODING, errors="replace"), "html.parser")
         return BeautifulSoup(response.content, "html.parser")
         
         

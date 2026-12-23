@@ -29,5 +29,7 @@ class ApplicationDiContainer(SitemapDiContainer, SourcesDiContainer, PagesDiCont
             PagesDiContainer.ria_page_processing_job,
             PagesDiContainer.izvestia_page_processing_job,
             PagesDiContainer.m24_page_processing_job,
+            PagesDiContainer.korabel_page_processing_job,
+            PagesDiContainer.portnews_page_processing_job,
         )
     )

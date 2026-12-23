@@ -60,3 +60,13 @@ m24_page_processing_job_config:
   fail_timeout_seconds: ${M24_PAGE_PROCESSING_JOB_FAIL_TIMEOUT_SECONDS:20}
   success_timeout_seconds: ${M24_PAGE_PROCESSING_JOB_SUCCESS_TIMEOUT_SECONDS:1}
   batch_size: ${M24_PAGE_PROCESSING_JOB_BATCH_SIZE:1}
+
+korabel_page_processing_job_config:
+  fail_timeout_seconds: ${KORABEL_PAGE_PROCESSING_JOB_FAIL_TIMEOUT_SECONDS:20}
+  success_timeout_seconds: ${KORABEL_PAGE_PROCESSING_JOB_SUCCESS_TIMEOUT_SECONDS:0.1}
+  batch_size: ${KORABEL_PAGE_PROCESSING_JOB_BATCH_SIZE:1}
+
+portnews_page_processing_job_config:
+  fail_timeout_seconds: ${PORTNEWS_PAGE_PROCESSING_JOB_FAIL_TIMEOUT_SECONDS:20}
+  success_timeout_seconds: ${PORTNEWS_PAGE_PROCESSING_JOB_SUCCESS_TIMEOUT_SECONDS:0.1}
+  batch_size: ${PORTNEWS_PAGE_PROCESSING_JOB_BATCH_SIZE:1}

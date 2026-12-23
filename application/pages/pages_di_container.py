@@ -6,6 +6,8 @@ from application.pages.get_page_processing_task_stats_endpoint import GetPagePro
 from application.pages.get_processed_pages_endpoint import GetProcessedPagesHandler
 from application.pages.outdated_page_processing_scheduler import OutdatedPageProcessingSchedulerConfigProvider, OutdatedPageProcessingScheduler
 from application.pages.ria_page_processing_job import RiaPageProcessingJob, RiaPageProcessingJobConfigProvider
+from application.pages.korabel_page_processing_job import KorabelPageProcessingJob, KorabelPageProcessingJobConfigProvider
+from application.pages.portnews_page_processing_job import PortNewsPageProcessingJob, PortNewsPageProcessingJobConfigProvider
 from application.pages.izvestia_page_processing_job import IzvestiaPageProcessingJob, IzvestiaPageProcessingJobConfigProvider
 from application.pages.m24_page_processing_job import M24PageProcessingJob, M24PageProcessingJobConfigProvider
 from application.pages.processors.page_processors_di_container import PageProcessorsDiContainer
@@ -17,6 +19,8 @@ class PagesDiContainer(
     IzvestiaPageProcessingJobConfigProvider,
     M24PageProcessingJobConfigProvider,
     RiaPageProcessingJobConfigProvider,
+    KorabelPageProcessingJobConfigProvider,
+    PortNewsPageProcessingJobConfigProvider,
     PageProcessorsDiContainer):
     get_page_handler = Factory(
         GetPageHandler,
@@ -70,6 +74,24 @@ class PagesDiContainer(
         job_config=M24PageProcessingJobConfigProvider.m24_page_processing_job_config,
         database=InfrastructureDiContainer.database,
         page_processor=PageProcessorsDiContainer.m24_page_processor,
+        content_database=InfrastructureDiContainer.mongo_json_db,
+        raw_content_database=InfrastructureDiContainer.mongo_raw_data_db,
+    )
+
+    korabel_page_processing_job = Singleton(
+        KorabelPageProcessingJob,
+        job_config=KorabelPageProcessingJobConfigProvider.korabel_page_processing_job_config,
+        database=InfrastructureDiContainer.database,
+        page_processor=PageProcessorsDiContainer.korabel_page_processor,
+        content_database=InfrastructureDiContainer.mongo_json_db,
+        raw_content_database=InfrastructureDiContainer.mongo_raw_data_db,
+    )
+
+    portnews_page_processing_job = Singleton(
+        PortNewsPageProcessingJob,
+        job_config=PortNewsPageProcessingJobConfigProvider.portnews_page_processing_job_config,
+        database=InfrastructureDiContainer.database,
+        page_processor=PageProcessorsDiContainer.portnews_page_processor,
         content_database=InfrastructureDiContainer.mongo_json_db,
         raw_content_database=InfrastructureDiContainer.mongo_raw_data_db,
     )
