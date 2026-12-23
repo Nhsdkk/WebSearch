@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 from urllib import parse
 from abc import ABC, abstractmethod, abstractclassmethod
 
@@ -28,5 +29,12 @@ class IzvestiaContentPageFilter(UrlFilter):
         self._logger.info(f"Filtering url {url}. Filter result: {filter_result}")
 
         return filter_result
-    
-    
+
+
+class M24ContentPageFilter(UrlFilter):
+    @classmethod
+    def can_apply(cls, url: str) -> bool:
+        return parse.urlsplit(url).hostname == "www.m24.ru"
+
+    def filter(self, url: str) -> bool:
+        return re.fullmatch(r"https://www\.m24\.ru/(?:news|articles)/[0-9]{8}/[0-9]+", url) is not None

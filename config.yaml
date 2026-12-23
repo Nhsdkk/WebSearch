@@ -55,3 +55,8 @@ izvestia_page_processing_job_config:
   fail_timeout_seconds: ${IZVESTIA_PAGE_PROCESSING_JOB_FAIL_TIMEOUT_SECONDS:20}
   success_timeout_seconds: ${IZVESTIA_PAGE_PROCESSING_JOB_SUCCESS_TIMEOUT_SECONDS:1}
   batch_size: ${IZVESTIA_PAGE_PROCESSING_JOB_BATCH_SIZE:5}
+
+m24_page_processing_job_config:
+  fail_timeout_seconds: ${M24_PAGE_PROCESSING_JOB_FAIL_TIMEOUT_SECONDS:20}
+  success_timeout_seconds: ${M24_PAGE_PROCESSING_JOB_SUCCESS_TIMEOUT_SECONDS:1}
+  batch_size: ${M24_PAGE_PROCESSING_JOB_BATCH_SIZE:1}

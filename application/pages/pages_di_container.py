@@ -7,6 +7,7 @@ from application.pages.get_processed_pages_endpoint import GetProcessedPagesHand
 from application.pages.outdated_page_processing_scheduler import OutdatedPageProcessingSchedulerConfigProvider, OutdatedPageProcessingScheduler
 from application.pages.ria_page_processing_job import RiaPageProcessingJob, RiaPageProcessingJobConfigProvider
 from application.pages.izvestia_page_processing_job import IzvestiaPageProcessingJob, IzvestiaPageProcessingJobConfigProvider
+from application.pages.m24_page_processing_job import M24PageProcessingJob, M24PageProcessingJobConfigProvider
 from application.pages.processors.page_processors_di_container import PageProcessorsDiContainer
 from infrastructure.infrastructure_injector import InfrastructureDiContainer
 
@@ -14,6 +15,7 @@ from infrastructure.infrastructure_injector import InfrastructureDiContainer
 class PagesDiContainer(
     OutdatedPageProcessingSchedulerConfigProvider,
     IzvestiaPageProcessingJobConfigProvider,
+    M24PageProcessingJobConfigProvider,
     RiaPageProcessingJobConfigProvider,
     PageProcessorsDiContainer):
     get_page_handler = Factory(
@@ -59,6 +61,15 @@ class PagesDiContainer(
         job_config=IzvestiaPageProcessingJobConfigProvider.izvestia_page_processing_job_config,
         database=InfrastructureDiContainer.database,
         page_processor=PageProcessorsDiContainer.izvestia_page_processor,
+        content_database=InfrastructureDiContainer.mongo_json_db,
+        raw_content_database=InfrastructureDiContainer.mongo_raw_data_db,
+    )
+
+    m24_page_processing_job = Singleton(
+        M24PageProcessingJob,
+        job_config=M24PageProcessingJobConfigProvider.m24_page_processing_job_config,
+        database=InfrastructureDiContainer.database,
+        page_processor=PageProcessorsDiContainer.m24_page_processor,
         content_database=InfrastructureDiContainer.mongo_json_db,
         raw_content_database=InfrastructureDiContainer.mongo_raw_data_db,
     )
