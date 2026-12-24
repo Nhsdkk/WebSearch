@@ -51,7 +51,7 @@ class PagesDiContainer(
         database=InfrastructureDiContainer.database,
     )
 
-    ria_page_processing_job = Singleton(
+    ria_page_processing_job = Factory(
         RiaPageProcessingJob,
         job_config=RiaPageProcessingJobConfigProvider.ria_page_processing_job_config,
         database=InfrastructureDiContainer.database,
@@ -60,7 +60,7 @@ class PagesDiContainer(
         raw_content_database=InfrastructureDiContainer.mongo_raw_data_db
     )
 
-    izvestia_page_processing_job = Singleton(
+    izvestia_page_processing_job = Factory(
         IzvestiaPageProcessingJob,
         job_config=IzvestiaPageProcessingJobConfigProvider.izvestia_page_processing_job_config,
         database=InfrastructureDiContainer.database,
@@ -69,7 +69,7 @@ class PagesDiContainer(
         raw_content_database=InfrastructureDiContainer.mongo_raw_data_db,
     )
 
-    m24_page_processing_job = Singleton(
+    m24_page_processing_job = Factory(
         M24PageProcessingJob,
         job_config=M24PageProcessingJobConfigProvider.m24_page_processing_job_config,
         database=InfrastructureDiContainer.database,
@@ -78,7 +78,7 @@ class PagesDiContainer(
         raw_content_database=InfrastructureDiContainer.mongo_raw_data_db,
     )
 
-    korabel_page_processing_job = Singleton(
+    korabel_page_processing_job = Factory(
         KorabelPageProcessingJob,
         job_config=KorabelPageProcessingJobConfigProvider.korabel_page_processing_job_config,
         database=InfrastructureDiContainer.database,
@@ -87,7 +87,7 @@ class PagesDiContainer(
         raw_content_database=InfrastructureDiContainer.mongo_raw_data_db,
     )
 
-    portnews_page_processing_job = Singleton(
+    portnews_page_processing_job = Factory(
         PortNewsPageProcessingJob,
         job_config=PortNewsPageProcessingJobConfigProvider.portnews_page_processing_job_config,
         database=InfrastructureDiContainer.database,

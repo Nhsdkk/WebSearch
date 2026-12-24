@@ -27,11 +27,13 @@ mongo_db_config:
   raw_data_database_name: "${MONGO_DB_RAW_DATA_DATABASE_NAME:raw_html_content_db}"
   
 global_sitemap_processing_job_config:
+  worker_count: ${GLOBAL_SITEMAP_PROCESSING_JOB_WORKER_COUNT:1}
   fail_timeout_seconds: ${GLOBAL_SITEMAP_PROCESSING_JOB_FAIL_TIMEOUT_SECONDS:20}
   success_timeout_seconds: ${GLOBAL_SITEMAP_PROCESSING_JOB_SUCCESS_TIMEOUT_SECONDS:1}
   batch_size: ${GLOBAL_SITEMAP_PROCESSING_JOB_BATCH_SIZE:20}
   
 local_sitemap_processing_job_config:
+  worker_count: ${LOCAL_SITEMAP_PROCESSING_JOB_WORKER_COUNT:1}
   fail_timeout_seconds: ${LOCAL_SITEMAP_PROCESSING_JOB_FAIL_TIMEOUT_SECONDS:20}
   success_timeout_seconds: ${LOCAL_SITEMAP_PROCESSING_JOB_SUCCESS_TIMEOUT_SECONDS:1}
   batch_size: ${LOCAL_SITEMAP_PROCESSING_JOB_BATCH_SIZE:20}
@@ -47,26 +49,31 @@ outdated_page_processing_scheduler_config:
   batch_size: ${OUTDATED_PAGE_PROCESSING_SCHEDULER_BATCH_SIZE:20}
   
 ria_page_processing_job_config:
+  worker_count: ${RIA_PAGE_PROCESSING_JOB_WORKER_COUNT:1}
   fail_timeout_seconds: ${RIA_PAGE_PROCESSING_JOB_FAIL_TIMEOUT_SECONDS:20}
   success_timeout_seconds: ${RIA_PAGE_PROCESSING_JOB_SUCCESS_TIMEOUT_SECONDS:1}
   batch_size: ${RIA_PAGE_PROCESSING_JOB_BATCH_SIZE:5}
 
 izvestia_page_processing_job_config:
+  worker_count: ${IZVESTIA_PAGE_PROCESSING_JOB_WORKER_COUNT:1}
   fail_timeout_seconds: ${IZVESTIA_PAGE_PROCESSING_JOB_FAIL_TIMEOUT_SECONDS:20}
   success_timeout_seconds: ${IZVESTIA_PAGE_PROCESSING_JOB_SUCCESS_TIMEOUT_SECONDS:1}
   batch_size: ${IZVESTIA_PAGE_PROCESSING_JOB_BATCH_SIZE:5}
 
 m24_page_processing_job_config:
+  worker_count: ${M24_PAGE_PROCESSING_JOB_WORKER_COUNT:1}
   fail_timeout_seconds: ${M24_PAGE_PROCESSING_JOB_FAIL_TIMEOUT_SECONDS:20}
   success_timeout_seconds: ${M24_PAGE_PROCESSING_JOB_SUCCESS_TIMEOUT_SECONDS:1}
   batch_size: ${M24_PAGE_PROCESSING_JOB_BATCH_SIZE:1}
 
 korabel_page_processing_job_config:
+  worker_count: ${KORABEL_PAGE_PROCESSING_JOB_WORKER_COUNT:1}
   fail_timeout_seconds: ${KORABEL_PAGE_PROCESSING_JOB_FAIL_TIMEOUT_SECONDS:20}
   success_timeout_seconds: ${KORABEL_PAGE_PROCESSING_JOB_SUCCESS_TIMEOUT_SECONDS:0.1}
   batch_size: ${KORABEL_PAGE_PROCESSING_JOB_BATCH_SIZE:1}
 
 portnews_page_processing_job_config:
+  worker_count: ${PORTNEWS_PAGE_PROCESSING_JOB_WORKER_COUNT:1}
   fail_timeout_seconds: ${PORTNEWS_PAGE_PROCESSING_JOB_FAIL_TIMEOUT_SECONDS:20}
   success_timeout_seconds: ${PORTNEWS_PAGE_PROCESSING_JOB_SUCCESS_TIMEOUT_SECONDS:0.1}
   batch_size: ${PORTNEWS_PAGE_PROCESSING_JOB_BATCH_SIZE:1}
