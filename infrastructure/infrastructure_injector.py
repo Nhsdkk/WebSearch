@@ -22,7 +22,8 @@ class InfrastructureDiContainer(BaseDiContainer):
         port=BaseDiContainer.config.database.port,
         username=BaseDiContainer.config.database.username,
         password=BaseDiContainer.config.database.password,
-        database=BaseDiContainer.config.database.database
+        database=BaseDiContainer.config.database.database,
+        pool_size=BaseDiContainer.config.database.pool_size,
     )
 
     database = Singleton(
