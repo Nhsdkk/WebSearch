@@ -25,7 +25,7 @@ class PsqlDatabase:
     _db: Engine
     
     def __init__(self, config: PsqlConfig):
-        self._db = create_engine(config.connection_string, echo=True)
+        self._db = create_engine(config.connection_string, echo=True, pool_size=10, max_overflow=-1)
         self._health_db = create_engine(
             config.connection_string,
             poolclass=NullPool,
